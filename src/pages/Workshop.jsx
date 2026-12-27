@@ -84,7 +84,7 @@ export default function Curriculum() {
         <div className="container-content pb-12 pt-12 sm:pb-16 sm:pt-16">
           <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-14">
             <div className="min-w-0">
-              <h1 className="max-w-2xl font-display text-4xl font-semibold leading-[1.05] tracking-[-0.02em] text-heading sm:text-6xl sm:leading-[1.05]">
+              <h1 className="max-w-2xl font-display text-4xl font-extrabold leading-[1.05] tracking-[-0.02em] text-heading sm:text-6xl sm:leading-[1.05]">
                 Eight weeks, one Arduino, built in pairs.
               </h1>
               <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink sm:text-xl">
@@ -105,7 +105,7 @@ export default function Curriculum() {
       {/* Safety rules */}
       <section id="safety" className="scroll-mt-24 border-y border-line bg-wash py-16 sm:py-20">
         <div className="container-content">
-          <h2 className="font-display text-3xl font-semibold leading-[1.08] tracking-[-0.015em] text-heading sm:text-4xl sm:leading-[1.08]">
+          <h2 className="font-display text-3xl font-extrabold leading-[1.08] tracking-[-0.015em] text-heading sm:text-4xl sm:leading-[1.08]">
             Four rules before you plug in
           </h2>
           <p className="mt-3 max-w-xl text-base leading-relaxed text-ink sm:text-[17px]">
@@ -125,7 +125,7 @@ export default function Curriculum() {
                   />
                 </span>
                 <div className="min-w-0">
-                  <h3 className="font-display text-lg font-semibold leading-snug tracking-tight text-heading">
+                  <h3 className="font-display text-lg font-extrabold leading-snug tracking-tight text-heading">
                     {rule.title}
                   </h3>
                   <p className="mt-1.5 text-base leading-relaxed text-ink">{rule.detail}</p>
@@ -139,7 +139,7 @@ export default function Curriculum() {
       {/* Eight-week overview */}
       <section id="overview" className="scroll-mt-24 py-16 sm:py-20">
         <div className="container-content">
-          <h2 className="font-display text-3xl font-semibold leading-[1.08] tracking-[-0.015em] text-heading sm:text-4xl sm:leading-[1.08]">
+          <h2 className="font-display text-3xl font-extrabold leading-[1.08] tracking-[-0.015em] text-heading sm:text-4xl sm:leading-[1.08]">
             Eight weeks at a glance
           </h2>
           <p className="mt-3 max-w-xl text-base leading-relaxed text-ink sm:text-[17px]">
@@ -177,7 +177,7 @@ export default function Curriculum() {
                     </span>
 
                     <span className="min-w-0">
-                      <span className="block font-display text-lg font-semibold leading-snug tracking-tight text-heading sm:text-xl">
+                      <span className="block font-display text-lg font-extrabold leading-snug tracking-tight text-heading sm:text-xl">
                         {week.title}
                       </span>
                       <span className={`${overviewLabel} mt-2`}>Core concept</span>
@@ -211,7 +211,7 @@ export default function Curriculum() {
       {/* Week explorer */}
       <section id="weeks" className="scroll-mt-24 border-t border-line py-16 sm:py-20">
         <div className="container-content">
-          <h2 className="font-display text-3xl font-semibold leading-[1.08] tracking-[-0.015em] text-heading sm:text-4xl sm:leading-[1.08]">
+          <h2 className="font-display text-3xl font-extrabold leading-[1.08] tracking-[-0.015em] text-heading sm:text-4xl sm:leading-[1.08]">
             Inside each workshop
           </h2>
           <p className="mt-3 max-w-xl text-base leading-relaxed text-ink sm:text-[17px] print:hidden">
@@ -233,7 +233,7 @@ export default function Curriculum() {
         <div className="container-content">
           <div className="grid gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-start lg:gap-14">
             <div className="min-w-0">
-              <h2 className="font-display text-3xl font-semibold leading-[1.08] tracking-[-0.015em] text-heading sm:text-4xl sm:leading-[1.08]">
+              <h2 className="font-display text-3xl font-extrabold leading-[1.08] tracking-[-0.015em] text-heading sm:text-4xl sm:leading-[1.08]">
                 {capstone.title}
               </h2>
               <p className="mt-4 max-w-xl text-base leading-relaxed text-ink sm:text-lg">
@@ -241,7 +241,7 @@ export default function Curriculum() {
               </p>
 
               <div className="mt-7">
-                <h3 className="font-display text-lg font-semibold tracking-tight text-heading">
+                <h3 className="font-display text-lg font-extrabold tracking-tight text-heading">
                   Materials
                 </h3>
                 <p className="mt-2 max-w-2xl text-base leading-relaxed text-ink">
@@ -269,7 +269,7 @@ export default function Curriculum() {
       <section className="border-t border-line py-14 sm:py-16 print:hidden">
         <div className="container-content flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <div>
-            <h2 className="font-display text-3xl font-semibold leading-[1.08] tracking-[-0.015em] text-heading sm:text-4xl sm:leading-[1.08]">
+            <h2 className="font-display text-3xl font-extrabold leading-[1.08] tracking-[-0.015em] text-heading sm:text-4xl sm:leading-[1.08]">
               Bring this workshop to your school.
             </h2>
             <p className="mt-3 max-w-xl text-base leading-relaxed text-ink">

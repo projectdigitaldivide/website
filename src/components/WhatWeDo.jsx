@@ -22,7 +22,7 @@ export default function WhatWeDo() {
     <section className="border-t border-line bg-wash py-16 sm:py-20">
       <div className="container-content">
         <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-end lg:gap-14">
-          <h2 className="font-display text-3xl font-semibold leading-[1.08] tracking-[-0.015em] text-heading sm:text-4xl sm:leading-[1.08]">
+          <h2 className="font-display text-3xl font-extrabold leading-[1.08] tracking-[-0.015em] text-heading sm:text-4xl sm:leading-[1.08]">
             How a laptop gets to a student
           </h2>
           <p className="max-w-xl text-base leading-relaxed text-ink sm:text-[17px]">
@@ -38,7 +38,7 @@ export default function WhatWeDo() {
           <Photo src={photos.laptopStacks.src} alt={photos.laptopStacks.alt} ratio="3/2" />
         </div>
 
-        <h3 className="mt-12 text-xl font-semibold leading-snug tracking-tight text-heading sm:text-2xl">
+        <h3 className="mt-12 text-xl font-extrabold leading-snug tracking-tight text-heading sm:text-2xl">
           Three planned routes
         </h3>
         <ul className="mt-4 border-t border-line">
@@ -47,7 +47,7 @@ export default function WhatWeDo() {
               key={route.label}
               className="border-b border-line py-5 sm:grid sm:grid-cols-[14rem_1fr] sm:gap-6"
             >
-              <p className="font-display text-lg font-semibold leading-snug tracking-tight text-heading">
+              <p className="font-display text-lg font-extrabold leading-snug tracking-tight text-heading">
                 {route.label}
               </p>
               <p className="text-base leading-relaxed text-ink">{route.detail}</p>

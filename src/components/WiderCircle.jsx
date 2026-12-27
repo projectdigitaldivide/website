@@ -10,7 +10,7 @@ export default function WiderCircle() {
       className="border-b border-line bg-wash py-16 sm:py-24"
     >
       <div className="container-content">
-        <h2 className="font-display text-3xl font-semibold leading-[1.08] tracking-[-0.015em] text-heading sm:text-4xl sm:leading-[1.08]">
+        <h2 className="font-display text-3xl font-extrabold leading-[1.08] tracking-[-0.015em] text-heading sm:text-4xl sm:leading-[1.08]">
           Partners
         </h2>
         <p className="mt-3 max-w-xl text-base leading-relaxed text-ink">
@@ -44,7 +44,7 @@ export default function WiderCircle() {
                   <span className="text-sm font-medium text-ink">{partner.status}</span>
                 )}
               </div>
-              <h3 className="mt-4 text-xl font-semibold leading-tight tracking-tight">
+              <h3 className="mt-4 text-xl font-extrabold leading-tight tracking-tight">
                 {partner.name}
               </h3>
               {partner.note && (
@@ -59,7 +59,7 @@ export default function WiderCircle() {
             {sponsors.map((sponsor) => (
               <article key={sponsor.name}>
                 <span className="text-sm font-medium text-ink">{sponsor.tier}</span>
-                <h3 className="mt-1 text-xl font-semibold leading-tight tracking-tight">
+                <h3 className="mt-1 text-xl font-extrabold leading-tight tracking-tight">
                   {sponsor.name}
                 </h3>
                 {sponsor.note && (
@@ -73,7 +73,7 @@ export default function WiderCircle() {
         ) : (
           <div className="mt-10 flex flex-col gap-5 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
             <div>
-              <h3 className="text-xl font-semibold leading-tight tracking-tight">
+              <h3 className="text-xl font-extrabold leading-tight tracking-tight">
                 Be our first sponsor
               </h3>
               <p className="mt-1 max-w-[58ch] text-base leading-relaxed text-ink">
@@ -89,7 +89,7 @@ export default function WiderCircle() {
         <div className="mt-16 border-t border-line pt-10 sm:mt-20 sm:pt-14">
           <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
             <div>
-              <h2 className="font-display text-3xl font-semibold leading-[1.08] tracking-[-0.015em] text-heading sm:text-4xl sm:leading-[1.08]">
+              <h2 className="font-display text-3xl font-extrabold leading-[1.08] tracking-[-0.015em] text-heading sm:text-4xl sm:leading-[1.08]">
                 Wider circle
               </h2>
               <p className="mt-3 max-w-sm text-base leading-relaxed text-ink">
@@ -109,7 +109,7 @@ export default function WiderCircle() {
                       </div>
                     )}
                     <p className="mt-4 text-sm font-medium text-ink">{person.role}</p>
-                    <h3 className="mt-1 text-2xl font-semibold leading-tight tracking-tight">
+                    <h3 className="mt-1 text-2xl font-extrabold leading-tight tracking-tight">
                       {person.name || person.role}
                     </h3>
                     <p className="mt-2 max-w-[52ch] text-base leading-relaxed text-ink">
@@ -127,7 +127,7 @@ export default function WiderCircle() {
           </div>
 
           <div className="mt-10 max-w-3xl border-t border-line pt-6">
-            <h3 className="text-xl font-semibold leading-tight tracking-tight">Fiscal sponsor</h3>
+            <h3 className="text-xl font-extrabold leading-tight tracking-tight">Fiscal sponsor</h3>
             <p className="mt-2 text-base leading-relaxed text-ink">
               Project Digital Divide is a nonprofit project fiscally sponsored by{' '}
               <a

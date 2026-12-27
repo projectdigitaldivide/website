@@ -18,7 +18,7 @@ export default function Newsletter() {
 
       <section className="border-b border-line">
         <div className="container-content py-12 sm:py-16">
-          <h1 className="font-display text-4xl font-semibold leading-[1.05] tracking-[-0.02em] text-heading sm:text-6xl sm:leading-[1.05]">
+          <h1 className="font-display text-4xl font-extrabold leading-[1.05] tracking-[-0.02em] text-heading sm:text-6xl sm:leading-[1.05]">
             Newsletter
           </h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-ink sm:text-lg">
@@ -61,7 +61,7 @@ export default function Newsletter() {
                       ) : null}
                     </div>
                     <h2
-                      className={`mt-3 font-display text-3xl font-semibold leading-[1.08] tracking-[-0.015em] text-heading sm:text-5xl sm:leading-[1.08] ${hoverTitle}`}
+                      className={`mt-3 font-display text-3xl font-extrabold leading-[1.08] tracking-[-0.015em] text-heading sm:text-5xl sm:leading-[1.08] ${hoverTitle}`}
                     >
                       {featured.title}
                     </h2>
@@ -76,7 +76,7 @@ export default function Newsletter() {
 
             {earlier.length > 0 && (
               <div className="mt-16 sm:mt-24">
-                <h2 className="font-display text-2xl font-semibold leading-[1.08] tracking-[-0.015em] text-heading sm:text-3xl sm:leading-[1.08]">
+                <h2 className="font-display text-2xl font-extrabold leading-[1.08] tracking-[-0.015em] text-heading sm:text-3xl sm:leading-[1.08]">
                   Earlier posts
                 </h2>
                 <div className="mt-4">
@@ -107,7 +107,7 @@ export default function Newsletter() {
                               ) : null}
                             </div>
                             <h3
-                              className={`mt-2 font-display text-xl font-semibold leading-[1.08] tracking-[-0.015em] text-heading sm:text-2xl sm:leading-[1.08] ${hoverTitle}`}
+                              className={`mt-2 font-display text-xl font-extrabold leading-[1.08] tracking-[-0.015em] text-heading sm:text-2xl sm:leading-[1.08] ${hoverTitle}`}
                             >
                               {post.title}
                             </h3>

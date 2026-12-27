@@ -11,7 +11,7 @@ export default function TeamGrid() {
       <div className="container-content">
         <h2
           id="team-heading"
-          className="font-display text-3xl font-semibold leading-[1.08] tracking-[-0.015em] text-heading sm:text-4xl sm:leading-[1.08]"
+          className="font-display text-3xl font-extrabold leading-[1.08] tracking-[-0.015em] text-heading sm:text-4xl sm:leading-[1.08]"
         >
           The three of us.
         </h2>
@@ -22,7 +22,7 @@ export default function TeamGrid() {
               {m.photo ? (
                 <Photo src={m.photo} alt={m.name} ratio="4/5" />
               ) : null}
-              <h3 className="mt-5 text-2xl font-semibold leading-tight tracking-tight">{m.name}</h3>
+              <h3 className="mt-5 text-2xl font-extrabold leading-tight tracking-tight">{m.name}</h3>
               <p className="mt-1 text-sm font-medium text-ink">{m.focus}</p>
               <p className="mt-3 text-base leading-relaxed text-ink">{m.bio}</p>
             </article>

@@ -93,7 +93,7 @@ export default function Navbar() {
                 to={l.to}
                 className={({ isActive }) =>
                   [
-                    'px-1 py-2.5 font-display text-lg font-semibold tracking-tight transition-colors duration-150',
+                    'px-1 py-2.5 font-display text-lg font-extrabold tracking-tight transition-colors duration-150',
                     isActive
                       ? 'text-heading underline decoration-brand-teal decoration-2 underline-offset-4'
                       : 'text-ink hover:text-heading',

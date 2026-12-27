@@ -48,7 +48,7 @@ export default function Volunteer() {
 
       <section className="border-b border-line">
         <div className="container-content py-12 sm:py-16">
-          <h1 className="max-w-3xl font-display text-4xl font-semibold leading-[1.05] tracking-[-0.02em] text-heading sm:text-6xl sm:leading-[1.05]">
+          <h1 className="max-w-3xl font-display text-4xl font-extrabold leading-[1.05] tracking-[-0.02em] text-heading sm:text-6xl sm:leading-[1.05]">
             Volunteer
           </h1>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink sm:text-xl">
@@ -64,13 +64,13 @@ export default function Volunteer() {
               <Photo src={photos.michelleLaughing.src} alt={photos.michelleLaughing.alt} ratio="3/2" />
             </figure>
 
-            <h2 className="mt-10 font-display text-2xl font-semibold leading-[1.08] tracking-[-0.015em] text-heading sm:text-3xl sm:leading-[1.08]">
+            <h2 className="mt-10 font-display text-2xl font-extrabold leading-[1.08] tracking-[-0.015em] text-heading sm:text-3xl sm:leading-[1.08]">
               Where you can help
             </h2>
             <ul className="mt-5 border-t border-line">
               {roles.map((role) => (
                 <li key={role.label} className="border-b border-line py-4">
-                  <h3 className="text-lg font-semibold leading-snug tracking-tight text-heading">
+                  <h3 className="text-lg font-extrabold leading-snug tracking-tight text-heading">
                     {role.label}
                   </h3>
                   <p className="mt-1 text-base leading-relaxed text-ink">{role.hint}</p>
@@ -91,7 +91,7 @@ export default function Volunteer() {
             {status === 'success' ? (
               <div>
                 <CheckCircle2 className="text-brand-teal" size={28} aria-hidden="true" />
-                <h2 className="mt-4 font-display text-2xl font-semibold leading-[1.08] tracking-[-0.015em] text-heading sm:text-3xl sm:leading-[1.08]">
+                <h2 className="mt-4 font-display text-2xl font-extrabold leading-[1.08] tracking-[-0.015em] text-heading sm:text-3xl sm:leading-[1.08]">
                   Thanks — we got it.
                 </h2>
                 <p className="mt-3 max-w-sm text-base leading-relaxed text-ink">

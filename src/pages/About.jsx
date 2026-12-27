@@ -20,7 +20,7 @@ export default function About() {
       <Seo {...seo.about} />
 
       <section className="container-content pb-12 pt-12 sm:pb-16 sm:pt-20">
-        <h1 className="max-w-4xl font-display text-4xl font-semibold leading-[1.05] tracking-[-0.02em] text-heading sm:text-6xl sm:leading-[1.05]">
+        <h1 className="max-w-4xl font-display text-4xl font-extrabold leading-[1.05] tracking-[-0.02em] text-heading sm:text-6xl sm:leading-[1.05]">
           Three students, two districts.
         </h1>
         <div className="mt-8 grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-14">
@@ -45,7 +45,7 @@ export default function About() {
       <section className="border-y border-line bg-wash py-16 sm:py-20" aria-label="First-meeting video">
         <div className="container-content grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-14">
           <div>
-            <h2 className="font-display text-3xl font-semibold leading-[1.08] tracking-[-0.015em] text-heading sm:text-4xl sm:leading-[1.08]">
+            <h2 className="font-display text-3xl font-extrabold leading-[1.08] tracking-[-0.015em] text-heading sm:text-4xl sm:leading-[1.08]">
               First meeting, 2026.
             </h2>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-ink sm:text-[17px]">
@@ -93,7 +93,7 @@ export default function About() {
       <section className="border-t border-line py-12 sm:py-16">
         <div className="container-content flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 className="font-display text-2xl font-semibold leading-[1.08] tracking-[-0.015em] text-heading sm:text-3xl sm:leading-[1.08]">
+            <h2 className="font-display text-2xl font-extrabold leading-[1.08] tracking-[-0.015em] text-heading sm:text-3xl sm:leading-[1.08]">
               See the numbers behind the work.
             </h2>
             <p className="mt-3 max-w-xl text-base leading-relaxed text-ink">

@@ -48,7 +48,7 @@ function StoryPhoto({ src, alt, eager = false }) {
 function StoryHeading({ children, compact = false }) {
   return (
     <h2
-      className={`font-display font-semibold leading-[1.08] tracking-[-0.015em] text-heading ${
+      className={`font-display font-extrabold leading-[1.08] tracking-[-0.015em] text-heading ${
         compact ? 'text-xl sm:text-2xl' : 'text-2xl sm:text-3xl'
       }`}
     >

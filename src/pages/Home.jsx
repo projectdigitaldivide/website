@@ -33,7 +33,7 @@ export default function Home() {
           <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
             <h2
               id="home-proof-title"
-              className="font-display text-3xl font-semibold leading-[1.08] tracking-[-0.015em] text-heading sm:text-4xl sm:leading-[1.08]"
+              className="font-display text-3xl font-extrabold leading-[1.08] tracking-[-0.015em] text-heading sm:text-4xl sm:leading-[1.08]"
             >
               Where things stand
             </h2>
@@ -59,7 +59,7 @@ export default function Home() {
       <section className="border-t border-line py-16 sm:py-24">
         <div className="container-content">
           <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-            <h2 className="font-display text-3xl font-semibold leading-[1.08] tracking-[-0.015em] text-heading sm:text-4xl sm:leading-[1.08]">
+            <h2 className="font-display text-3xl font-extrabold leading-[1.08] tracking-[-0.015em] text-heading sm:text-4xl sm:leading-[1.08]">
               Latest update
             </h2>
             <Link to="/newsletter" className="link-more w-fit">
@@ -95,7 +95,7 @@ export default function Home() {
                     <span className="text-sm font-medium text-ink">{latestPost.status}</span>
                   ) : null}
                 </div>
-                <h3 className="mt-3 font-display text-2xl font-semibold leading-[1.08] tracking-[-0.015em] text-heading transition-colors group-hover:text-brand-slate sm:text-4xl sm:leading-[1.08] dark:group-hover:text-brand-teal">
+                <h3 className="mt-3 font-display text-2xl font-extrabold leading-[1.08] tracking-[-0.015em] text-heading transition-colors group-hover:text-brand-slate sm:text-4xl sm:leading-[1.08] dark:group-hover:text-brand-teal">
                   {latestPost.title}
                 </h3>
                 <p className="mt-4 max-w-xl text-base leading-relaxed text-ink sm:text-lg">
@@ -122,7 +122,7 @@ export default function Home() {
             <Photo src={photos.benchJoshua.src} alt={photos.benchJoshua.alt} ratio="3/2" />
           </figure>
           <div>
-            <h2 className="font-display text-2xl font-semibold leading-[1.08] tracking-[-0.015em] text-heading sm:text-3xl sm:leading-[1.08]">
+            <h2 className="font-display text-2xl font-extrabold leading-[1.08] tracking-[-0.015em] text-heading sm:text-3xl sm:leading-[1.08]">
               Keep the next batch moving.
             </h2>
             <p className="mt-4 max-w-lg text-base leading-relaxed text-ink">

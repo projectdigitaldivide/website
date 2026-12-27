@@ -32,7 +32,7 @@
   --band-dark-muted: var(--brand-cyan);
 
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
-  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
 
   --focus: var(--brand-slate);
   color-scheme: light;
@@ -73,7 +73,7 @@
   h2,
   h3,
   h4 {
-    @apply font-display text-heading;
+    @apply font-display font-extrabold text-heading;
     text-wrap: balance;
   }
 
@@ -182,11 +182,11 @@
   }
 
   .prose-pdd h2 {
-    @apply mt-12 mb-3 font-display text-2xl font-semibold leading-[1.08] tracking-[-0.015em] text-heading sm:text-3xl sm:leading-[1.08];
+    @apply mt-12 mb-3 font-display text-2xl font-extrabold leading-[1.08] tracking-[-0.015em] text-heading sm:text-3xl sm:leading-[1.08];
   }
 
   .prose-pdd h3 {
-    @apply mt-9 mb-2 font-display text-xl font-semibold leading-snug tracking-tight text-heading sm:text-2xl;
+    @apply mt-9 mb-2 font-display text-xl font-extrabold leading-snug tracking-tight text-heading sm:text-2xl;
   }
 
   .prose-pdd p {

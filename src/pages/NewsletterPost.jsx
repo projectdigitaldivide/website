@@ -43,7 +43,7 @@ export default function NewsletterPost() {
       <>
         <Seo {...seo.notFound} noindex />
         <section className="mx-auto w-full max-w-3xl px-5 py-24 sm:px-8 sm:py-32">
-          <h1 className="font-display text-4xl font-semibold leading-[1.05] tracking-[-0.02em] text-heading sm:text-6xl sm:leading-[1.05]">
+          <h1 className="font-display text-4xl font-extrabold leading-[1.05] tracking-[-0.02em] text-heading sm:text-6xl sm:leading-[1.05]">
             Post not found
           </h1>
           <p className="mt-5 max-w-md text-base leading-relaxed text-ink sm:text-lg">
@@ -95,7 +95,7 @@ export default function NewsletterPost() {
             </time>
             {post.status ? <span className="text-sm font-medium text-ink">{post.status}</span> : null}
           </div>
-          <h1 className="mt-4 font-display text-4xl font-semibold leading-[1.05] tracking-[-0.02em] text-heading sm:text-6xl sm:leading-[1.05]">
+          <h1 className="mt-4 font-display text-4xl font-extrabold leading-[1.05] tracking-[-0.02em] text-heading sm:text-6xl sm:leading-[1.05]">
             {post.title}
           </h1>
           <p className="mt-5 text-lg leading-relaxed text-ink sm:text-xl">{post.excerpt}</p>
@@ -126,7 +126,7 @@ export default function NewsletterPost() {
           {nextPost && (
             <Link to={`/newsletter/${nextPost.slug}`} className="group max-w-xs text-left sm:text-right">
               <span className="block text-sm text-muted">Read next</span>
-              <span className="mt-1 block font-display text-base font-semibold leading-snug tracking-tight text-heading transition-colors duration-150 group-hover:text-brand-slate dark:group-hover:text-brand-teal">
+              <span className="mt-1 block font-display text-base font-extrabold leading-snug tracking-tight text-heading transition-colors duration-150 group-hover:text-brand-slate dark:group-hover:text-brand-teal">
                 {nextPost.title}
               </span>
             </Link>

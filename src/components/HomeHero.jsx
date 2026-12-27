@@ -29,7 +29,7 @@ export default function HomeHero() {
         <div className="container-content py-7 sm:py-9 lg:pb-12 lg:pt-0">
           <h1
             id="home-hero-title"
-            className="font-display text-[clamp(2.125rem,4.5vw,4rem)] font-semibold leading-[1.02] tracking-[-0.02em] text-heading [text-wrap:balance] lg:leading-[1.02] lg:text-white"
+            className="font-display text-[clamp(2.125rem,4.5vw,4rem)] font-extrabold leading-[1.02] tracking-[-0.02em] text-heading [text-wrap:balance] lg:leading-[1.02] lg:text-white"
           >
             Free laptops for Houston students, fixed up by three high schoolers
           </h1>

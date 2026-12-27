@@ -42,7 +42,7 @@ export default function GetInvolved() {
 
       <section className="border-b border-line">
         <div className="container-content py-12 sm:py-16">
-          <h1 className="max-w-3xl font-display text-4xl font-semibold leading-[1.05] tracking-[-0.02em] text-heading sm:text-6xl sm:leading-[1.05]">
+          <h1 className="max-w-3xl font-display text-4xl font-extrabold leading-[1.05] tracking-[-0.02em] text-heading sm:text-6xl sm:leading-[1.05]">
             Get involved
           </h1>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink sm:text-xl">
@@ -55,13 +55,13 @@ export default function GetInvolved() {
       {/* ---- Give ---- */}
       <section id="give" className="scroll-mt-24 py-12 sm:py-16">
         <div className="container-content">
-          <h2 className="font-display text-3xl font-semibold leading-[1.08] tracking-[-0.015em] text-heading sm:text-4xl sm:leading-[1.08]">
+          <h2 className="font-display text-3xl font-extrabold leading-[1.08] tracking-[-0.015em] text-heading sm:text-4xl sm:leading-[1.08]">
             Give
           </h2>
 
           <div className="mt-8 divide-y divide-line border-t border-line">
             <article className={sectionRow}>
-              <h3 className="font-display text-2xl font-semibold leading-[1.08] tracking-[-0.015em] text-heading sm:text-3xl sm:leading-[1.08]">
+              <h3 className="font-display text-2xl font-extrabold leading-[1.08] tracking-[-0.015em] text-heading sm:text-3xl sm:leading-[1.08]">
                 Money
               </h3>
               <div className="max-w-2xl">
@@ -80,7 +80,7 @@ export default function GetInvolved() {
             </article>
 
             <article className={sectionRow}>
-              <h3 className="font-display text-2xl font-semibold leading-[1.08] tracking-[-0.015em] text-heading sm:text-3xl sm:leading-[1.08]">
+              <h3 className="font-display text-2xl font-extrabold leading-[1.08] tracking-[-0.015em] text-heading sm:text-3xl sm:leading-[1.08]">
                 Supplies
               </h3>
               <div className="max-w-2xl">
@@ -100,7 +100,7 @@ export default function GetInvolved() {
             </article>
 
             <article className={sectionRow}>
-              <h3 className="font-display text-2xl font-semibold leading-[1.08] tracking-[-0.015em] text-heading sm:text-3xl sm:leading-[1.08]">
+              <h3 className="font-display text-2xl font-extrabold leading-[1.08] tracking-[-0.015em] text-heading sm:text-3xl sm:leading-[1.08]">
                 Laptops
               </h3>
               <div className="max-w-2xl">
@@ -139,7 +139,7 @@ export default function GetInvolved() {
             className="mt-12 grid scroll-mt-24 gap-10 border-t border-line pt-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16"
           >
             <div>
-              <h3 className="font-display text-2xl font-semibold leading-[1.08] tracking-[-0.015em] text-heading sm:text-3xl sm:leading-[1.08]">
+              <h3 className="font-display text-2xl font-extrabold leading-[1.08] tracking-[-0.015em] text-heading sm:text-3xl sm:leading-[1.08]">
                 What happens to donated laptops
               </h3>
               <p className="mt-5 max-w-md text-base leading-relaxed text-ink sm:text-lg">
@@ -159,7 +159,7 @@ export default function GetInvolved() {
                     {index + 1}
                   </span>
                   <div>
-                    <h4 className="text-lg font-semibold leading-snug tracking-tight text-heading">
+                    <h4 className="text-lg font-extrabold leading-snug tracking-tight text-heading">
                       {step.title}
                     </h4>
                     <p className="mt-1.5 max-w-2xl text-base leading-relaxed text-ink">
@@ -182,7 +182,7 @@ export default function GetInvolved() {
           <div>
             <h2
               id="volunteer-title"
-              className="font-display text-2xl font-semibold leading-[1.08] tracking-[-0.015em] text-heading sm:text-3xl sm:leading-[1.08]"
+              className="font-display text-2xl font-extrabold leading-[1.08] tracking-[-0.015em] text-heading sm:text-3xl sm:leading-[1.08]"
             >
               Want to help on the bench?
             </h2>
@@ -202,7 +202,7 @@ export default function GetInvolved() {
       <section id="contact" className="scroll-mt-24 py-14 sm:py-16">
         <div className="container-content grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
           <div>
-            <h2 className="font-display text-3xl font-semibold leading-[1.08] tracking-[-0.015em] text-heading sm:text-4xl sm:leading-[1.08]">
+            <h2 className="font-display text-3xl font-extrabold leading-[1.08] tracking-[-0.015em] text-heading sm:text-4xl sm:leading-[1.08]">
               Contact
             </h2>
             <p className="mt-5 max-w-md text-base leading-relaxed text-ink sm:text-lg">

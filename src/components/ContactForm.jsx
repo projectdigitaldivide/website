@@ -37,7 +37,7 @@ export default function ContactForm({ defaultReason = '' }) {
     return (
       <div>
         <CheckCircle2 className="text-brand-teal" size={28} aria-hidden="true" />
-        <h3 className="mt-4 font-display text-2xl font-semibold leading-[1.08] tracking-[-0.015em]">Thanks for reaching out.</h3>
+        <h3 className="mt-4 font-display text-2xl font-extrabold leading-[1.08] tracking-[-0.015em]">Thanks for reaching out.</h3>
         <p className="mt-2 max-w-sm text-base leading-relaxed text-ink">
           We will get back to you at the email you gave us.
         </p>

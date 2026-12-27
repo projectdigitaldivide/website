@@ -34,7 +34,7 @@ export default function Numbers() {
       {/* ---- Header ---- */}
       <section>
         <div className="container-content pb-10 pt-12 sm:pb-14 sm:pt-16">
-          <h1 className="font-display text-4xl font-semibold leading-[1.05] tracking-[-0.02em] text-heading sm:text-6xl sm:leading-[1.05]">
+          <h1 className="font-display text-4xl font-extrabold leading-[1.05] tracking-[-0.02em] text-heading sm:text-6xl sm:leading-[1.05]">
             Numbers
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-ink sm:text-lg">
@@ -56,7 +56,7 @@ export default function Numbers() {
       {/* ---- What we collected ---- */}
       <section className="border-t border-line py-16 sm:py-20">
         <div className="container-content">
-          <h2 className="font-display text-3xl font-semibold leading-[1.08] tracking-[-0.015em] text-heading sm:text-4xl sm:leading-[1.08]">
+          <h2 className="font-display text-3xl font-extrabold leading-[1.08] tracking-[-0.015em] text-heading sm:text-4xl sm:leading-[1.08]">
             What we collected
           </h2>
 
@@ -72,7 +72,7 @@ export default function Numbers() {
                 <p className="mt-5 text-sm text-muted">
                   {card.district} · {card.count} units
                 </p>
-                <h3 className="mt-1 text-xl font-semibold leading-tight tracking-tight">
+                <h3 className="mt-1 text-xl font-extrabold leading-tight tracking-tight">
                   {card.name}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-ink">{card.specs.join(' · ')}</p>
@@ -99,7 +99,7 @@ export default function Numbers() {
       {/* ---- Bench progress / OS notes ---- */}
       <section className="border-y border-line bg-wash py-16 sm:py-20">
         <div className="container-content">
-          <h2 className="font-display text-3xl font-semibold leading-[1.08] tracking-[-0.015em] text-heading sm:text-4xl sm:leading-[1.08]">
+          <h2 className="font-display text-3xl font-extrabold leading-[1.08] tracking-[-0.015em] text-heading sm:text-4xl sm:leading-[1.08]">
             OS notes from the bench
           </h2>
           <p className="mt-3 max-w-xl text-base leading-relaxed text-ink sm:text-[17px]">
@@ -111,7 +111,7 @@ export default function Numbers() {
 
           <div className="mt-8 grid gap-10 lg:grid-cols-2 lg:gap-14">
             <div>
-              <h3 className="text-xl font-semibold leading-tight tracking-tight">
+              <h3 className="text-xl font-extrabold leading-tight tracking-tight">
                 Operating systems in testing
               </h3>
               <ul className="mt-4 border-t border-line">
@@ -124,7 +124,7 @@ export default function Numbers() {
             </div>
 
             <div>
-              <h3 className="text-xl font-semibold leading-tight tracking-tight">What we check</h3>
+              <h3 className="text-xl font-extrabold leading-tight tracking-tight">What we check</h3>
               <ul className="mt-4 grid gap-3">
                 {bench.checks.map((check) => (
                   <li
@@ -152,7 +152,7 @@ export default function Numbers() {
       {/* ---- Where it came from ---- */}
       <section className="py-16 sm:py-20">
         <div className="container-content">
-          <h2 className="font-display text-3xl font-semibold leading-[1.08] tracking-[-0.015em] text-heading sm:text-4xl sm:leading-[1.08]">
+          <h2 className="font-display text-3xl font-extrabold leading-[1.08] tracking-[-0.015em] text-heading sm:text-4xl sm:leading-[1.08]">
             Where it came from
           </h2>
           <p className="mt-3 max-w-xl text-base leading-relaxed text-ink">
@@ -175,7 +175,7 @@ export default function Numbers() {
                     className="logo-mark"
                   />
                 </div>
-                <h3 className="mt-4 text-xl font-semibold leading-tight tracking-tight">
+                <h3 className="mt-4 text-xl font-extrabold leading-tight tracking-tight">
                   {batch.district}
                 </h3>
                 <p className="mt-1 text-base font-medium text-ink">{batch.model}</p>
@@ -198,7 +198,7 @@ export default function Numbers() {
       <section className="border-t border-line py-12 sm:py-16">
         <div className="container-content">
           <details className="group">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-xl font-semibold tracking-tight text-heading sm:text-2xl [&::-webkit-details-marker]:hidden">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-xl font-extrabold tracking-tight text-heading sm:text-2xl [&::-webkit-details-marker]:hidden">
               How we estimated these values
               <ChevronDown
                 size={20}
@@ -228,7 +228,7 @@ export default function Numbers() {
                     key={note.title}
                     className="grid gap-1.5 border-t border-line py-5 sm:grid-cols-[0.8fr_1.2fr] sm:gap-6"
                   >
-                    <h3 className="text-base font-semibold leading-snug tracking-tight text-heading">
+                    <h3 className="text-base font-extrabold leading-snug tracking-tight text-heading">
                       {note.title}
                     </h3>
                     <p className="text-base leading-relaxed text-ink">{note.body}</p>
@@ -248,12 +248,12 @@ export default function Numbers() {
       {/* ---- Links ---- */}
       <section className="border-t border-line py-12 sm:py-16">
         <div className="container-content">
-          <h2 className="font-display text-3xl font-semibold leading-[1.08] tracking-[-0.015em] text-heading sm:text-4xl sm:leading-[1.08]">
+          <h2 className="font-display text-3xl font-extrabold leading-[1.08] tracking-[-0.015em] text-heading sm:text-4xl sm:leading-[1.08]">
             Where to go next
           </h2>
           <ul className="mt-8 grid gap-8 border-t border-line pt-8 sm:grid-cols-3 sm:gap-10">
             <li>
-              <h3 className="text-lg font-semibold leading-snug tracking-tight text-heading">
+              <h3 className="text-lg font-extrabold leading-snug tracking-tight text-heading">
                 Read the pickup stories
               </h3>
               <p className="mt-2 text-base leading-relaxed text-ink">
@@ -265,7 +265,7 @@ export default function Numbers() {
               </Link>
             </li>
             <li>
-              <h3 className="text-lg font-semibold leading-snug tracking-tight text-heading">
+              <h3 className="text-lg font-extrabold leading-snug tracking-tight text-heading">
                 Meet the team
               </h3>
               <p className="mt-2 text-base leading-relaxed text-ink">
@@ -277,7 +277,7 @@ export default function Numbers() {
               </Link>
             </li>
             <li>
-              <h3 className="text-lg font-semibold leading-snug tracking-tight text-heading">
+              <h3 className="text-lg font-extrabold leading-snug tracking-tight text-heading">
                 Help the next step
               </h3>
               <p className="mt-2 text-base leading-relaxed text-ink">
