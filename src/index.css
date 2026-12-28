@@ -33,6 +33,7 @@
 
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
   --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   --focus: var(--brand-slate);
   color-scheme: light;
@@ -94,6 +95,112 @@
 @layer components {
   .container-content {
     @apply mx-auto w-full max-w-content px-5 sm:px-8;
+  }
+
+  /* Home page palette. Scoped to .home-pdd so the rest of the site keeps the
+     base tokens. Light values follow the redesign brief; dark values keep
+     contrast readable when the site theme toggle adds `html.dark`. */
+  .home-pdd {
+    --pdd-bg: #FAFAFA;
+    --pdd-dot: #CBD5E1;
+    --pdd-ink: #0F172A;
+    --pdd-muted: #475569;
+    --pdd-card: #FFFFFF;
+    --pdd-line: #0F172A;
+    --pdd-shadow: #0F172A;
+    --pdd-teal: #0D9488;
+    --pdd-teal-text: #0F766E;
+    --pdd-teal-hover: #0F766E;
+    --pdd-teal-soft: #CCFBF1;
+    --pdd-orange: #F97316;
+    --pdd-orange-hover: #EA580C;
+    --pdd-on-orange: #0F172A;
+    --focus: var(--pdd-teal-hover);
+
+    color-scheme: light;
+    color: var(--pdd-ink);
+    background-color: var(--pdd-bg);
+    background-image: radial-gradient(var(--pdd-dot) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  .dark .home-pdd {
+    --pdd-bg: #0B1220;
+    --pdd-dot: #1E293B;
+    --pdd-ink: #F1F5F9;
+    --pdd-muted: #A6B4C8;
+    --pdd-card: #101C2F;
+    --pdd-line: #94A3B8;
+    --pdd-shadow: #020617;
+    --pdd-teal: #2DD4BF;
+    --pdd-teal-text: #2DD4BF;
+    --pdd-teal-hover: #5EEAD4;
+    --pdd-teal-soft: #123241;
+    --pdd-orange: #FB923C;
+    --pdd-orange-hover: #FDBA74;
+    --pdd-on-orange: #0B1220;
+    --focus: var(--pdd-teal);
+
+    color-scheme: dark;
+  }
+
+  /* If the deferred motion code fails to load, keep revealed sections visible. */
+  .home-pdd.motion-off [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .pdd-mono {
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .pdd-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 2px solid var(--pdd-line);
+    border-radius: 12px;
+    padding: 0.9rem 1.35rem;
+    background-color: var(--pdd-card);
+    color: var(--pdd-ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.15;
+    box-shadow: 4px 4px 0 var(--pdd-shadow);
+    transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease,
+      border-color 160ms ease, color 160ms ease;
+  }
+
+  .pdd-btn:hover {
+    transform: translate(-2px, -2px);
+    background-color: var(--pdd-teal-soft);
+    box-shadow: 6px 6px 0 var(--pdd-shadow);
+  }
+
+  .pdd-btn:active {
+    transform: translate(3px, 3px);
+    box-shadow: 0 0 0 var(--pdd-shadow);
+  }
+
+  .pdd-btn-primary {
+    background-color: var(--pdd-orange);
+    border-color: var(--pdd-on-orange);
+    color: var(--pdd-on-orange);
+    box-shadow: 4px 4px 0 var(--pdd-on-orange);
+  }
+
+  .pdd-btn-primary:hover {
+    background-color: var(--pdd-orange-hover);
+    border-color: var(--pdd-on-orange);
+    box-shadow: 6px 6px 0 var(--pdd-on-orange);
+  }
+
+  .pdd-btn-primary:active {
+    box-shadow: 0 0 0 var(--pdd-on-orange);
   }
 
   .btn-primary {
@@ -260,6 +367,10 @@
   }
   .photo-zoom {
     transform: none !important;
+  }
+  .pdd-btn:hover,
+  .pdd-btn:active {
+    transform: none;
   }
   *,
   *::before,
