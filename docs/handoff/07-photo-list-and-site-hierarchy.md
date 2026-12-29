@@ -1,12 +1,12 @@
-# Chapter 7 - The 13 LinkedIn photos and the site hierarchy
+# Chapter 7 - The 13 pickup and build photos and the site hierarchy
 
 Part of [HANDOFF.md](../../HANDOFF.md). Quick handoff reference. It records the site as it stands on December 29, 2026, after the December 26 crop removal.
 
 **Source of truth.** This chapter was checked against the code on December 29, 2026, after the December 28 Home redesign and follow-up: `src/App.jsx`, `src/components/Navbar.jsx`, `src/components/Footer.jsx`, `src/components/Layout.jsx`, the page files in `src/pages/`, the post files in `src/content/posts/`, `src/data/photos.js`, `src/data/inventory.js`, `public/sitemap.xml`, and `public/photos/README.md`. Some body text in `HANDOFF.md` and chapters 1, 3, and 4 is older than its top update blocks (December 25 and December 28); when they disagree, trust the code and this chapter. Chapter 4 section 9.2 has the full photo table with `li_` numbers. `public/photos/README.md` shows the album.
 
-## Part A - The 13 LinkedIn photos
+## Part A - The 13 pickup and build photos
 
-All 13 photos come from 3 public posts on the project's LinkedIn page. They are the exact 800 px copies that LinkedIn serves (800x533 each; `klein-pickup-3.jpg` is 800x531). The 3 Klein ISD photos live in `public/news/`. The 10 Alvin ISD and build-session photos live in `public/photos/`. Twelve of the 13 earn a record in `src/data/photos.js`; `joshua-coffee-break.jpg` does not (it is used only through the story post Markdown). Alt text describes each frame. On every page other than Home, placements use the shared `Photo` component (3:2 unless noted) with `rounded-xl` and no frame, and there are no visible captions. Home is the exception since the December 28 redesign: `src/pages/Home.jsx` draws its own photos and does not import `photos.js`. Its `PhotoStack` prints have white frames, a slight tilt, and small uppercase caption strips; the batch, latest-update, and bench photos sit inside Home cards.
+All 13 photos were first posted in 3 public posts on the project's LinkedIn page. Since December 29, 2026, the site uses the team's full-resolution originals (2304x1536 each; `klein-pickup-3.jpg` is 2223x1478). The 3 Klein ISD photos live in `public/news/`. The 10 Alvin ISD and build-session photos live in `public/photos/`. Twelve of the 13 earn a record in `src/data/photos.js`; `joshua-coffee-break.jpg` does not (it is used only through the story post Markdown). Alt text describes each frame. On every page other than Home, placements use the shared `Photo` component (3:2 unless noted) with `rounded-xl` and no frame, and there are no visible captions. Home is the exception since the December 28 redesign: `src/pages/Home.jsx` draws its own photos and does not import `photos.js`. Its `PhotoStack` prints have white frames, a slight tilt, and small uppercase caption strips; the batch, latest-update, and bench photos sit inside Home cards.
 
 ### Post 1 - Klein ISD pickup, December 20, 2026
 
@@ -49,7 +49,7 @@ Source: [Project Digital Divide is a student-run project in Pearland, Texas](htt
 - **`src/data/photos.js` keys:** `kleinWarehouse` (li_01), `kleinCar` (li_02), `kleinTrunk` (li_03), `michelleLaptops` (li_04), `michelleLaughing` (li_07), `joshuaWorking` (li_08), `alvinLoading` (li_09), `alvinTrunk` (li_10), `alvinHandTruck` (li_13), `laptopStacks` (li_12), `josephStacks` (li_11), `asleepOnLaptops` (li_06), and `benchJoshua` (`/bench-joshua.jpg`). The map holds `src` and `alt` only. Home no longer imports this map; its five photo paths are inline in `Home.jsx`.
 - **Story post Markdown:** the Alvin ISD post places li_04 through li_13 by direct image lines. Numbers batch photos live in `batches` in `src/data/inventory.js` (Alvin ISD = li_13, Klein ISD = li_02). Numbers card photos live in `inventoryCards` (Dell = li_12, Lenovo = li_03, chargers = no photo).
 - **Crops:** none remain. The three crop files from December 24 were deleted on December 26, 2026. About uses the originals `/team/evelyn.jpg` and `/team/rico.webp` in the 4:5 frame.
-- **Size limit:** all 13 files are 800 px wide, so they are soft on wide desktop tiles. Home's first `PhotoStack` photo `/photos/alvin-pickup-loading.jpg` is 800x533. Camera originals are an open item (chapter 4 section 9.3; chapter 5 open items).
+- **Resolution:** all 13 files are now the full-resolution originals, swapped in on December 29, 2026 (2304x1536; `klein-pickup-3.jpg` is 2223x1478). Home's first `PhotoStack` photo `/photos/alvin-pickup-loading.jpg` is 2304x1536.
 
 ## Part B - Site hierarchy
 

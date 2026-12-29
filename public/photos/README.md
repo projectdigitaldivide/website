@@ -2,7 +2,7 @@
 
 Real photos from Project Digital Divide pickups, build sessions, and the team. No stock photos and no AI-generated images.
 
-The 13 pickup and build photos in the first section come from the project's public LinkedIn page. They are the exact 800 px copies that LinkedIn serves. The website's alt text lives in [`src/data/photos.js`](../../src/data/photos.js). Photos show no visible captions on the site. The photos from the two November 14 LinkedIn posts are combined in the `100 laptops from Alvin ISD` story post.
+The 13 pickup and build photos in the first section now use the team's full-resolution originals (2304 x 1536; `klein-pickup-3.jpg` is 2223 x 1478). They were first posted on the project's public LinkedIn page, which serves 800 px copies. The website's alt text lives in [`src/data/photos.ts`](../../src/data/photos.ts). Photos show no visible captions on the site. The photos from the two November 14 LinkedIn posts are combined in the `100 laptops from Alvin ISD` story post.
 
 ## How to reference a photo
 
@@ -12,7 +12,7 @@ The 13 pickup and build photos in the first section come from the project's publ
 
 The raw link and the live site link return the image file itself. A `github.com/.../blob/main/...` link opens a GitHub page with the image in it.
 
-## LinkedIn photos
+## Pickup and build photos
 
 ### Klein ISD pickup, December 20, 2026
 

@@ -27,7 +27,7 @@ Part of [HANDOFF.md](../../HANDOFF.md).
 ## Open items
 
 1. **Automated browser visual & overflow check:** Chrome remote debugging (`DevToolsActivePort`) was not active in the build environment, so live visual inspection across `1440px` -> `320px` (light & dark) and interactive tab clicking in a real browser should be run next.
-2. **Higher-resolution camera originals:** The 13 LinkedIn photos are 800 px wide; replace with originals when provided by the team.
+2. **Higher-resolution camera originals:** Done December 29, 2026. The 13 pickup and build photos in `public/photos/` and `public/news/` are now the team's full-resolution originals (2304 × 1536; `klein-pickup-3.jpg` is 2223 × 1478), byte-for-byte copies of the camera and phone files.
 3. **Real Arduino workshop photos:** Currently uses `/photos/laptop-stacks.jpg` and `/photos/michelle-laughing.jpg` on `/work#workshop`.
 4. **Resend domain verification & live form test:** Ensure `RESEND_API_KEY` is configured in Vercel project environment variables for production form delivery.
 

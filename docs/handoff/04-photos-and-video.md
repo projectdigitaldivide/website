@@ -27,4 +27,4 @@ All 27 referenced media paths in `public/` remain untouched and verified:
   - `klein-isd-pickup.md`: `klein-pickup-1.jpg`, `klein-pickup-2.jpg`, `klein-pickup-3.jpg`
   - `alvin-isd-100-laptops.md` (`layout: story`): `alvin-pickup-loading.jpg` + `alvin-pickup-hand-truck.jpg`, `michelle-holding-laptops.jpg`, `laptop-stacks.jpg`, `joshua-working-laptop.jpg` + 5-photo extras grid (`alvin-pickup-trunk.jpg`, `joseph-with-stacks.jpg`, `joshua-coffee-break.jpg`, `michelle-laughing.jpg`, `asleep-on-laptops.jpg`).
 
-Rules: real photos only, no stock/AI images, no visible photo captions, and keep descriptive `alt` text on every image. Higher-resolution camera originals for the 800px LinkedIn photos remain an open swap item when supplied by the team.
+Rules: real photos only, no stock/AI images, no visible photo captions, and keep descriptive `alt` text on every image. On December 29, 2026, the 13 LinkedIn 800px photos were replaced with the team's full-resolution originals (2304 × 1536; `klein-pickup-3.jpg` is 2223 × 1478).
