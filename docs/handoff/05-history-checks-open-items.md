@@ -12,10 +12,13 @@ Part of [HANDOFF.md](../../HANDOFF.md).
    - Replaced `Newsreader` + muted slate/teal washes with `Plus Jakarta Sans` (700/800, `-0.03em` tracking), `Inter`, and `JetBrains Mono`, paired with crisp cream dot-grid paper (`#FAF8F3`), `#0F172A` Ink, `#46C0A9` Vibrant Teal, `#0D9488` Deep Teal, and `#A3E8DE` Pale Cyan (zero orange).
    - Applied `2px` ink borders, solid offset shadows, `3px` focus rings, `44px` minimum tap targets, `-3px` hover lifts, `0.98` active press, and zero-overshoot `SPRING_TACTILE` (`bounce: 0, duration: 0.35`) with instant opacity fades under `prefers-reduced-motion`.
    - Rebuilt Home with a Dark Ink cover (`alvin-pickup-loading.jpg` tilted white-framed print), 3 clickable ledger cards overlapping `joseph-with-stacks.jpg` + a 2-row monospace packing slip, an interactive 4-step `BenchPipeline` (`bench-joshua.jpg` + `"Bench proof"` sticker), an uneven 3-route placement spread (`Build It, Keep It Workshops` wide feature with `michelle-holding-laptops.jpg` + `Counselor Referrals` + `2-Week Lending`), the interactive Bright Teal **HCB Parts Calculator** (`?amount=[cents]`), and a left-aligned latest update card. Removed the Arduino teaser from Home.
+3. **Four separate newsletter posts restored (commit `4e5acbc`, rebased onto `661a0c6`):**
+   - Split the merged `alvin-isd-100-laptops.md` back into `second-build-session.md`, `introducing-project-digital-divide.md`, and `welcome.md` alongside `klein-isd-pickup.md`, with clean copy, a 2-column trailing photo grid on `/updates/[slug]`, and `308` redirects from `/updates/alvin-isd-100-laptops` and `/newsletter/alvin-isd-100-laptops`.
+   - Preserved `317c662` (`README.md` Next.js update) and `661a0c6` (full-resolution originals for all 13 pickup and build photos).
 
 ## Checks run (December 29, 2026)
 
-- `npm run typecheck && npm run build`: **passed** (0 errors, 13/13 static routes built).
+- `npm run typecheck && npm run build`: **passed** (0 errors, 15/15 static routes built).
 - Static asset & anti-slop audit: 27/27 unique `public/` media paths exist (0 missing); 0 `Newsreader`/`font-serif` refs; 0 orange palette refs; 5 unique Home photos (0 repeats); `SPRING_TACTILE` `bounce: 0`; `3px` focus ring; `44px` min tap targets; `whitespace-nowrap` on HCB donate button.
 - `curl` checks against production `next start`:
   - `200` on `/`, `/work`, `/updates`, `/updates/klein-isd-pickup`, `/updates/alvin-isd-100-laptops`, `/about`, `/action`, `/sitemap.xml`, `/robots.txt`.
@@ -42,7 +45,7 @@ src/app/
   globals.css                 Tokens, 2px borders, offset shadows, dot-grid/blueprint textures, prose, print rules
   page.tsx                    Home ("One issue: from pickup to desk")
   not-found.tsx               HTTP 404 page
-  sitemap.ts / robots.ts      Dynamic sitemap (7 URLs) & robots.txt
+  sitemap.ts / robots.ts      Dynamic sitemap (9 URLs) & robots.txt
   api/submit/route.ts         Resend contact + volunteer POST handler
   work/page.tsx               Hardware & Numbers + 8-week Arduino Workshop
   updates/page.tsx            Updates list
