@@ -46,7 +46,7 @@ src/app/
   api/submit/route.ts         Resend contact + volunteer POST handler
   work/page.tsx               Hardware & Numbers + 8-week Arduino Workshop
   updates/page.tsx            Updates list
-  updates/[slug]/page.tsx     SSG article & story renderer
+  updates/[slug]/page.tsx     SSG article renderer (with 2-column trailing photo grid)
   about/page.tsx              Team, first-meeting video, wider circle, quote
   action/page.tsx             Take Action (Request / Donate / Volunteer hub)
 src/components/
@@ -55,11 +55,10 @@ src/components/
   ContactForm.tsx, VolunteerForm.tsx
   home/BenchPipeline.tsx, home/PartsCalculator.tsx
   work/BenchInspector.tsx, work/WorkshopExplorer.tsx, work/CurriculumIcons.tsx
-  updates/StoryArticle.tsx
   about/VideoFeature.tsx
   action/ActionHub.tsx
 src/data/                     site.ts, inventory.ts, team.ts, contributors.ts, testimonials.ts, photos.ts, curriculum.ts
 src/lib/posts.ts              Server-side Markdown loader + UTC date formatter
-src/content/posts/            klein-isd-pickup.md, alvin-isd-100-laptops.md
+src/content/posts/            klein-isd-pickup.md, second-build-session.md, introducing-project-digital-divide.md, welcome.md
 public/                       All real photos, team portraits, district logos, first-meeting video & poster
 ```

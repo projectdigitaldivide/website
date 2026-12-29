@@ -31,7 +31,7 @@ This is the master handoff for the website. Read it before changing anything. It
 | Routes (5 pages + article + 404) | `/` (Home), `/work` (Hardware & Numbers + Arduino Workshop), `/updates` & `/updates/[slug]` (Markdown & story posts), `/about` (Team, video, districts, quote), `/action` (Request / Donate / Volunteer tabbed hub), plus real HTTP `404` (`not-found.tsx`). |
 | Permanent redirects (`308`) | `/numbers` -> `/work`, `/workshop` -> `/work#workshop`, `/curriculum` -> `/work#workshop`, `/newsletter` -> `/updates`, `/newsletter/:slug` -> `/updates/:slug`, `/get-involved` -> `/action`, `/donate` -> `/action#donate`, `/volunteer` -> `/action#volunteer`, `/request` -> `/action#request`. `/hardware` intentionally returns `404`. |
 | API & Forms | `src/app/api/submit/route.ts` (`POST /api/submit` via Resend; supports `form: 'contact'` and `form: 'volunteer'`, plus `_gotcha` honeypot returning `200 {"ok":true}`). |
-| SEO & Crawling | Next.js Metadata API in `src/app/layout.tsx` and page exports; dynamic `src/app/sitemap.ts` (7 canonical URLs: 5 static + 2 posts) and `src/app/robots.ts`; `NGO` JSON-LD (no `501(c)(3)` claim). |
+| SEO & Crawling | Next.js Metadata API in `src/app/layout.tsx` and page exports; dynamic `src/app/sitemap.ts` (9 canonical URLs: 5 static + 4 posts) and `src/app/robots.ts`; `NGO` JSON-LD (no `501(c)(3)` claim). |
 | Verification | `npm run typecheck` and `npm run build` pass (13/13 static routes); 27/27 referenced `public/` media paths exist; all `200` routes, `308` redirects, `404`s, `/api/submit` honeypot, and rendered Home HTML verified via `curl` against `next start`. Automated browser visual check pending (Chrome remote debugging not active in local environment). |
 
 ## One-paragraph summary

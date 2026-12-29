@@ -17,9 +17,9 @@ export default function UpdatesPage() {
 
   return (
     <>
-      <section className="border-b border-line">
+      <section className="border-b-2 border-line">
         <div className="container-page py-12 sm:py-16">
-          <h1 className="max-w-3xl font-display text-4xl font-extrabold leading-[1.04] tracking-[-0.025em] text-heading sm:text-6xl">
+          <h1 className="max-w-3xl font-display text-4xl font-extrabold leading-[1.04] tracking-[-0.03em] text-heading sm:text-6xl">
             Updates
           </h1>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink sm:text-xl">
@@ -35,26 +35,26 @@ export default function UpdatesPage() {
             <FadeUp>
               <Link
                 href={`/updates/${featured.slug}`}
-                className="group grid gap-8 overflow-hidden rounded-2xl border-2 border-line bg-surface shadow-[4px_4px_0_0_var(--border)] transition-colors hover:border-heading/25 lg:grid-cols-[1.15fr_0.85fr] lg:items-center"
+                className="card-tactile-interactive group grid overflow-hidden lg:grid-cols-[1.15fr_0.85fr] lg:items-center"
               >
-                <div className="overflow-hidden bg-wash">
+                <div className="overflow-hidden border-b-2 border-line bg-wash lg:border-b-0 lg:border-r-2">
                   <img
                     src={featured.image}
                     alt={featured.imageAlt}
-                    className="photo-hover aspect-[3/2] w-full object-cover"
+                    className="photo-hover aspect-[3/2] h-full w-full object-cover"
                   />
                 </div>
                 <div className="p-6 sm:p-8 lg:pr-10">
-                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs font-medium text-muted">
                     <time dateTime={featured.date}>{formatPostDate(featured.date)}</time>
                     {featured.status && (
                       <>
                         <span aria-hidden="true">&middot;</span>
-                        <span className="font-medium text-ink">{featured.status}</span>
+                        <span className="font-semibold text-heading">{featured.status}</span>
                       </>
                     )}
                   </div>
-                  <h2 className="mt-3 font-display text-3xl font-extrabold leading-[1.1] tracking-[-0.02em] text-heading sm:text-4xl">
+                  <h2 className="mt-3 font-display text-3xl font-extrabold leading-[1.08] tracking-[-0.03em] text-heading sm:text-4xl">
                     {featured.title}
                   </h2>
                   <p className="mt-4 text-base leading-relaxed text-ink sm:text-lg">
@@ -62,7 +62,11 @@ export default function UpdatesPage() {
                   </p>
                   <span className="link-more mt-6">
                     Read the article
-                    <ArrowRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />
+                    <ArrowRight
+                      size={16}
+                      aria-hidden="true"
+                      className="transition-transform group-hover:translate-x-0.5"
+                    />
                   </span>
                 </div>
               </Link>
@@ -72,19 +76,19 @@ export default function UpdatesPage() {
       )}
 
       {earlier.length > 0 && (
-        <section className="border-t border-line bg-wash py-12 sm:py-16">
+        <section className="border-t-2 border-line bg-wash py-12 workshop-grid sm:py-16">
           <div className="container-page">
-            <h2 className="font-display text-2xl font-bold tracking-tight text-heading sm:text-3xl">
+            <h2 className="font-display text-2xl font-extrabold tracking-[-0.03em] text-heading sm:text-3xl">
               Earlier posts
             </h2>
-            <div className="mt-8 divide-y divide-line border-t border-line">
+            <div className="mt-8 grid gap-6 md:grid-cols-3">
               {earlier.map((post) => (
                 <Link
                   key={post.slug}
                   href={`/updates/${post.slug}`}
-                  className="group grid gap-6 py-8 sm:grid-cols-[15rem_1fr] sm:items-center sm:gap-8"
+                  className="card-tactile-interactive group flex flex-col overflow-hidden"
                 >
-                  <div className="overflow-hidden rounded-xl bg-surface">
+                  <div className="overflow-hidden border-b-2 border-line bg-surface">
                     <img
                       src={post.image}
                       alt={post.imageAlt}
@@ -92,25 +96,29 @@ export default function UpdatesPage() {
                       className="photo-hover aspect-[3/2] w-full object-cover"
                     />
                   </div>
-                  <div>
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-ink">
+                  <div className="flex flex-1 flex-col p-5 sm:p-6">
+                    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-xs font-medium text-muted">
                       <time dateTime={post.date}>{formatPostDate(post.date)}</time>
                       {post.status && (
                         <>
                           <span aria-hidden="true">&middot;</span>
-                          <span className="font-medium text-heading">{post.status}</span>
+                          <span className="font-semibold text-heading">{post.status}</span>
                         </>
                       )}
                     </div>
-                    <h3 className="mt-2 font-display text-2xl font-bold leading-snug tracking-tight text-heading">
+                    <h3 className="mt-2.5 font-display text-xl font-bold leading-snug tracking-[-0.02em] text-heading">
                       {post.title}
                     </h3>
-                    <p className="mt-2 max-w-2xl text-base leading-relaxed text-ink">
+                    <p className="mt-2 flex-1 text-sm leading-relaxed text-ink">
                       {post.excerpt}
                     </p>
-                    <span className="link-more mt-4">
+                    <span className="link-more mt-4 text-sm">
                       Read update
-                      <ArrowRight size={15} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />
+                      <ArrowRight
+                        size={15}
+                        aria-hidden="true"
+                        className="transition-transform group-hover:translate-x-0.5"
+                      />
                     </span>
                   </div>
                 </Link>
