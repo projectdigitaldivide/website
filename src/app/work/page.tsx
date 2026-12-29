@@ -59,7 +59,7 @@ export default function WorkPage() {
               <p className="text-sm text-muted">Last updated {inventoryUpdated}</p>
             </div>
 
-            <ul className="mt-10 grid grid-cols-2 gap-x-6 gap-y-8 border-y-2 border-line py-8 sm:grid-cols-4 sm:gap-0 sm:divide-x-2 sm:divide-line-soft">
+            <ul className="mt-10 grid grid-cols-2 gap-x-6 gap-y-8 border-y border-line py-8 sm:grid-cols-4 sm:gap-0 sm:divide-x sm:divide-line">
               <li className="sm:pr-8">
                 <p className="font-display text-4xl font-extrabold text-heading tabular-nums sm:text-5xl">
                   {inventoryTotals.laptops}
@@ -95,7 +95,7 @@ export default function WorkPage() {
               {inventoryCards.map((item) => (
                 <article
                   key={item.id}
-                  className="flex flex-col overflow-hidden rounded-2xl border-2 border-line bg-surface shadow-[4px_4px_0_0_var(--border)]"
+                  className="flex flex-col overflow-hidden rounded-xl border border-line bg-surface"
                 >
                   {item.photo ? (
                     <div className="overflow-hidden bg-wash">
@@ -107,7 +107,7 @@ export default function WorkPage() {
                       />
                     </div>
                   ) : (
-                    <div className="flex aspect-[4/3] flex-col justify-between border-b-2 border-line-soft bg-wash p-6 workshop-grid">
+                    <div className="flex aspect-[4/3] flex-col justify-between border-b border-line bg-wash p-6">
                       <span className="font-mono text-xs font-bold uppercase tracking-wider text-brand-teal-deep dark:text-[#A3E8DE]">
                         Accessories &middot; 200 bricks
                       </span>
@@ -158,7 +158,7 @@ export default function WorkPage() {
               {batches.map((batch) => (
                 <article
                   key={batch.district}
-                  className="overflow-hidden rounded-2xl border-2 border-line bg-surface shadow-[4px_4px_0_0_var(--border)]"
+                  className="overflow-hidden rounded-xl border border-line bg-surface"
                 >
                   <img
                     src={batch.photo}
@@ -195,7 +195,7 @@ export default function WorkPage() {
             </Link>
           </div>
 
-          <details className="rounded-2xl border-2 border-line bg-wash p-6 sm:p-8">
+          <details className="rounded-xl border border-line bg-wash p-6 sm:p-8">
             <summary className="cursor-pointer font-display text-2xl font-bold text-heading">
               How we estimated these values
             </summary>
@@ -203,7 +203,7 @@ export default function WorkPage() {
               <p className="max-w-3xl text-base leading-relaxed text-ink">{basisNote}</p>
               <div className="grid gap-4 sm:grid-cols-2">
                 {valueTotals.map((total) => (
-                  <div key={total.id} className="rounded-xl border-2 border-line bg-surface shadow-[3px_3px_0_0_var(--border)] p-5">
+                  <div key={total.id} className="rounded-lg border border-line bg-surface p-5">
                     <p className="text-sm font-medium text-muted">{total.basis}</p>
                     <p className="mt-1 font-display text-3xl font-extrabold text-heading">
                       {formatUsd(total.value)}
@@ -227,7 +227,7 @@ export default function WorkPage() {
 
       <section
         id="workshop"
-        className="scroll-mt-24 border-t border-line bg-wash py-16 workshop-grid sm:py-24"
+        className="scroll-mt-24 border-t border-line bg-wash py-16 sm:py-24"
       >
         <div className="container-page space-y-12">
           <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-14">
@@ -244,7 +244,7 @@ export default function WorkPage() {
                 Day, a 90-minute showcase.
               </p>
             </div>
-            <div className="overflow-hidden rounded-2xl border-2 border-line bg-surface shadow-[4px_4px_0_0_var(--border)] print:hidden">
+            <div className="overflow-hidden rounded-xl border border-line bg-surface print:hidden">
               <img
                 src={photos.laptopStacks.src}
                 alt={photos.laptopStacks.alt}
@@ -256,7 +256,7 @@ export default function WorkPage() {
 
           <WorkshopExplorer />
 
-          <div className="no-print flex flex-col gap-5 rounded-2xl border-2 border-line bg-surface shadow-[4px_4px_0_0_var(--border)] p-7 sm:flex-row sm:items-center sm:justify-between sm:p-9">
+          <div className="no-print flex flex-col gap-5 rounded-xl border border-line bg-surface p-7 sm:flex-row sm:items-center sm:justify-between sm:p-9">
             <div>
               <h3 className="font-display text-2xl font-bold text-heading sm:text-3xl">
                 Bring this workshop to your school.

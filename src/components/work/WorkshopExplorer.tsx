@@ -106,7 +106,7 @@ function AgendaBar({ agenda }: { agenda: AgendaItem[] }) {
 
 function PitchBlock() {
   return (
-    <div className="rounded-xl border-2 border-line-soft bg-wash p-5 sm:p-6">
+    <div className="rounded-lg border border-line bg-wash p-5 sm:p-6">
       <h4 className="font-display text-xl font-bold text-heading">60-second pitch frame</h4>
       <ul className="mt-3 space-y-2 text-base leading-relaxed text-ink">
         {pitchFrame.map((line) => (
@@ -145,7 +145,7 @@ export default function WorkshopExplorer() {
         </h3>
         <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {safetyRules.map((rule) => (
-            <div key={rule.id} className="rounded-2xl border-2 border-line bg-surface shadow-[4px_4px_0_0_var(--border)] p-5">
+            <div key={rule.id} className="rounded-xl border border-line bg-surface p-5">
               <SafetyIcon name={rule.id} className="h-12 w-12 text-heading" />
               <h4 className="mt-4 font-display text-xl font-bold text-heading">{rule.title}</h4>
               <p className="mt-1.5 text-sm leading-relaxed text-ink">{rule.detail}</p>
@@ -169,15 +169,15 @@ export default function WorkshopExplorer() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setSelectedIndex(idx)}
-                className={`flex min-h-[48px] min-w-[13rem] flex-col rounded-xl border-2 px-4 py-3 text-left transition-transform duration-150 hover:-translate-y-[2px] active:scale-[0.98] lg:min-w-0 ${
+                className={`flex min-h-[48px] min-w-[13rem] flex-col rounded-lg border px-4 py-3 text-left transition-colors lg:min-w-0 ${
                   active
-                    ? 'border-[#0F172A] bg-[#46C0A9] text-[#0F172A] shadow-[3px_3px_0_0_#0F172A]'
+                    ? 'border-[#0F172A] bg-[#0F172A] text-white dark:border-[#46C0A9] dark:bg-[#46C0A9] dark:text-[#0F172A]'
                     : 'border-line bg-surface text-heading hover:bg-wash'
                 }`}
               >
                 <span
                   className={`font-mono text-xs font-semibold ${
-                    active ? 'text-[#0F172A]/80' : 'text-brand-teal-deep dark:text-[#A3E8DE]'
+                    active ? 'text-[#A3E8DE] dark:text-[#0F172A]/80' : 'text-brand-teal-deep dark:text-[#A3E8DE]'
                   }`}
                 >
                   Week {week.number} &middot; {week.minutes} min
@@ -197,7 +197,7 @@ export default function WorkshopExplorer() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                className="rounded-2xl border-2 border-line bg-surface shadow-[4px_4px_0_0_var(--border)] p-6 sm:p-8 lg:p-10"
+                className="rounded-xl border border-line bg-surface p-6 sm:p-8 lg:p-10"
               >
                 <WeekContent week={current} />
                 <div className="mt-10 flex items-center justify-between gap-4 border-t border-line pt-6">
@@ -227,7 +227,7 @@ export default function WorkshopExplorer() {
         </div>
       </section>
 
-      <section id="capstone" className="rounded-2xl border-2 border-line bg-wash p-6 sm:p-10">
+      <section id="capstone" className="rounded-xl border border-line bg-wash p-6 sm:p-10">
         <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-start lg:gap-12">
           <div className="space-y-6">
             <div>
@@ -249,7 +249,7 @@ export default function WorkshopExplorer() {
           </div>
 
           <div className="space-y-6">
-            <div className="overflow-hidden rounded-xl border-2 border-line bg-surface shadow-[3px_3px_0_0_var(--border)] print:hidden">
+            <div className="overflow-hidden rounded-xl border border-line bg-surface print:hidden">
               <img
                 src="/photos/michelle-laughing.jpg"
                 alt="Michelle laughing beside an open laptop during a build session"
@@ -310,7 +310,7 @@ function WeekContent({ week }: { week: (typeof weeks)[number] }) {
           <h4 className="font-display text-xl font-bold text-heading">Pick a track</h4>
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             {week.tracks.map((track) => (
-              <div key={track.name} className="rounded-xl border-2 border-line-soft bg-wash p-5">
+              <div key={track.name} className="rounded-lg border border-line bg-wash p-5">
                 <p className="font-display text-lg font-bold text-heading">{track.name}</p>
                 {track.detail && <p className="mt-1.5 text-sm leading-relaxed text-ink">{track.detail}</p>}
                 {track.goal && <p className="mt-1.5 text-sm leading-relaxed text-ink">{track.goal}</p>}
@@ -329,7 +329,7 @@ function WeekContent({ week }: { week: (typeof weeks)[number] }) {
           {week.v1Rule && <p className="mt-2 text-sm font-medium text-ink">{week.v1Rule}</p>}
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             {week.missionCards.map((card) => (
-              <div key={card.id} className="rounded-xl border-2 border-line-soft bg-wash p-5">
+              <div key={card.id} className="rounded-lg border border-line bg-wash p-5">
                 <p className="font-display text-lg font-bold text-heading">{card.name}</p>
                 <p className="mt-1 font-mono text-sm text-brand-slate dark:text-brand-teal">
                   {card.concept}

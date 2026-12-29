@@ -23,7 +23,7 @@ Part of [HANDOFF.md](../../HANDOFF.md).
 
 | Route | File | Purpose |
 | --- | --- | --- |
-| `/` | `src/app/page.tsx` | Home ("One issue: from pickup to desk"): Dark Ink cover, 3 overlapping ledger cards + 2-row monospace packing slip, interactive `BenchPipeline` (`bench-joshua.jpg` + `"Bench proof"` sticker), uneven 3-route placement spread, Bright Teal `PartsCalculator` (`?amount=[cents]`), left-aligned latest update card. |
+| `/` | `src/app/page.tsx` | Home ("One issue: from pickup to desk"): Dark Ink cover, oversized typographic stats (`200`, `2`, `$0`) beside `joseph-with-stacks.jpg` + 2-row monospace packing slip, interactive `BenchPipeline` (`bench-joshua.jpg`), 3-route placement spread on `#F4F6F8`, Bright Teal `PartsCalculator` (`"Your donation (USD)"`, 2×2 presets, `?amount=[cents]`), left-aligned latest update card. |
 | `/work` | `src/app/work/page.tsx` | Hardware & Numbers (`#numbers`: 4 stats, 3 model blocks, interactive `BenchInspector`, batch cards, valuation `<details>` accordion) + separate 8-week Arduino Workshop (`#workshop`: safety rules, interactive `WorkshopExplorer` with copyable code & `@media print` handout, Demo Day capstone). |
 | `/updates` | `src/app/updates/page.tsx` | Featured newest post + earlier post list. |
 | `/updates/[slug]` | `src/app/updates/[slug]/page.tsx` | SSG article page (`StoryArticle` for `layout: story`; `react-markdown` for standard posts; `notFound()` for unknown slugs). |

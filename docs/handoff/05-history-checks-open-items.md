@@ -15,6 +15,14 @@ Part of [HANDOFF.md](../../HANDOFF.md).
 3. **Four separate newsletter posts restored (commit `4e5acbc`, rebased onto `661a0c6`):**
    - Split the merged `alvin-isd-100-laptops.md` back into `second-build-session.md`, `introducing-project-digital-divide.md`, and `welcome.md` alongside `klein-isd-pickup.md`, with clean copy, a 2-column trailing photo grid on `/updates/[slug]`, and `308` redirects from `/updates/alvin-isd-100-laptops` and `/newsletter/alvin-isd-100-laptops`.
    - Preserved `317c662` (`README.md` Next.js update) and `661a0c6` (full-resolution originals for all 13 pickup and build photos).
+4. **Visual de-AI pass (December 29, 2026):**
+   - Replaced cream `#FAF8F3` / `#F2EFE7` surfaces, `2px` black borders, and hard offset shadows with pure white (`#FFFFFF`), cool light gray (`#F4F6F8`), and quiet `1px` borders (`#E2E8F0` on light, `border-white/15` on dark) across `globals.css` and all pages/components.
+   - Slimmed `Navbar.tsx` into a `#FFFFFF` utility bar (`h-14 md:h-16`) with medium-weight links and a flat `rounded-md` teal `Request a laptop` button.
+   - Simplified Home hero buttons to one flat teal `Request a laptop` CTA plus text-and-arrow links, removed the tilted Polaroid frame, replaced the overlapping KPI cards with raw oversized typography (`200`, `2`, `$0`) separated by `border-white/15` dividers beside `joseph-with-stacks.jpg`, removed the `"Bench proof"` sticker, and tightened section spacing.
+   - Updated `PartsCalculator.tsx` with `"Your donation (USD)"` and a 2×2 preset grid.
+   - Fixed `/about` spacing by stacking `"First meeting, 2026."` above the video and turning `"Outreach & volunteers"` into an even 2-column card grid.
+   - Split the merged `alvin-isd-100-laptops.md` back into `second-build-session.md`, `introducing-project-digital-divide.md`, and `welcome.md` alongside `klein-isd-pickup.md`, with clean copy, a 2-column trailing photo grid on `/updates/[slug]`, and `308` redirects from `/updates/alvin-isd-100-laptops` and `/newsletter/alvin-isd-100-laptops`.
+   - Preserved `317c662` (`README.md` Next.js update) and `661a0c6` (full-resolution originals for all 13 pickup and build photos).
 
 ## Checks run (December 29, 2026)
 
@@ -25,7 +33,7 @@ Part of [HANDOFF.md](../../HANDOFF.md).
   - `308` redirects verified on all 9 legacy routes.
   - `404` verified on `/hardware` and `/nope`.
   - `POST /api/submit` with `{"_gotcha":"bot"}` returns `200 {"ok":true}`.
-  - Rendered Home HTML verified to contain all upgraded sections, packing slip rows, `"Bench proof"` sticker, route cards, `"We need chargers and SSDs."`, `?amount=2500`, and `"Latest update"`.
+  - Rendered Home HTML verified to contain `Your donation (USD)`, `First batch prepping now (0 placed yet)`, and zero leftover `Bench proof`, `bg-[#FAF8F3]`, or `shadow-[` classes.
 
 ## Open items
 
@@ -42,7 +50,7 @@ postcss.config.mjs            Tailwind v4 PostCSS plugin
 tsconfig.json                 TypeScript strict config with @/* alias
 src/app/
   layout.tsx                  Fonts (Plus Jakarta Sans, Inter, JetBrains Mono), metadata, JSON-LD, theme script
-  globals.css                 Tokens, 2px borders, offset shadows, dot-grid/blueprint textures, prose, print rules
+  globals.css                 Tokens, 1px borders, clean flat buttons/cards, dot-grid/blueprint textures, prose, print rules
   page.tsx                    Home ("One issue: from pickup to desk")
   not-found.tsx               HTTP 404 page
   sitemap.ts / robots.ts      Dynamic sitemap (9 URLs) & robots.txt

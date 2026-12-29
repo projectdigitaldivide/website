@@ -106,7 +106,7 @@ export default async function UpdateArticlePage({
           All updates
         </Link>
 
-        <header className="mt-6 border-b-2 border-line pb-8">
+        <header className="mt-6 border-b border-line pb-8">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs font-medium text-muted">
             <time dateTime={post.date}>{formatPostDate(post.date)}</time>
             {post.status && (
@@ -124,7 +124,7 @@ export default async function UpdateArticlePage({
 
         <div className="mt-10">
           {post.image && !coverInBody && (
-            <div className="mb-10 overflow-hidden rounded-xl border-2 border-line bg-wash shadow-[4px_4px_0_0_var(--border)]">
+            <div className="mb-10 overflow-hidden rounded-xl border border-line bg-wash">
               <img
                 src={post.image}
                 alt={post.imageAlt}
@@ -168,7 +168,7 @@ export default async function UpdateArticlePage({
               {gallery.map((img) => (
                 <div
                   key={img.src}
-                  className="overflow-hidden rounded-xl border-2 border-line bg-wash shadow-[3px_3px_0_0_var(--border)]"
+                  className="overflow-hidden rounded-xl border border-line bg-wash"
                 >
                   <img
                     src={img.src}
@@ -182,7 +182,7 @@ export default async function UpdateArticlePage({
           )}
         </div>
 
-        <footer className="mt-14 flex flex-col gap-5 border-t-2 border-line pt-8 sm:flex-row sm:items-center sm:justify-between">
+        <footer className="mt-14 flex flex-col gap-5 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between">
           <Link href="/updates" className="link-more">
             <ArrowLeft size={16} aria-hidden="true" />
             Back to all updates

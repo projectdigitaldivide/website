@@ -46,7 +46,7 @@ export default function ContactForm({
 
   if (status === 'success') {
     return (
-      <div className="rounded-2xl border-2 border-line bg-surface shadow-[4px_4px_0_0_var(--border)] p-7 sm:p-8">
+      <div className="rounded-xl border border-line bg-surface p-7 sm:p-8">
         <CheckCircle2 className="text-brand-teal" size={30} aria-hidden="true" />
         <h3 className="mt-4 font-display text-2xl font-bold tracking-tight text-heading">
           Thanks for reaching out.

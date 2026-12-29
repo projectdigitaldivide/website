@@ -17,7 +17,7 @@ export default function UpdatesPage() {
 
   return (
     <>
-      <section className="border-b-2 border-line">
+      <section className="border-b border-line">
         <div className="container-page py-12 sm:py-16">
           <h1 className="max-w-3xl font-display text-4xl font-extrabold leading-[1.04] tracking-[-0.03em] text-heading sm:text-6xl">
             Updates
@@ -37,7 +37,7 @@ export default function UpdatesPage() {
                 href={`/updates/${featured.slug}`}
                 className="card-tactile-interactive group grid overflow-hidden lg:grid-cols-[1.15fr_0.85fr] lg:items-center"
               >
-                <div className="overflow-hidden border-b-2 border-line bg-wash lg:border-b-0 lg:border-r-2">
+                <div className="overflow-hidden border-b border-line bg-wash lg:border-b-0 lg:border-r">
                   <img
                     src={featured.image}
                     alt={featured.imageAlt}
@@ -76,7 +76,7 @@ export default function UpdatesPage() {
       )}
 
       {earlier.length > 0 && (
-        <section className="border-t-2 border-line bg-wash py-12 workshop-grid sm:py-16">
+        <section className="border-t border-line bg-wash py-12 sm:py-16">
           <div className="container-page">
             <h2 className="font-display text-2xl font-extrabold tracking-[-0.03em] text-heading sm:text-3xl">
               Earlier posts
@@ -88,7 +88,7 @@ export default function UpdatesPage() {
                   href={`/updates/${post.slug}`}
                   className="card-tactile-interactive group flex flex-col overflow-hidden"
                 >
-                  <div className="overflow-hidden border-b-2 border-line bg-surface">
+                  <div className="overflow-hidden border-b border-line bg-surface">
                     <img
                       src={post.image}
                       alt={post.imageAlt}

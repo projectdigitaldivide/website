@@ -75,10 +75,10 @@ export default function BenchPipeline() {
             return (
               <div
                 key={stage.id}
-                className={`overflow-hidden rounded-xl border-2 border-line transition-transform duration-150 ${
+                className={`overflow-hidden rounded-xl border border-line transition-colors duration-150 ${
                   isActive
-                    ? 'bg-surface shadow-[4px_4px_0_0_var(--border)]'
-                    : 'bg-wash hover:-translate-y-[3px] active:scale-[0.98]'
+                    ? 'bg-surface'
+                    : 'bg-wash/60 hover:bg-wash'
                 }`}
               >
                 <button
@@ -90,19 +90,19 @@ export default function BenchPipeline() {
                 >
                   <div className="flex items-center gap-3.5">
                     <span
-                      className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md border-2 border-line ${
+                      className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border ${
                         isActive
-                          ? 'bg-[#46C0A9] text-[#0F172A]'
-                          : 'bg-surface text-heading'
+                          ? 'border-[#46C0A9] bg-[#46C0A9] text-[#0F172A]'
+                          : 'border-line bg-surface text-heading'
                       }`}
                     >
-                      <Check size={15} strokeWidth={2.75} aria-hidden="true" />
+                      <Check size={14} strokeWidth={2.5} aria-hidden="true" />
                     </span>
                     <span className="font-display text-lg font-bold text-heading">
                       {stage.title}
                     </span>
                   </div>
-                  <span className="shrink-0 font-mono text-xs font-semibold text-muted">
+                  <span className="shrink-0 font-mono text-xs font-medium text-muted">
                     {stage.code}
                   </span>
                 </button>
@@ -116,7 +116,7 @@ export default function BenchPipeline() {
                       transition={prefersReduced ? { duration: 0.12 } : SPRING_TACTILE}
                       className="overflow-hidden"
                     >
-                      <div className="border-t-2 border-line-soft px-5 pb-4 pt-3.5">
+                      <div className="border-t border-line-soft px-5 pb-4 pt-3.5">
                         <p className="text-base leading-relaxed text-ink">{stage.detail}</p>
                         <p className="mt-2 font-mono text-xs font-medium text-brand-teal-deep dark:text-[#A3E8DE]">
                           {stage.note}
@@ -131,20 +131,17 @@ export default function BenchPipeline() {
         </div>
       </div>
 
-      <div className="relative">
-        <div className="card-tactile relative overflow-hidden p-2.5 sm:p-3">
+      <div>
+        <div className="overflow-hidden rounded-xl border border-line bg-wash">
           <img
             src={photos.benchJoshua.src}
             alt={photos.benchJoshua.alt}
             loading="lazy"
-            className="aspect-[3/2] w-full rounded-lg object-cover"
+            className="aspect-[3/2] w-full object-cover"
           />
         </div>
-        <span className="absolute -top-3.5 right-4 inline-flex -rotate-2 items-center rounded-md border-2 border-[#0F172A] bg-[#46C0A9] px-3 py-1 font-mono text-xs font-bold uppercase tracking-wider text-[#0F172A] shadow-[2px_2px_0_0_#0F172A]">
-          Bench proof
-        </span>
-        <p className="mt-4 font-mono text-sm text-ink">
-          Active step: <span className="font-semibold text-heading">{active.title}</span>
+        <p className="mt-3 font-mono text-xs text-muted sm:text-sm">
+          Active step: <span className="font-medium text-heading">{active.title}</span>
         </p>
       </div>
     </div>

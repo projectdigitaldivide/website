@@ -37,7 +37,7 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <div className="overflow-hidden rounded-2xl border-2 border-line bg-wash">
+            <div className="overflow-hidden rounded-xl border border-line bg-wash">
               <img
                 src={photos.kleinWarehouse.src}
                 alt={photos.kleinWarehouse.alt}
@@ -48,30 +48,30 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="border-y border-line bg-wash py-16 sm:py-20">
-        <div className="container-page">
-          <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-14">
-            <FadeUp>
+      <section className="border-y border-line bg-wash py-12 sm:py-16">
+        <div className="container-page max-w-4xl">
+          <FadeUp className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div>
               <h2 className="font-display text-3xl font-extrabold leading-[1.08] tracking-[-0.02em] text-heading sm:text-4xl">
                 First meeting, 2026.
               </h2>
-              <p className="mt-4 text-base leading-relaxed text-ink sm:text-lg">
+              <p className="mt-2 text-base leading-relaxed text-ink sm:text-lg">
                 Thirty-two seconds from our first meeting.
               </p>
-              <Link href="/updates" className="link-more mt-6">
-                Read our updates
-                <ArrowRight size={16} aria-hidden="true" />
-              </Link>
-            </FadeUp>
+            </div>
+            <Link href="/updates" className="link-more shrink-0">
+              Read our updates
+              <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          </FadeUp>
 
-            <FadeUp delay={0.08}>
-              <VideoFeature />
-            </FadeUp>
-          </div>
+          <FadeUp delay={0.06} className="mt-6">
+            <VideoFeature />
+          </FadeUp>
         </div>
       </section>
 
-      <section className="py-16 sm:py-24">
+      <section className="py-12 sm:py-16">
         <div className="container-page">
           <FadeUp>
             <h2 className="font-display text-3xl font-extrabold leading-[1.08] tracking-[-0.02em] text-heading sm:text-4xl">
@@ -79,12 +79,12 @@ export default function AboutPage() {
             </h2>
           </FadeUp>
 
-          <StaggerGroup className="mt-10 grid gap-10 sm:grid-cols-3 sm:gap-8">
+          <StaggerGroup className="mt-8 grid gap-10 sm:grid-cols-3 sm:gap-8">
             {activeLeads.map((member) => (
               <StaggerItem key={member.name}>
                 <article className="flex flex-col">
                   {member.photo && (
-                    <div className="overflow-hidden rounded-2xl border-2 border-line bg-wash">
+                    <div className="overflow-hidden rounded-xl border border-line bg-wash">
                       <img
                         src={member.photo}
                         alt={member.name}
@@ -93,13 +93,13 @@ export default function AboutPage() {
                       />
                     </div>
                   )}
-                  <h3 className="mt-5 font-display text-2xl font-bold tracking-tight text-heading">
+                  <h3 className="mt-4 font-display text-2xl font-bold tracking-tight text-heading">
                     {member.name}
                   </h3>
                   <p className="mt-1 text-sm font-semibold text-brand-slate dark:text-brand-teal">
                     {member.focus}
                   </p>
-                  <p className="mt-3 text-base leading-relaxed text-ink">{member.bio}</p>
+                  <p className="mt-2.5 text-base leading-relaxed text-ink">{member.bio}</p>
                 </article>
               </StaggerItem>
             ))}
@@ -107,19 +107,22 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="border-t border-line bg-wash py-16 sm:py-24">
-        <div className="container-page space-y-16">
+      <section className="border-t border-line bg-wash py-12 sm:py-16">
+        <div className="container-page space-y-12">
           <div>
             <FadeUp>
               <h2 className="font-display text-3xl font-extrabold leading-[1.08] tracking-[-0.02em] text-heading sm:text-4xl">
                 Outreach &amp; volunteers
               </h2>
             </FadeUp>
-            <div className="mt-10 grid gap-10 sm:grid-cols-2 sm:gap-8">
+            <div className="mt-8 grid gap-6 md:grid-cols-2">
               {contributors.map((person) => (
-                <article key={person.name} className="grid gap-5 sm:grid-cols-[10rem_1fr] sm:items-start">
+                <article
+                  key={person.name}
+                  className="grid gap-5 rounded-xl border border-line bg-surface p-5 sm:grid-cols-[8.5rem_1fr] sm:items-start sm:p-6"
+                >
                   {person.photo && (
-                    <div className="overflow-hidden rounded-xl border-2 border-line bg-surface shadow-[3px_3px_0_0_var(--border)]">
+                    <div className="overflow-hidden rounded-lg border border-line bg-wash">
                       <img
                         src={person.photo}
                         alt={person.name}
@@ -142,12 +145,12 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <div className="border-t border-line pt-14">
+          <div className="border-t border-line pt-12">
             <FadeUp>
               <h2 className="font-display text-3xl font-extrabold leading-[1.08] tracking-[-0.02em] text-heading sm:text-4xl">
                 Districts &amp; sponsors
               </h2>
-              <p className="mt-3 max-w-xl text-base leading-relaxed text-ink sm:text-lg">
+              <p className="mt-2.5 max-w-xl text-base leading-relaxed text-ink sm:text-lg">
                 Two districts have donated retired devices.
               </p>
             </FadeUp>
@@ -156,7 +159,7 @@ export default function AboutPage() {
               {partners.map((partner) => (
                 <article
                   key={partner.name}
-                  className="rounded-2xl border-2 border-line bg-surface shadow-[4px_4px_0_0_var(--border)] p-6 sm:p-7"
+                  className="rounded-xl border border-line bg-surface p-6 sm:p-7"
                 >
                   <div className="flex items-center justify-between gap-4">
                     <img
@@ -178,7 +181,7 @@ export default function AboutPage() {
             </div>
 
             {sponsors.length === 0 && (
-              <div className="mt-8 flex flex-col gap-5 rounded-2xl border-2 border-line bg-surface shadow-[4px_4px_0_0_var(--border)] p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+              <div className="mt-6 flex flex-col gap-5 rounded-xl border border-line bg-surface p-6 sm:flex-row sm:items-center sm:justify-between sm:p-7">
                 <div>
                   <h3 className="font-display text-2xl font-bold tracking-tight text-heading">
                     Be our first sponsor
@@ -197,7 +200,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="border-t border-line py-16 sm:py-24">
+      <section className="border-t border-line py-12 sm:py-16">
         <div className="container-page max-w-4xl">
           <FadeUp>
             <h2 className="font-display text-3xl font-extrabold leading-[1.08] tracking-[-0.02em] text-heading sm:text-4xl">

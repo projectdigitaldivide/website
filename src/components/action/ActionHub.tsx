@@ -86,7 +86,7 @@ export default function ActionHub() {
       <div
         role="tablist"
         aria-label="Take action options"
-        className="inline-flex w-full flex-wrap gap-2 rounded-2xl border-2 border-line bg-wash p-2 sm:w-auto"
+        className="inline-flex w-full flex-wrap gap-1.5 rounded-lg border border-line bg-wash p-1.5 sm:w-auto"
       >
         {tabs.map((tab) => {
           const isActive = activeTab === tab.id
@@ -106,7 +106,7 @@ export default function ActionHub() {
               {isActive && (
                 <motion.span
                   layoutId="action-tab-pill"
-                  className="absolute inset-0 rounded-xl border-2 border-[#0F172A] bg-[#46C0A9] shadow-[2px_2px_0_0_#0F172A]"
+                  className="absolute inset-0 rounded-md bg-[#46C0A9]"
                   transition={{ type: 'spring', bounce: 0, duration: 0.35 }}
                 />
               )}
@@ -160,7 +160,7 @@ export default function ActionHub() {
               </ol>
             </div>
 
-            <div className="rounded-2xl border-2 border-line bg-surface shadow-[4px_4px_0_0_var(--border)] p-6 sm:p-8">
+            <div className="rounded-xl border border-line bg-surface p-6 sm:p-8">
               <h3 className="mb-6 font-display text-2xl font-bold tracking-tight text-heading">
                 Send a request
               </h3>
@@ -250,7 +250,7 @@ export default function ActionHub() {
             </div>
 
             <div className="grid gap-6 sm:grid-cols-2">
-              <div className="overflow-hidden rounded-2xl border-2 border-line bg-wash">
+              <div className="overflow-hidden rounded-xl border border-line bg-wash">
                 <img
                   src={photos.alvinTrunk.src}
                   alt={photos.alvinTrunk.alt}
@@ -258,7 +258,7 @@ export default function ActionHub() {
                   className="aspect-[3/2] w-full object-cover"
                 />
               </div>
-              <div className="overflow-hidden rounded-2xl border-2 border-line bg-wash">
+              <div className="overflow-hidden rounded-xl border border-line bg-wash">
                 <img
                   src={photos.kleinTrunk.src}
                   alt={photos.kleinTrunk.alt}
@@ -297,7 +297,7 @@ export default function ActionHub() {
 
             <div
               id="contact-note"
-              className="grid scroll-mt-24 gap-10 rounded-2xl border-2 border-line bg-wash p-6 sm:p-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14"
+              className="grid scroll-mt-24 gap-10 rounded-xl border border-line bg-wash p-6 sm:p-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14"
             >
               <div>
                 <h2 className="font-display text-2xl font-bold tracking-tight text-heading sm:text-3xl">
@@ -343,7 +343,7 @@ export default function ActionHub() {
             className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:gap-14"
           >
             <div>
-              <div className="overflow-hidden rounded-2xl border-2 border-line bg-wash">
+              <div className="overflow-hidden rounded-xl border border-line bg-wash">
                 <img
                   src={photos.michelleLaughing.src}
                   alt={photos.michelleLaughing.alt}
@@ -364,7 +364,7 @@ export default function ActionHub() {
               </ul>
             </div>
 
-            <div className="rounded-2xl border-2 border-line bg-surface shadow-[4px_4px_0_0_var(--border)] p-6 sm:p-8">
+            <div className="rounded-xl border border-line bg-surface p-6 sm:p-8">
               <h3 className="mb-6 font-display text-2xl font-bold tracking-tight text-heading">
                 Join the team
               </h3>

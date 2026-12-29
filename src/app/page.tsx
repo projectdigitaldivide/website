@@ -36,7 +36,7 @@ export default function HomePage() {
     <>
       <section className="overflow-x-clip bg-[#0F172A] text-white">
         <div className="container-page py-12 sm:py-16 lg:py-20">
-          <div className="grid gap-12 lg:grid-cols-[1.28fr_0.72fr] lg:items-center lg:gap-12">
+          <div className="grid gap-10 lg:grid-cols-[1.22fr_0.78fr] lg:items-center lg:gap-12">
             <div>
               <p className="font-mono text-sm font-medium text-[#A3E8DE]">
                 Pearland, TX &middot; Student-led
@@ -51,39 +51,38 @@ export default function HomePage() {
                 on our bench, and are preparing them for students at no cost to families.
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-3.5">
+              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
                 <Link
                   href="/action#request"
-                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border-2 border-[#0F172A] bg-[#46C0A9] px-5 py-3 text-[15px] font-bold text-[#0F172A] shadow-[3px_3px_0_0_#A3E8DE] transition-transform duration-150 hover:-translate-y-[3px] hover:bg-[#A3E8DE] active:scale-[0.98]"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md bg-[#46C0A9] px-5 py-2.5 text-[15px] font-semibold text-[#0F172A] transition-colors hover:bg-[#5CD0BA]"
                 >
                   Request a laptop
-                  <ArrowRight size={17} aria-hidden="true" />
+                  <ArrowRight size={16} aria-hidden="true" />
                 </Link>
                 <Link
                   href="/action"
-                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border-2 border-white/85 bg-transparent px-5 py-3 text-[15px] font-bold text-white transition-transform duration-150 hover:-translate-y-[3px] hover:bg-white/10 active:scale-[0.98]"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 text-[15px] font-medium text-slate-200 underline-offset-4 transition-colors hover:text-white hover:underline"
                 >
                   Get involved
+                  <span aria-hidden="true">&rarr;</span>
                 </Link>
-              </div>
-
-              <div className="mt-4">
                 <Link
                   href="/action#donate"
-                  className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-[#A3E8DE] underline decoration-[#A3E8DE]/60 underline-offset-4 transition-colors hover:text-white hover:decoration-white"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 text-[15px] font-medium text-[#A3E8DE] underline-offset-4 transition-colors hover:text-white hover:underline"
                 >
-                  Or chip in for parts &rarr;
+                  Or chip in for parts
+                  <span aria-hidden="true">&rarr;</span>
                 </Link>
               </div>
             </div>
 
             <div className="mx-auto w-full max-w-md lg:max-w-none">
-              <div className="rotate-[1.5deg] rounded-xl border-2 border-[#0F172A] bg-white p-2.5 shadow-[6px_6px_0_0_#46C0A9] sm:p-3">
+              <div className="overflow-hidden rounded-xl border border-white/15 bg-[#152033]">
                 <img
                   src={photos.alvinLoading.src}
                   alt={photos.alvinLoading.alt}
                   fetchPriority="high"
-                  className="aspect-[3/2] w-full rounded-md object-cover"
+                  className="aspect-[3/2] w-full object-cover"
                 />
               </div>
             </div>
@@ -91,10 +90,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="border-t border-white/15 bg-[#0F172A] pb-16 pt-6 text-white sm:pb-24 sm:pt-10">
+      <section className="border-t border-white/15 bg-[#0F172A] pb-14 pt-10 text-white sm:pb-16 sm:pt-12">
         <div className="container-page">
-          <div className="grid items-center gap-8 lg:grid-cols-[0.88fr_1.12fr] lg:gap-0">
-            <div className="overflow-hidden rounded-xl border-2 border-white/25 bg-[#152033]">
+          <div className="grid items-center gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:gap-12">
+            <div className="overflow-hidden rounded-xl border border-white/15 bg-[#152033]">
               <img
                 src={photos.josephStacks.src}
                 alt={photos.josephStacks.alt}
@@ -103,28 +102,30 @@ export default function HomePage() {
               />
             </div>
 
-            <div className="relative z-10 lg:-ml-16">
-              <div className="grid gap-3.5 sm:grid-cols-3">
+            <div>
+              <div className="grid grid-cols-3 divide-x divide-white/15">
                 {ledgerCards.map((card) => (
                   <Link
                     key={card.label}
                     href={card.href}
-                    className="flex min-h-[112px] flex-col justify-between rounded-xl border-2 border-[#0F172A] bg-[#FAF8F3] p-5 text-[#0F172A] shadow-[4px_4px_0_0_#46C0A9] transition-transform duration-150 hover:-translate-y-[3px] hover:shadow-[6px_6px_0_0_#A3E8DE] active:scale-[0.98]"
+                    className="group flex flex-col pr-3 pl-4 first:pl-0 last:pr-0 sm:pl-6 sm:pr-4"
                   >
-                    <span className="font-display text-4xl font-extrabold leading-none tracking-[-0.03em] text-[#0F172A] tabular-nums sm:text-[2.65rem]">
+                    <span className="font-display text-4xl font-extrabold leading-none tracking-[-0.03em] text-white tabular-nums transition-colors group-hover:text-[#A3E8DE] sm:text-5xl lg:text-[3.5rem]">
                       {card.value}
                     </span>
-                    <span className="mt-3 text-sm font-semibold text-[#334155]">{card.label}</span>
+                    <span className="mt-2.5 text-xs font-medium leading-snug text-slate-300 sm:text-sm">
+                      {card.label}
+                    </span>
                   </Link>
                 ))}
               </div>
-              <p className="mt-4 font-mono text-sm font-medium text-[#A3E8DE] lg:pl-2">
+              <p className="mt-6 font-mono text-sm font-medium text-[#A3E8DE]">
                 First batch prepping now (0 placed yet)
               </p>
             </div>
           </div>
 
-          <div className="mt-10 overflow-hidden rounded-xl border-2 border-white/25 bg-[#0B1220]">
+          <div className="mt-10 overflow-hidden rounded-xl border border-white/15 bg-[#0B1220]">
             <div className="border-b border-white/15 px-4 py-2.5 sm:px-6">
               <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#A3E8DE]">
                 Packing slip &middot; 2 collected batches
@@ -148,74 +149,76 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="border-t-2 border-line bg-canvas py-16 workshop-grid sm:py-24">
-        <div className="container-page space-y-20">
+      <section className="border-t border-line bg-canvas py-14 sm:py-20">
+        <div className="container-page">
           <BenchPipeline />
+        </div>
+      </section>
 
-          <div className="border-t-2 border-line-soft pt-16">
-            <FadeUp className="max-w-2xl">
-              <h2 className="font-display text-3xl font-extrabold leading-[1.06] text-heading sm:text-4xl">
-                Three ways laptops will reach students
-              </h2>
-              <p className="mt-3 text-base leading-relaxed text-ink sm:text-lg">
-                None of the three has started yet. We are finishing bench checks and logging every
-                device first.
-              </p>
-            </FadeUp>
+      <section className="border-t border-line bg-wash py-14 sm:py-18">
+        <div className="container-page">
+          <FadeUp className="max-w-2xl">
+            <h2 className="font-display text-3xl font-extrabold leading-[1.06] text-heading sm:text-4xl">
+              Three ways laptops will reach students
+            </h2>
+            <p className="mt-3 text-base leading-relaxed text-ink sm:text-lg">
+              None of the three has started yet. We are finishing bench checks and logging every
+              device first.
+            </p>
+          </FadeUp>
 
-            <div className="mt-8 space-y-5">
-              <article className="card-tactile overflow-hidden">
-                <div className="grid sm:grid-cols-[0.9fr_1.1fr] sm:items-center">
-                  <div className="border-b-2 border-line bg-wash sm:border-b-0 sm:border-r-2">
-                    <img
-                      src={photos.michelleLaptops.src}
-                      alt={photos.michelleLaptops.alt}
-                      loading="lazy"
-                      className="aspect-[3/2] h-full w-full object-cover"
-                    />
-                  </div>
-                  <div className="p-6 sm:p-8">
-                    <h3 className="font-display text-2xl font-extrabold text-heading sm:text-3xl">
-                      Build It, Keep It Workshops
-                    </h3>
-                    <p className="mt-3 max-w-lg text-base leading-relaxed text-ink sm:text-[17px]">
-                      Three-hour weekend workshops where students open the case, install the drive,
-                      and set up their own operating system with our help before taking the laptop
-                      home.
-                    </p>
-                    <Link href="/work#numbers" className="link-more mt-5">
-                      See hardware &amp; OS notes
-                      <ArrowRight size={16} aria-hidden="true" />
-                    </Link>
-                  </div>
+          <div className="mt-8 space-y-5">
+            <article className="card-tactile overflow-hidden">
+              <div className="grid sm:grid-cols-[0.9fr_1.1fr] sm:items-center">
+                <div className="border-b border-line bg-wash sm:border-b-0 sm:border-r">
+                  <img
+                    src={photos.michelleLaptops.src}
+                    alt={photos.michelleLaptops.alt}
+                    loading="lazy"
+                    className="aspect-[3/2] h-full w-full object-cover"
+                  />
+                </div>
+                <div className="p-6 sm:p-8">
+                  <h3 className="font-display text-2xl font-extrabold text-heading sm:text-3xl">
+                    Build It, Keep It Workshops
+                  </h3>
+                  <p className="mt-3 max-w-lg text-base leading-relaxed text-ink sm:text-[17px]">
+                    Three-hour weekend workshops where students open the case, install the drive,
+                    and set up their own operating system with our help before taking the laptop
+                    home.
+                  </p>
+                  <Link href="/work#numbers" className="link-more mt-5">
+                    See hardware &amp; OS notes
+                    <ArrowRight size={16} aria-hidden="true" />
+                  </Link>
+                </div>
+              </div>
+            </article>
+
+            <div className="grid gap-5 md:grid-cols-2">
+              <article className="card-tactile flex flex-col justify-between p-6 sm:p-7">
+                <div>
+                  <h3 className="font-display text-xl font-extrabold text-heading sm:text-2xl">
+                    Counselor Referrals
+                  </h3>
+                  <p className="mt-2 text-base leading-relaxed text-ink">
+                    School counselors match finished laptops directly with students who need a
+                    reliable computer for schoolwork.
+                  </p>
                 </div>
               </article>
 
-              <div className="grid gap-5 md:grid-cols-2">
-                <article className="card-tactile flex flex-col justify-between p-6 sm:p-7">
-                  <div>
-                    <h3 className="font-display text-xl font-extrabold text-heading sm:text-2xl">
-                      Counselor Referrals
-                    </h3>
-                    <p className="mt-2 text-base leading-relaxed text-ink">
-                      School counselors match finished laptops directly with students who need a
-                      reliable computer for schoolwork.
-                    </p>
-                  </div>
-                </article>
-
-                <article className="card-tactile flex flex-col justify-between p-6 sm:p-7">
-                  <div>
-                    <h3 className="font-display text-xl font-extrabold text-heading sm:text-2xl">
-                      2-Week Lending
-                    </h3>
-                    <p className="mt-2 text-base leading-relaxed text-ink">
-                      Laptops rotate through a local library or community center on two-week loans
-                      for families who need short-term access.
-                    </p>
-                  </div>
-                </article>
-              </div>
+              <article className="card-tactile flex flex-col justify-between p-6 sm:p-7">
+                <div>
+                  <h3 className="font-display text-xl font-extrabold text-heading sm:text-2xl">
+                    2-Week Lending
+                  </h3>
+                  <p className="mt-2 text-base leading-relaxed text-ink">
+                    Laptops rotate through a local library or community center on two-week loans
+                    for families who need short-term access.
+                  </p>
+                </div>
+              </article>
             </div>
           </div>
         </div>
@@ -224,7 +227,7 @@ export default function HomePage() {
       <PartsCalculator />
 
       {latestPost && (
-        <section className="bg-canvas py-16 sm:py-24">
+        <section className="bg-canvas py-14 sm:py-18">
           <div className="container-page">
             <FadeUp>
               <div className="max-w-4xl">
@@ -234,9 +237,9 @@ export default function HomePage() {
 
                 <Link
                   href={`/updates/${latestPost.slug}`}
-                  className="card-tactile-interactive group mt-7 grid overflow-hidden sm:grid-cols-[0.95fr_1.05fr]"
+                  className="card-tactile-interactive group mt-6 grid overflow-hidden sm:grid-cols-[0.95fr_1.05fr]"
                 >
-                  <div className="overflow-hidden border-b-2 border-line bg-wash sm:border-b-0 sm:border-r-2">
+                  <div className="overflow-hidden border-b border-line bg-wash sm:border-b-0 sm:border-r">
                     <img
                       src={latestPost.image}
                       alt={latestPost.imageAlt}
@@ -269,7 +272,7 @@ export default function HomePage() {
                   </div>
                 </Link>
 
-                <div className="mt-6">
+                <div className="mt-5">
                   <Link href="/updates" className="link-more">
                     All updates
                     <ArrowRight size={16} aria-hidden="true" />

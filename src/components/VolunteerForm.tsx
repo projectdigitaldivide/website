@@ -43,7 +43,7 @@ export default function VolunteerForm() {
 
   if (status === 'success') {
     return (
-      <div className="rounded-2xl border-2 border-line bg-surface shadow-[4px_4px_0_0_var(--border)] p-7 sm:p-8">
+      <div className="rounded-xl border border-line bg-surface p-7 sm:p-8">
         <CheckCircle2 className="text-brand-teal" size={30} aria-hidden="true" />
         <h3 className="mt-4 font-display text-2xl font-bold tracking-tight text-heading">
           Thanks — we got it.
@@ -154,7 +154,7 @@ export default function VolunteerForm() {
                   onChange={() => setSelectedRole(role.label)}
                   className="peer sr-only"
                 />
-                <span className="inline-flex min-h-[44px] items-center rounded-lg border-2 border-line bg-surface px-4 py-2 text-sm font-bold text-ink transition-transform duration-150 hover:-translate-y-[2px] hover:text-heading active:scale-[0.98] peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[#0D9488] peer-checked:border-[#0F172A] peer-checked:bg-[#46C0A9] peer-checked:text-[#0F172A] peer-checked:shadow-[2px_2px_0_0_#0F172A]">
+                <span className="inline-flex min-h-[44px] items-center rounded-md border border-line bg-surface px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-wash hover:text-heading peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[#0D9488] peer-checked:border-[#0F172A] peer-checked:bg-[#46C0A9] peer-checked:text-[#0F172A]">
                   {role.label}
                 </span>
               </label>
