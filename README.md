@@ -59,72 +59,59 @@ We plan to develop workshops on computer engineering to increase STEM opportunit
 
 ## Technical stack
 
-- **Vite** + **React** (JSX) — frontend build tool and UI library
-- **React Router** — multi-page client-side routing
-- **Tailwind CSS** — styling
+- **Next.js 15** (App Router) + **React 19** + **TypeScript** — framework, UI, and routing
+- **Tailwind CSS v4** — styling
+- **Framer Motion** — Home page motion
 - **lucide-react** — icons
-- **react-markdown** + **remark-gfm** — Markdown-powered newsletter
-- **Vercel Serverless Function** (`/api/submit.js`, powered by Resend) — contact and volunteer forms
+- **react-markdown** + **remark-gfm** — Markdown-powered updates
+- **Vercel Function** (`src/app/api/submit/route.ts`, powered by Resend) — contact and volunteer forms
 
 ## File tree
 
 ```
 project-digital-divide/
-├── public/
-│   ├── logo.webp          # PDD bird logo (also served as /logo.webp favicon and og:image)
-│   ├── logo.png
-│   ├── sitemap.xml        # auto-generated at build time; lists every indexable route
-│   └── robots.txt         # allows all crawlers; points to sitemap
+├── public/                     # logos, photos, and media
 ├── src/
-│   ├── main.jsx           # app entry point
-│   ├── App.jsx            # React Router routes + default meta tags
-│   ├── config.js          # site email, socials, submit endpoint
-│   ├── index.css          # Tailwind base styles
-│   ├── data/
-│   │   ├── team.js        # team bios (Michelle, Joseph, Joshua active; Sahil, Kaleb inactive)
-│   │   └── testimonials.js
-│   ├── content/posts/     # newsletter posts (one Markdown file per event)
-│   ├── components/
-│   │   ├── Navbar.jsx     # site navigation + logo
-│   │   ├── Footer.jsx     # contact + social links + logo
-│   │   ├── ContactForm.jsx
-│   │   ├── TeamHorizonExpander.jsx
-│   │   ├── GlassImpactLedger.jsx
-│   │   ├── HardwareAcceptanceMatrix.jsx
-│   │   ├── PhotoPlaceholder.jsx
-│   │   └── Reveal.jsx, ErrorBoundary.jsx, Layout.jsx, ImpactMetrics.jsx, ...
-│   ├── pages/
-│   │   ├── Home.jsx       # hero banner, mission, objectives
-│   │   ├── About.jsx      # team bios ("Who we are")
-│   │   ├── Newsletter.jsx # field dispatches index
-│   │   ├── NewsletterPost.jsx # individual post page
-│   │   └── Volunteer.jsx  # volunteer application form
-│   └── hooks/
-├── api/
-│   └── submit.js          # Vercel serverless form handler
-├── scripts/
-│   └── generate-sitemap.mjs  # build-time sitemap generator from src/content/posts
-├── vercel.json            # SPA rewrite rules
-├── vite.config.js         # Vite config + dev API middleware
-├── tailwind.config.js
-├── postcss.config.js
+│   ├── app/
+│   │   ├── layout.tsx           # root layout, fonts, metadata
+│   │   ├── page.tsx             # home page
+│   │   ├── about/               # team and mission
+│   │   ├── work/                # device program and workshops
+│   │   ├── updates/             # updates index + [slug] post pages
+│   │   ├── action/              # donate, volunteer, request help
+│   │   ├── api/submit/route.ts  # Vercel form handler
+│   │   ├── sitemap.ts           # generated sitemap
+│   │   ├── robots.ts
+│   │   └── globals.css          # Tailwind v4 theme + tokens
+│   ├── components/              # shared UI, forms, page sections
+│   ├── content/posts/           # Markdown updates (one file per update)
+│   ├── data/                    # team, inventory, curriculum, photos, testimonials
+│   └── lib/posts.ts             # reads update posts
+├── next.config.ts               # legacy route redirects
+├── vercel.json                  # sets the Vercel framework to Next.js
+├── .env.example                 # form email settings
+├── postcss.config.mjs
+├── tsconfig.json
 └── package.json
 ```
 
 ## Getting started
 
 ```bash
-npm install      # install dependencies
-npm run dev      # start the local dev server (http://localhost:5173)
-npm run build    # production build to dist/ (also regenerates public/sitemap.xml)
-npm run preview  # preview the production build
+npm install        # install dependencies
+npm run dev        # start the local dev server (http://localhost:3000)
+npm run build      # production build
+npm run start      # run the production build
+npm run typecheck  # TypeScript check
 ```
+
+Copy `.env.example` to `.env.local` and set `RESEND_API_KEY` to make the forms send email. `TO_EMAIL` and `FROM_EMAIL` are optional.
 
 ## Editing content (no React needed)
 
-- **Add a newsletter post:** copy a file in `src/content/posts/`, edit its frontmatter (`title`, `date`, `excerpt`, `image`) and body.
-- **Edit team members:** edit `src/data/team.js`.
-- **Add testimonials:** add entries to `src/data/testimonials.js`.
+- **Add an update:** add a Markdown file in `src/content/posts/`, edit its frontmatter (`title`, `date`, `excerpt`, `image`) and body.
+- **Edit team members:** edit `src/data/team.ts`.
+- **Add testimonials:** add entries to `src/data/testimonials.ts`.
 
 ## Get involved
 
