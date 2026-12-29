@@ -32,7 +32,7 @@ export const valueTotals = [
   },
 ]
 
-// Model blocks for the Numbers page, each with a real photo.
+// Model blocks for the Numbers page. The charger card has no photo.
 export const inventoryCards = [
   {
     id: 'dell-3130',
@@ -67,8 +67,6 @@ export const inventoryCards = [
     specs: ['100 Dell 65W USB-C', '100 Lenovo 45W USB-C'],
     used: { value: 1000 },
     retail: { value: 3000 },
-    photo: '/photos/chargers.jpg',
-    photoAlt: 'A box of Lenovo 45W USB-C chargers and cables in the trunk after the Klein ISD pickup',
   },
 ]
 

@@ -14,7 +14,7 @@ export const contributors = [
     role: 'Klein ISD Outreach Lead',
     contribution:
       'Helped arrange the donation of 100 Lenovo 500e Gen 3 Chromebooks from Klein ISD and helped coordinate the pickup.',
-    photo: '/team/evelyn-headshot.jpg',
+    photo: '/team/evelyn.jpg',
     link: null,
   },
   {
@@ -22,7 +22,7 @@ export const contributors = [
     role: 'Parent volunteer',
     contribution:
       "Joshua's dad. He hosts our meetings and manages Point of Care at Texas Children's Hospital.",
-    photo: '/team/rico-straight.jpg',
+    photo: '/team/rico.webp',
     link: null,
   },
 ]
