@@ -6,27 +6,10 @@ import BenchPipeline from '@/components/home/BenchPipeline'
 import PartsCalculator from '@/components/home/PartsCalculator'
 import { FadeUp } from '@/components/MotionPrimitives'
 
-const ledgerCards = [
-  { value: '200', label: 'laptops collected', href: '/work#numbers' },
-  { value: '2', label: 'partner districts', href: '/work#numbers' },
-  { value: '$0', label: 'cost to students', href: '/work#numbers' },
-]
-
-const packingRows = [
-  {
-    district: 'ALVIN ISD',
-    model: 'Dell Latitude 3130',
-    units: '100 laptops',
-    chargers: '100× 65W USB-C',
-    specs: 'Pentium Silver · 4 GB RAM · 128 GB SSD',
-  },
-  {
-    district: 'KLEIN ISD',
-    model: 'Lenovo 500e Gen 3',
-    units: '100 Chromebooks',
-    chargers: '100× 45W USB-C',
-    specs: 'ChromeOS · USB-C charging',
-  },
+const statusFigures = [
+  { value: '200', label: 'laptops collected' },
+  { value: '2', label: 'partner districts' },
+  { value: '$0', label: 'cost to families' },
 ]
 
 export default function HomePage() {
@@ -34,50 +17,47 @@ export default function HomePage() {
 
   return (
     <>
-      <section className="overflow-x-clip bg-[#0F172A] text-white">
+      <section className="overflow-x-clip bg-canvas">
         <div className="container-page py-12 sm:py-16 lg:py-20">
-          <div className="grid gap-10 lg:grid-cols-[1.22fr_0.78fr] lg:items-center lg:gap-12">
+          <div className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-12">
             <div>
-              <p className="font-mono text-sm font-medium text-[#A3E8DE]">
+              <p className="text-sm font-medium text-muted">
                 Pearland, TX &middot; Student-led
               </p>
 
-              <h1 className="mt-4 max-w-[16ch] font-display text-[clamp(2.35rem,4.9vw,4.35rem)] font-extrabold leading-[1.03] tracking-[-0.03em] text-white">
-                Free laptops for Houston students, fixed up by three high schoolers.
+              <h1 className="mt-3 max-w-[17ch] font-display text-[clamp(2.25rem,4.7vw,4rem)] font-extrabold leading-[1.04] tracking-[-0.025em] text-heading">
+                Free laptops for Houston students, set up by local high schoolers.
               </h1>
 
-              <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-ink sm:text-lg">
                 We pick up retired laptops from local school districts, clean and test every machine
                 on our bench, and are preparing them for students at no cost to families.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-                <Link
-                  href="/action#request"
-                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md bg-[#46C0A9] px-5 py-2.5 text-[15px] font-semibold text-[#0F172A] transition-colors hover:bg-[#5CD0BA]"
-                >
+                <Link href="/action#request" className="btn-primary">
                   Request a laptop
                   <ArrowRight size={16} aria-hidden="true" />
                 </Link>
                 <Link
                   href="/action"
-                  className="inline-flex min-h-[44px] items-center gap-1.5 text-[15px] font-medium text-slate-200 underline-offset-4 transition-colors hover:text-white hover:underline"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 text-[15px] font-medium text-heading underline-offset-4 transition-colors hover:text-brand-slate hover:underline dark:hover:text-brand-teal"
                 >
                   Get involved
                   <span aria-hidden="true">&rarr;</span>
                 </Link>
                 <Link
                   href="/action#donate"
-                  className="inline-flex min-h-[44px] items-center gap-1.5 text-[15px] font-medium text-[#A3E8DE] underline-offset-4 transition-colors hover:text-white hover:underline"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 text-[15px] font-medium text-ink underline-offset-4 transition-colors hover:text-heading hover:underline"
                 >
-                  Or chip in for parts
+                  Chip in for parts
                   <span aria-hidden="true">&rarr;</span>
                 </Link>
               </div>
             </div>
 
-            <div className="mx-auto w-full max-w-md lg:max-w-none">
-              <div className="overflow-hidden rounded-xl border border-white/15 bg-[#152033]">
+            <div className="mx-auto w-full max-w-lg lg:max-w-none">
+              <div className="overflow-hidden rounded-xl border border-line bg-wash">
                 <img
                   src={photos.alvinLoading.src}
                   alt={photos.alvinLoading.alt}
@@ -90,10 +70,35 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="border-t border-white/15 bg-[#0F172A] pb-14 pt-10 text-white sm:pb-16 sm:pt-12">
+      <section className="border-t border-line bg-wash py-14 sm:py-18">
         <div className="container-page">
-          <div className="grid items-center gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:gap-12">
-            <div className="overflow-hidden rounded-xl border border-white/15 bg-[#152033]">
+          <FadeUp className="max-w-2xl">
+            <h2 className="font-display text-3xl font-extrabold leading-[1.08] text-heading sm:text-4xl">
+              Why this matters
+            </h2>
+            <div className="mt-5 space-y-4 text-base leading-relaxed text-ink sm:text-[17px]">
+              <p>
+                School districts retire working laptops every three to five years when their
+                refresh cycle ends.
+              </p>
+              <p>
+                A few miles away, students without a computer at home are writing essays, turning in
+                online homework, and studying for standardized tests on a parent&apos;s phone.
+              </p>
+              <p>
+                Missing basic hardware locks students out of the same practice and testing tools
+                their classmates take for granted. People start making unfair assumptions about what
+                those students can do, when the real gap is simply not having a computer on the desk.
+              </p>
+            </div>
+          </FadeUp>
+        </div>
+      </section>
+
+      <section className="border-t border-line bg-canvas py-14 sm:py-20">
+        <div className="container-page">
+          <div className="grid items-center gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-12">
+            <div className="overflow-hidden rounded-xl border border-line bg-wash">
               <img
                 src={photos.josephStacks.src}
                 alt={photos.josephStacks.alt}
@@ -103,101 +108,88 @@ export default function HomePage() {
             </div>
 
             <div>
-              <div className="grid grid-cols-3 divide-x divide-white/15">
-                {ledgerCards.map((card) => (
-                  <Link
-                    key={card.label}
-                    href={card.href}
-                    className="group flex flex-col pr-3 pl-4 first:pl-0 last:pr-0 sm:pl-6 sm:pr-4"
+              <h2 className="font-display text-3xl font-extrabold leading-[1.08] text-heading sm:text-4xl">
+                Where things stand
+              </h2>
+              <p className="mt-4 max-w-xl text-base leading-relaxed text-ink sm:text-[17px]">
+                We have collected 200 retired laptops from Alvin ISD (100 Dell laptops) and Klein
+                ISD (100 Chromebooks), along with their chargers.
+              </p>
+
+              <div className="mt-7 grid grid-cols-3 divide-x divide-line border-y border-line py-5">
+                {statusFigures.map((item) => (
+                  <div
+                    key={item.label}
+                    className="flex flex-col pl-4 pr-3 first:pl-0 last:pr-0 sm:pl-6 sm:pr-4"
                   >
-                    <span className="font-display text-4xl font-extrabold leading-none tracking-[-0.03em] text-white tabular-nums transition-colors group-hover:text-[#A3E8DE] sm:text-5xl lg:text-[3.5rem]">
-                      {card.value}
+                    <span className="font-display text-3xl font-extrabold leading-none tracking-[-0.025em] text-heading tabular-nums sm:text-4xl lg:text-5xl">
+                      {item.value}
                     </span>
-                    <span className="mt-2.5 text-xs font-medium leading-snug text-slate-300 sm:text-sm">
-                      {card.label}
+                    <span className="mt-2 text-xs font-medium leading-snug text-ink sm:text-sm">
+                      {item.label}
                     </span>
-                  </Link>
+                  </div>
                 ))}
               </div>
-              <p className="mt-6 font-mono text-sm font-medium text-[#A3E8DE]">
-                First batch prepping now (0 placed yet)
-              </p>
-            </div>
-          </div>
 
-          <div className="mt-10 overflow-hidden rounded-xl border border-white/15 bg-[#0B1220]">
-            <div className="border-b border-white/15 px-4 py-2.5 sm:px-6">
-              <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#A3E8DE]">
-                Packing slip &middot; 2 collected batches
+              <p className="mt-5 font-mono text-sm font-medium text-brand-slate dark:text-brand-teal">
+                First batch prepping now. 0 placed with students yet.
               </p>
-            </div>
-            <div className="divide-y divide-white/15">
-              {packingRows.map((row) => (
-                <div
-                  key={row.district}
-                  className="grid gap-2 px-4 py-4 font-mono text-sm sm:px-6 md:grid-cols-[7rem_12rem_9.5rem_9.5rem_1fr] md:items-center md:gap-4"
-                >
-                  <span className="font-bold text-[#46C0A9]">{row.district}</span>
-                  <span className="font-semibold text-white">{row.model}</span>
-                  <span className="text-slate-200 tabular-nums">{row.units}</span>
-                  <span className="text-slate-200 tabular-nums">{row.chargers}</span>
-                  <span className="text-slate-400">{row.specs}</span>
-                </div>
-              ))}
+
+              <Link href="/work" className="link-more mt-4">
+                See hardware and bench notes
+                <ArrowRight size={16} aria-hidden="true" />
+              </Link>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="border-t border-line bg-canvas py-14 sm:py-20">
+      <section className="border-t border-line bg-wash py-14 sm:py-20">
         <div className="container-page">
           <BenchPipeline />
-        </div>
-      </section>
 
-      <section className="border-t border-line bg-wash py-14 sm:py-18">
-        <div className="container-page">
-          <FadeUp className="max-w-2xl">
-            <h2 className="font-display text-3xl font-extrabold leading-[1.06] text-heading sm:text-4xl">
-              Three ways laptops will reach students
-            </h2>
-            <p className="mt-3 text-base leading-relaxed text-ink sm:text-lg">
-              None of the three has started yet. We are finishing bench checks and logging every
-              device first.
-            </p>
-          </FadeUp>
+          <div className="mt-14 border-t border-line pt-12 sm:mt-16 sm:pt-14">
+            <FadeUp className="max-w-2xl">
+              <h2 className="font-display text-3xl font-extrabold leading-[1.08] text-heading sm:text-4xl">
+                Three ways laptops will reach students
+              </h2>
+              <p className="mt-3 text-base leading-relaxed text-ink sm:text-lg">
+                None of the three has started yet. We are finishing bench checks and logging every
+                device first.
+              </p>
+            </FadeUp>
 
-          <div className="mt-8 space-y-5">
-            <article className="card-tactile overflow-hidden">
-              <div className="grid sm:grid-cols-[0.9fr_1.1fr] sm:items-center">
-                <div className="border-b border-line bg-wash sm:border-b-0 sm:border-r">
-                  <img
-                    src={photos.michelleLaptops.src}
-                    alt={photos.michelleLaptops.alt}
-                    loading="lazy"
-                    className="aspect-[3/2] h-full w-full object-cover"
-                  />
+            <div className="mt-8 space-y-5">
+              <article className="card-tactile overflow-hidden">
+                <div className="grid sm:grid-cols-[0.9fr_1.1fr] sm:items-center">
+                  <div className="border-b border-line bg-wash sm:border-b-0 sm:border-r">
+                    <img
+                      src={photos.michelleLaptops.src}
+                      alt={photos.michelleLaptops.alt}
+                      loading="lazy"
+                      className="aspect-[3/2] h-full w-full object-cover"
+                    />
+                  </div>
+                  <div className="p-6 sm:p-8">
+                    <h3 className="font-display text-2xl font-extrabold text-heading sm:text-3xl">
+                      Build It, Keep It Workshops
+                    </h3>
+                    <p className="mt-3 max-w-lg text-base leading-relaxed text-ink sm:text-[17px]">
+                      Three-hour weekend workshops where students open the case, install the drive,
+                      and set up their own operating system with our help before taking the laptop
+                      home.
+                    </p>
+                    <Link href="/work#numbers" className="link-more mt-5">
+                      See hardware and OS notes
+                      <ArrowRight size={16} aria-hidden="true" />
+                    </Link>
+                  </div>
                 </div>
-                <div className="p-6 sm:p-8">
-                  <h3 className="font-display text-2xl font-extrabold text-heading sm:text-3xl">
-                    Build It, Keep It Workshops
-                  </h3>
-                  <p className="mt-3 max-w-lg text-base leading-relaxed text-ink sm:text-[17px]">
-                    Three-hour weekend workshops where students open the case, install the drive,
-                    and set up their own operating system with our help before taking the laptop
-                    home.
-                  </p>
-                  <Link href="/work#numbers" className="link-more mt-5">
-                    See hardware &amp; OS notes
-                    <ArrowRight size={16} aria-hidden="true" />
-                  </Link>
-                </div>
-              </div>
-            </article>
+              </article>
 
-            <div className="grid gap-5 md:grid-cols-2">
-              <article className="card-tactile flex flex-col justify-between p-6 sm:p-7">
-                <div>
+              <div className="grid gap-5 md:grid-cols-2">
+                <article className="card-tactile p-6 sm:p-7">
                   <h3 className="font-display text-xl font-extrabold text-heading sm:text-2xl">
                     Counselor Referrals
                   </h3>
@@ -205,11 +197,9 @@ export default function HomePage() {
                     School counselors match finished laptops directly with students who need a
                     reliable computer for schoolwork.
                   </p>
-                </div>
-              </article>
+                </article>
 
-              <article className="card-tactile flex flex-col justify-between p-6 sm:p-7">
-                <div>
+                <article className="card-tactile p-6 sm:p-7">
                   <h3 className="font-display text-xl font-extrabold text-heading sm:text-2xl">
                     2-Week Lending
                   </h3>
@@ -217,8 +207,8 @@ export default function HomePage() {
                     Laptops rotate through a local library or community center on two-week loans
                     for families who need short-term access.
                   </p>
-                </div>
-              </article>
+                </article>
+              </div>
             </div>
           </div>
         </div>

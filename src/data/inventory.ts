@@ -145,9 +145,9 @@ export const batches: Batch[] = [
     detail: '100 laptops (4 GB RAM) and 100 Dell 65W USB-C chargers',
     status: 'Collected',
     date: '2026',
-    photo: '/photos/alvin-pickup-hand-truck.jpg',
+    photo: '/photos/alvin-pickup-loading.jpg',
     photoAlt:
-      'A hand truck loaded with stacks of Dell Latitude 3130 laptops in a home entryway while a team member carries one laptop to the open front door',
+      'Three team members loading a box of Dell Latitude 3130 laptops into the back of a car',
   },
   {
     district: 'Klein ISD',

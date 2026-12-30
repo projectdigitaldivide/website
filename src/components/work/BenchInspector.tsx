@@ -48,7 +48,7 @@ export default function BenchInspector() {
                   onClick={() => setSelectedOs(os)}
                   className={`relative min-h-[48px] rounded-lg border px-4 py-3 text-left text-base font-semibold transition-colors ${
                     active
-                      ? 'border-[#0F172A] bg-[#0F172A] text-white dark:border-[#46C0A9] dark:bg-[#46C0A9] dark:text-[#0F172A]'
+                      ? 'border-[#1E4959] bg-[#1E4959] text-white dark:border-[#7AB8CA] dark:bg-[#7AB8CA] dark:text-[#0D1117]'
                       : 'border-line bg-canvas text-heading hover:bg-wash'
                   }`}
                 >

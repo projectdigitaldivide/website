@@ -24,8 +24,8 @@ export default function AboutPage() {
         <div className="container-page">
           <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-14">
             <div className="max-w-xl">
-              <h1 className="font-display text-4xl font-extrabold leading-[1.04] tracking-[-0.025em] text-heading sm:text-6xl">
-                Three students, two districts.
+              <h1 className="font-display text-4xl font-extrabold leading-[1.04] tracking-[-0.025em] text-heading sm:text-5xl lg:text-6xl">
+                Student-run in Pearland, serving Greater Houston.
               </h1>
               <p className="mt-6 text-lg leading-relaxed text-ink sm:text-xl">
                 School districts retire usable laptops every few years. Most families who need one
@@ -210,7 +210,7 @@ export default function AboutPage() {
 
           <div className="mt-10 space-y-10">
             {aboutTestimonials.map((item) => (
-              <figure key={item.name} className="border-l-2 border-brand-teal pl-6 sm:pl-8">
+              <figure key={item.name} className="border-l-2 border-brand-slate pl-6 sm:pl-8 dark:border-brand-teal">
                 <blockquote className="font-display text-2xl font-medium leading-[1.35] text-heading sm:text-3xl">
                   &ldquo;{item.quote}&rdquo;
                 </blockquote>

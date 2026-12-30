@@ -21,19 +21,22 @@ Part of [HANDOFF.md](../../HANDOFF.md).
    - Simplified Home hero buttons to one flat teal `Request a laptop` CTA plus text-and-arrow links, removed the tilted Polaroid frame, replaced the overlapping KPI cards with raw oversized typography (`200`, `2`, `$0`) separated by `border-white/15` dividers beside `joseph-with-stacks.jpg`, removed the `"Bench proof"` sticker, and tightened section spacing.
    - Updated `PartsCalculator.tsx` with `"Your donation (USD)"` and a 2×2 preset grid.
    - Fixed `/about` spacing by stacking `"First meeting, 2026."` above the video and turning `"Outreach & volunteers"` into an even 2-column card grid.
-   - Split the merged `alvin-isd-100-laptops.md` back into `second-build-session.md`, `introducing-project-digital-divide.md`, and `welcome.md` alongside `klein-isd-pickup.md`, with clean copy, a 2-column trailing photo grid on `/updates/[slug]`, and `308` redirects from `/updates/alvin-isd-100-laptops` and `/newsletter/alvin-isd-100-laptops`.
-   - Preserved `317c662` (`README.md` Next.js update) and `661a0c6` (full-resolution originals for all 13 pickup and build photos).
+5. **Unified `#1E4959` Deep Petrol Slate overhaul & `/workshop-guide` split (December 30, 2026):**
+   - Replaced `#46C0A9` mint and `#0F172A` dark hero mismatch with Deep Petrol Slate (`#1E4959`, matching `PDD2048light.jpg`), `#FFFFFF` / `#F6F7F8` surfaces, `#E4E7EC` hairlines, and `#18181B` charcoal ink/footer.
+   - Rebuilt Home on light `#FFFFFF`, added the plainspoken `"Why this matters"` section, removed the monospace Packing Slip and `CHECK 01`–`04` tags, and updated `PartsCalculator` to `#1E4959`.
+   - Streamlined `/work` to lead with operational numbers (`200`, `200`, `2`, `~1 in 5`, `0`), folded chargers into the 2 district cards (removing the blank 3rd card), shrank the valuation estimate to a single footnote line, swapped `alvin-pickup-hand-truck.jpg` to `alvin-pickup-loading.jpg`, and moved the 8-week Arduino LMS to `/workshop-guide` (added to `sitemap.ts`).
+   - Updated `/about` H1 to `"Student-run in Pearland, serving Greater Houston."` to match the 4-student `klein-pickup-1.jpg` photo.
 
-## Checks run (December 29, 2026)
+## Checks run (December 30, 2026)
 
-- `npm run typecheck && npm run build`: **passed** (0 errors, 15/15 static routes built).
-- Static asset & anti-slop audit: 27/27 unique `public/` media paths exist (0 missing); 0 `Newsreader`/`font-serif` refs; 0 orange palette refs; 5 unique Home photos (0 repeats); `SPRING_TACTILE` `bounce: 0`; `3px` focus ring; `44px` min tap targets; `whitespace-nowrap` on HCB donate button.
+- `npm run typecheck && npm run build`: **passed** (0 errors, 16/16 static routes built, including `/workshop-guide`).
+- Copy & token audit (`src/app/`, `src/components/`): 0 banned buzzwords, 0 em-dashes, 0 leftover `#46C0A9`, `#A3E8DE`, `CHECK 0`, `Packing slip`, `eBay`, or `Realistic cash value`.
 - `curl` checks against production `next start`:
-  - `200` on `/`, `/work`, `/updates`, `/updates/klein-isd-pickup`, `/updates/alvin-isd-100-laptops`, `/about`, `/action`, `/sitemap.xml`, `/robots.txt`.
-  - `308` redirects verified on all 9 legacy routes.
-  - `404` verified on `/hardware` and `/nope`.
+  - `200` on `/`, `/work`, `/workshop-guide`, `/updates`, `/updates/klein-isd-pickup`, `/about`, `/action`, `/sitemap.xml`, `/robots.txt`.
+  - `308` redirects verified on `/workshop`, `/curriculum`, `/numbers`, `/newsletter`, `/donate`, `/volunteer`, `/request`.
+  - `404` verified on `/hardware`.
   - `POST /api/submit` with `{"_gotcha":"bot"}` returns `200 {"ok":true}`.
-  - Rendered Home HTML verified to contain `Your donation (USD)`, `First batch prepping now (0 placed yet)`, and zero leftover `Bench proof`, `bg-[#FAF8F3]`, or `shadow-[` classes.
+  - Rendered HTML verified for `"Why this matters"`, `"Where things stand"`, `"Your donation (USD)"`, `"Open Workshop Guide"`, `"USB-C chargers included"`, `alvin-pickup-loading.jpg`, `"Student-run in Pearland, serving Greater Houston."`, and `workshop-guide` in `sitemap.xml`.
 
 ## Open items
 
@@ -53,9 +56,10 @@ src/app/
   globals.css                 Tokens, 1px borders, clean flat buttons/cards, dot-grid/blueprint textures, prose, print rules
   page.tsx                    Home ("One issue: from pickup to desk")
   not-found.tsx               HTTP 404 page
-  sitemap.ts / robots.ts      Dynamic sitemap (9 URLs) & robots.txt
+  sitemap.ts / robots.ts      Dynamic sitemap (10 URLs) & robots.txt
   api/submit/route.ts         Resend contact + volunteer POST handler
-  work/page.tsx               Hardware & Numbers + 8-week Arduino Workshop
+  work/page.tsx               Operational numbers, 2 district cards, BenchInspector, workshop summary
+  workshop-guide/page.tsx     Printable 8-week Arduino workshop guide
   updates/page.tsx            Updates list
   updates/[slug]/page.tsx     SSG article renderer (with 2-column trailing photo grid)
   about/page.tsx              Team, first-meeting video, wider circle, quote
@@ -65,7 +69,7 @@ src/components/
   MotionPrimitives.tsx        SPRING_TACTILE, FadeUp, StaggerGroup, StaggerItem
   ContactForm.tsx, VolunteerForm.tsx
   home/BenchPipeline.tsx, home/PartsCalculator.tsx
-  work/BenchInspector.tsx, work/WorkshopExplorer.tsx, work/CurriculumIcons.tsx
+  work/BenchInspector.tsx, work/WorkshopExplorer.tsx, work/PrintGuideButton.tsx, work/CurriculumIcons.tsx
   about/VideoFeature.tsx
   action/ActionHub.tsx
 src/data/                     site.ts, inventory.ts, team.ts, contributors.ts, testimonials.ts, photos.ts, curriculum.ts

@@ -44,9 +44,9 @@ export default function VolunteerForm() {
   if (status === 'success') {
     return (
       <div className="rounded-xl border border-line bg-surface p-7 sm:p-8">
-        <CheckCircle2 className="text-brand-teal" size={30} aria-hidden="true" />
+        <CheckCircle2 className="text-brand-slate dark:text-brand-teal" size={30} aria-hidden="true" />
         <h3 className="mt-4 font-display text-2xl font-bold tracking-tight text-heading">
-          Thanks — we got it.
+          Thanks, we got it.
         </h3>
         <p className="mt-2 max-w-sm text-base leading-relaxed text-ink">
           One of us will email you back soon.
@@ -154,7 +154,7 @@ export default function VolunteerForm() {
                   onChange={() => setSelectedRole(role.label)}
                   className="peer sr-only"
                 />
-                <span className="inline-flex min-h-[44px] items-center rounded-md border border-line bg-surface px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-wash hover:text-heading peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[#0D9488] peer-checked:border-[#0F172A] peer-checked:bg-[#46C0A9] peer-checked:text-[#0F172A]">
+                <span className="inline-flex min-h-[44px] items-center rounded-md border border-line bg-surface px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-wash hover:text-heading peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[#1E4959] peer-checked:border-[#1E4959] peer-checked:bg-[#1E4959] peer-checked:text-white dark:peer-focus-visible:outline-[#7AB8CA] dark:peer-checked:border-[#7AB8CA] dark:peer-checked:bg-[#7AB8CA] dark:peer-checked:text-[#0D1117]">
                   {role.label}
                 </span>
               </label>
@@ -175,7 +175,7 @@ export default function VolunteerForm() {
           name="skills_experience"
           rows={3}
           className="field-input resize-y"
-          placeholder="No prior experience required — just tell us what you enjoy working on."
+          placeholder="No prior experience required. Just tell us what you enjoy working on."
         />
       </div>
 

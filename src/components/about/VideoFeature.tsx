@@ -13,7 +13,7 @@ export default function VideoFeature() {
   }
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-line bg-[#0F172A]">
+    <div className="relative overflow-hidden rounded-xl border border-line bg-[#18181B]">
       <video
         ref={videoRef}
         controls
@@ -34,9 +34,9 @@ export default function VideoFeature() {
           type="button"
           onClick={handlePlay}
           aria-label="Play the first meeting video"
-          className="group absolute inset-0 flex items-center justify-center bg-[#0F172A]/25 transition-colors hover:bg-[#0F172A]/15"
+          className="group absolute inset-0 flex items-center justify-center bg-[#18181B]/25 transition-colors hover:bg-[#18181B]/15"
         >
-          <span className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-brand-slate text-white shadow-lg transition-transform group-hover:scale-105 group-active:scale-95 dark:bg-brand-teal dark:text-[#0F172A]">
+          <span className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-[#1E4959] text-white shadow-lg transition-transform group-hover:scale-105 group-active:scale-95 dark:bg-[#7AB8CA] dark:text-[#0D1117]">
             <Play size={26} fill="currentColor" className="translate-x-0.5" aria-hidden="true" />
           </span>
         </button>

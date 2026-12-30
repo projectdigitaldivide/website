@@ -30,7 +30,7 @@ export default function Navbar() {
   }
 
   return (
-    <header className="site-header sticky top-0 z-40 border-b border-line bg-canvas/95 backdrop-blur-md">
+    <header className="site-header sticky top-0 z-40 border-b border-line bg-canvas/90 backdrop-blur-md">
       <div className="container-page flex h-14 items-center justify-between gap-3 md:h-16">
         <Link href="/" className="flex min-h-[44px] min-w-0 items-center gap-2.5 sm:gap-3">
           <BrandMark className="h-7 w-8 sm:h-8 sm:w-9" />
@@ -49,7 +49,7 @@ export default function Navbar() {
                 aria-current={active ? 'page' : undefined}
                 className={`inline-flex min-h-[40px] items-center text-sm transition-colors ${
                   active
-                    ? 'font-semibold text-heading underline decoration-[#0D9488] decoration-2 underline-offset-[6px]'
+                    ? 'font-semibold text-heading underline decoration-[#1E4959] decoration-2 underline-offset-[6px] dark:decoration-[#7AB8CA]'
                     : 'font-medium text-ink hover:text-heading'
                 }`}
               >
@@ -62,7 +62,7 @@ export default function Navbar() {
             <ThemeToggle />
             <Link
               href="/action#request"
-              className="inline-flex min-h-[40px] items-center justify-center rounded-md bg-[#46C0A9] px-4 py-2 text-sm font-semibold text-[#0F172A] transition-colors hover:bg-[#3BB39C]"
+              className="inline-flex min-h-[40px] items-center justify-center rounded-md bg-[#1E4959] px-4 py-2 text-sm font-semibold text-white transition-[background-color,transform] duration-150 hover:bg-[#153642] active:scale-[0.985] dark:bg-[#7AB8CA] dark:text-[#0D1117] dark:hover:bg-[#96CAD9]"
             >
               Request a laptop
             </Link>
@@ -77,7 +77,7 @@ export default function Navbar() {
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-transparent text-heading transition-colors hover:border-line hover:bg-wash"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-transparent text-heading transition-colors hover:border-line hover:bg-wash active:scale-[0.98]"
           >
             {menuOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
           </button>
@@ -105,7 +105,7 @@ export default function Navbar() {
                     aria-current={active ? 'page' : undefined}
                     className={`flex min-h-[44px] items-center rounded-md px-3 text-sm transition-colors ${
                       active
-                        ? 'font-semibold text-heading underline decoration-[#0D9488] decoration-2 underline-offset-4'
+                        ? 'font-semibold text-heading underline decoration-[#1E4959] decoration-2 underline-offset-4 dark:decoration-[#7AB8CA]'
                         : 'font-medium text-ink hover:bg-wash hover:text-heading'
                     }`}
                   >
@@ -121,7 +121,7 @@ export default function Navbar() {
               </Link>
               <Link
                 href="/action#request"
-                className="mt-2 inline-flex min-h-[44px] w-full items-center justify-center rounded-md bg-[#46C0A9] px-4 py-2.5 text-sm font-semibold text-[#0F172A] transition-colors hover:bg-[#3BB39C]"
+                className="mt-2 inline-flex min-h-[44px] w-full items-center justify-center rounded-md bg-[#1E4959] px-4 py-2.5 text-sm font-semibold text-white transition-[background-color,transform] duration-150 hover:bg-[#153642] active:scale-[0.985] dark:bg-[#7AB8CA] dark:text-[#0D1117] dark:hover:bg-[#96CAD9]"
               >
                 Request a laptop
               </Link>

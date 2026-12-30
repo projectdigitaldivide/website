@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Check, ChevronLeft, ChevronRight, Copy, Printer } from 'lucide-react'
+import { Check, ChevronLeft, ChevronRight, Copy } from 'lucide-react'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
   capstone,
@@ -35,9 +35,9 @@ function CodeBlock({ code }: { code: CodeSnippet }) {
   }
 
   return (
-    <figure className="code-block-print mt-4 overflow-hidden rounded-xl border border-line bg-[#111E24] text-[#F1F5F7]">
+    <figure className="code-block-print mt-4 overflow-hidden rounded-xl border border-line bg-[#18181B] text-[#F4F4F5]">
       <figcaption className="flex items-center justify-between gap-4 border-b border-white/15 px-4 py-2.5 text-sm">
-        <span className="font-mono text-[#A3E8DE]">{code.label}</span>
+        <span className="font-mono text-[#CFE2E8]">{code.label}</span>
         <button
           type="button"
           onClick={handleCopy}
@@ -128,17 +128,7 @@ export default function WorkshopExplorer() {
   }
 
   return (
-    <div className="space-y-16">
-      <div className="flex flex-wrap items-center justify-between gap-4 border-y border-line bg-wash px-5 py-4 rounded-xl no-print">
-        <p className="text-sm font-medium text-heading">
-          Need paper handouts for class? Prints all 8 weeks plus Demo Day cleanly.
-        </p>
-        <button type="button" onClick={() => window.print()} className="btn-secondary px-4 py-2 text-sm">
-          <Printer size={16} aria-hidden="true" />
-          Print handout
-        </button>
-      </div>
-
+    <div className="space-y-14">
       <section id="safety">
         <h3 className="font-display text-2xl font-bold tracking-tight text-heading sm:text-3xl">
           Four rules before you plug in
@@ -171,13 +161,13 @@ export default function WorkshopExplorer() {
                 onClick={() => setSelectedIndex(idx)}
                 className={`flex min-h-[48px] min-w-[13rem] flex-col rounded-lg border px-4 py-3 text-left transition-colors lg:min-w-0 ${
                   active
-                    ? 'border-[#0F172A] bg-[#0F172A] text-white dark:border-[#46C0A9] dark:bg-[#46C0A9] dark:text-[#0F172A]'
+                    ? 'border-[#1E4959] bg-[#1E4959] text-white dark:border-[#7AB8CA] dark:bg-[#7AB8CA] dark:text-[#0D1117]'
                     : 'border-line bg-surface text-heading hover:bg-wash'
                 }`}
               >
                 <span
                   className={`font-mono text-xs font-semibold ${
-                    active ? 'text-[#A3E8DE] dark:text-[#0F172A]/80' : 'text-brand-teal-deep dark:text-[#A3E8DE]'
+                    active ? 'text-[#CFE2E8] dark:text-[#0D1117]/80' : 'text-brand-slate dark:text-brand-teal'
                   }`}
                 >
                   Week {week.number} &middot; {week.minutes} min

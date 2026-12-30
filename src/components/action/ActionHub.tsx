@@ -97,16 +97,16 @@ export default function ActionHub() {
               role="tab"
               aria-selected={isActive}
               onClick={() => selectTab(tab.id)}
-              className={`relative inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold transition-colors sm:flex-none ${
+              className={`relative inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-md px-5 py-2.5 text-sm font-semibold transition-colors sm:flex-none ${
                 isActive
-                  ? 'text-[#0F172A]'
+                  ? 'text-white dark:text-[#0D1117]'
                   : 'text-ink hover:bg-surface/60 hover:text-heading'
               }`}
             >
               {isActive && (
                 <motion.span
                   layoutId="action-tab-pill"
-                  className="absolute inset-0 rounded-md bg-[#46C0A9]"
+                  className="absolute inset-0 rounded-md bg-[#1E4959] dark:bg-[#7AB8CA]"
                   transition={{ type: 'spring', bounce: 0, duration: 0.35 }}
                 />
               )}
