@@ -2,7 +2,6 @@
 
 import { useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { Check } from 'lucide-react'
 import { photos } from '@/data/photos'
 import { getOptimizedImage } from '@/lib/images'
 import { SPRING_TACTILE } from '@/components/MotionPrimitives'
@@ -98,13 +97,12 @@ export default function BenchPipeline() {
                   className="flex min-h-[54px] w-full items-center gap-3.5 px-4 py-3.5 text-left sm:px-5"
                 >
                   <span
-                    className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border transition-colors ${
-                      isActive
-                        ? 'border-accent bg-accent text-accent-fg'
-                        : 'border-line bg-canvas text-muted'
+                    aria-hidden="true"
+                    className={`w-6 shrink-0 font-mono text-sm font-semibold tabular-nums ${
+                      isActive ? 'text-teal-mid' : 'text-muted'
                     }`}
                   >
-                    <Check size={14} strokeWidth={2.5} aria-hidden="true" />
+                    {idx + 1}
                   </span>
                   <span className="font-display text-base font-bold text-heading sm:text-lg">
                     {stage.title}

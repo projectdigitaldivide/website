@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
-import { ArrowLeft, ArrowRight } from 'lucide-react'
+import { ArrowLeft } from 'lucide-react'
 import { formatPostDate, getAllPosts, getPostBySlug } from '@/lib/posts'
 import { getOptimizedImage } from '@/lib/images'
 import { SITE_URL } from '@/data/site'
@@ -212,7 +212,6 @@ export default async function UpdateArticlePage({
           {nextPost && (
             <Link href={`/updates/${nextPost.slug}`} className="link-more">
               Read next: {nextPost.title}
-              <ArrowRight size={16} aria-hidden="true" />
             </Link>
           )}
         </footer>

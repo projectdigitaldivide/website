@@ -1,5 +1,5 @@
 ---
-title: Our Second Batch: Klein ISD
+title: Our second batch: Klein ISD
 date: 2026-12-20T13:44:42Z
 status: Collected
 excerpt: We collected our second batch of retired school devices: 100 Lenovo 500e Gen 3 Chromebooks and 100 Lenovo 45W USB-C chargers from Klein ISD. With the 100 Dell Latitude 3130s from Alvin ISD, we now work with two districts.

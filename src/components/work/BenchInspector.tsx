@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { Check, Laptop } from 'lucide-react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { bench } from '@/data/inventory'
 import { useRovingTabs } from '@/components/Tabs'
 
@@ -70,22 +70,19 @@ export default function BenchInspector() {
             })}
           </div>
 
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.div
-              key={selectedOs}
-              id={`os-panel-${selectedIndex}`}
-              role="tabpanel"
-              aria-labelledby={`os-tab-${selectedIndex}`}
-              initial={{ opacity: 0.7, y: 4 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0.7, y: -4 }}
-              transition={{ duration: 0.14 }}
-              className="mt-5 rounded-xl bg-tint p-5 sm:p-6"
-            >
-              <p className="font-display text-xl font-bold text-heading">{selectedOs}</p>
-              <p className="mt-2 text-base leading-relaxed text-ink">{osNotes[selectedOs]}</p>
-            </motion.div>
-          </AnimatePresence>
+          <motion.div
+            key={selectedOs}
+            id={`os-panel-${selectedIndex}`}
+            role="tabpanel"
+            aria-labelledby={`os-tab-${selectedIndex}`}
+            initial={{ opacity: 0.7, y: 4 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.14 }}
+            className="mt-5 rounded-xl bg-tint p-5 sm:p-6"
+          >
+            <p className="font-display text-xl font-bold text-heading">{selectedOs}</p>
+            <p className="mt-2 text-base leading-relaxed text-ink">{osNotes[selectedOs]}</p>
+          </motion.div>
         </div>
 
         <div className="border-t border-line pt-6 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">

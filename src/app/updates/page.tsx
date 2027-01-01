@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ArrowRight } from 'lucide-react'
 import { getAllPosts, formatPostDate } from '@/lib/posts'
 import { getOptimizedImage } from '@/lib/images'
 import { FadeUp } from '@/components/MotionPrimitives'
@@ -38,7 +37,7 @@ export default function UpdatesPage() {
                 href={`/updates/${featured.slug}`}
                 className="group grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-12"
               >
-                <div className="overflow-hidden rounded-xl bg-wash">
+                <div className="overflow-hidden rounded-md bg-wash">
                   <img
                     src={featuredImg?.src ?? featured.image}
                     srcSet={featuredImg?.srcSet}
@@ -65,14 +64,7 @@ export default function UpdatesPage() {
                   <p className="mt-4 text-base leading-relaxed text-ink sm:text-lg">
                     {featured.excerpt}
                   </p>
-                  <span className="link-more mt-6">
-                    Read the article
-                    <ArrowRight
-                      size={16}
-                      aria-hidden="true"
-                      className="transition-transform group-hover:translate-x-0.5"
-                    />
-                  </span>
+                  <span className="link-more mt-6">Read the article</span>
                 </div>
               </Link>
             </FadeUp>
@@ -123,14 +115,7 @@ export default function UpdatesPage() {
                     <p className="mt-2 text-base leading-relaxed text-ink">
                       {post.excerpt}
                     </p>
-                    <span className="link-more mt-3 text-sm">
-                      Read update
-                      <ArrowRight
-                        size={15}
-                        aria-hidden="true"
-                        className="transition-transform group-hover:translate-x-0.5"
-                      />
-                    </span>
+                    <span className="link-more mt-3 text-sm">Read update</span>
                   </div>
                 </Link>
                 )

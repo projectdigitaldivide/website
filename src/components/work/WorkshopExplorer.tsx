@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { Check, ChevronLeft, ChevronRight, Copy } from 'lucide-react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { motion } from 'framer-motion'
 import {
   capstone,
   pitchFrame,
@@ -193,34 +193,31 @@ export default function WorkshopExplorer() {
 
         <div className="min-w-0">
           <div className="no-print">
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.article
-                key={current.slug}
-                id={`week-panel-${current.slug}`}
-                role="tabpanel"
-                aria-labelledby={`week-tab-${current.slug}`}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                className="rounded-xl border border-line bg-surface p-6 sm:p-8 lg:p-10"
-              >
-                <WeekContent week={current} />
-                <div className="mt-10 flex items-center justify-between gap-4 border-t border-line pt-6">
-                  <button type="button" onClick={() => go(selectedIndex - 1)} className="btn-secondary">
-                    <ChevronLeft size={16} aria-hidden="true" />
-                    Prev week
-                  </button>
-                  <span className="font-mono text-sm text-muted">
-                    {current.number} / {weeks.length}
-                  </span>
-                  <button type="button" onClick={() => go(selectedIndex + 1)} className="btn-secondary">
-                    Next week
-                    <ChevronRight size={16} aria-hidden="true" />
-                  </button>
-                </div>
-              </motion.article>
-            </AnimatePresence>
+            <motion.article
+              key={current.slug}
+              id={`week-panel-${current.slug}`}
+              role="tabpanel"
+              aria-labelledby={`week-tab-${current.slug}`}
+              initial={{ opacity: 0.7, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+              className="rounded-xl border border-line bg-surface p-6 sm:p-8 lg:p-10"
+            >
+              <WeekContent week={current} />
+              <div className="mt-10 flex items-center justify-between gap-4 border-t border-line pt-6">
+                <button type="button" onClick={() => go(selectedIndex - 1)} className="btn-secondary">
+                  <ChevronLeft size={16} aria-hidden="true" />
+                  Prev week
+                </button>
+                <span className="font-mono text-sm text-muted">
+                  {current.number} / {weeks.length}
+                </span>
+                <button type="button" onClick={() => go(selectedIndex + 1)} className="btn-secondary">
+                  Next week
+                  <ChevronRight size={16} aria-hidden="true" />
+                </button>
+              </div>
+            </motion.article>
           </div>
 
           <div className="hidden print:block">

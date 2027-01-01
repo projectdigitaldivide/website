@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ArrowRight } from 'lucide-react'
 import { team } from '@/data/team'
 import { contributors, partners, sponsors } from '@/data/contributors'
 import { aboutTestimonials } from '@/data/testimonials'
@@ -68,7 +67,6 @@ export default function AboutPage() {
             </div>
             <Link href="/updates" className="link-more shrink-0">
               Read our updates
-              <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </FadeUp>
 
@@ -204,7 +202,6 @@ export default function AboutPage() {
           <div className="mt-14 border-t border-line pt-8">
             <Link href="/work" className="link-more">
               See the hardware and numbers
-              <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </div>
         </div>

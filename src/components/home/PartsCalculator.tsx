@@ -1,18 +1,52 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ExternalLink } from 'lucide-react'
+import { useReducedMotion } from 'framer-motion'
 import { donate } from '@/data/site'
 
-const presets = [
-  { label: '1 charger · $5', amount: 5 },
-  { label: '1 battery · $15', amount: 15 },
-  { label: '1 SSD · $25', amount: 25 },
-  { label: '2 SSDs · $50', amount: 50 },
-]
+const presets = [5, 15, 25, 50]
 
 function plural(count: number, singular: string, pluralWord: string) {
-  return `${count} ${count === 1 ? singular : pluralWord}`
+  return count === 1 ? singular : pluralWord
+}
+
+function RollingNumber({ value }: { value: number }) {
+  const prefersReduced = useReducedMotion()
+  const [display, setDisplay] = useState(value)
+  const fromRef = useRef(value)
+
+  useEffect(() => {
+    const startVal = fromRef.current
+    if (startVal === value) return
+
+    if (prefersReduced) {
+      fromRef.current = value
+      setDisplay(value)
+      return
+    }
+
+    const duration = 260
+    const startTime = performance.now()
+    let frame = 0
+
+    const tick = (now: number) => {
+      const progress = Math.min((now - startTime) / duration, 1)
+      const eased = 1 - Math.pow(1 - progress, 3)
+      const next = Math.round(startVal + (value - startVal) * eased)
+      setDisplay(next)
+      if (progress < 1) {
+        frame = requestAnimationFrame(tick)
+      } else {
+        fromRef.current = value
+      }
+    }
+
+    frame = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(frame)
+  }, [value, prefersReduced])
+
+  return <>{display.toLocaleString('en-US')}</>
 }
 
 export default function PartsCalculator() {
@@ -26,10 +60,16 @@ export default function PartsCalculator() {
   const batteries = Math.floor(amount / 15)
   const ssds = Math.floor(amount / 25)
 
-  const alternatives: string[] = []
-  if (chargers > 0) alternatives.push(plural(chargers, 'charger', 'chargers'))
-  if (batteries > 0) alternatives.push(plural(batteries, 'battery', 'batteries'))
-  if (ssds > 0) alternatives.push(plural(ssds, 'SSD', 'SSDs'))
+  const columns = [
+    { value: chargers, label: plural(chargers, 'charger', 'chargers'), unit: '$5 each' },
+    { value: batteries, label: plural(batteries, 'battery', 'batteries'), unit: '$15 each' },
+    { value: ssds, label: plural(ssds, 'SSD', 'SSDs'), unit: '$25 each' },
+  ]
+
+  const announcement =
+    amount >= 5
+      ? `$${amount} covers ${chargers} ${plural(chargers, 'charger', 'chargers')}, or ${batteries} ${plural(batteries, 'battery', 'batteries')}, or ${ssds} ${plural(ssds, 'SSD', 'SSDs')}.`
+      : 'Every dollar goes toward parts through HCB.'
 
   const hcbHref = `${donate.hcbUrl}?amount=${safeAmount * 100}`
 
@@ -42,8 +82,8 @@ export default function PartsCalculator() {
               We need chargers and SSDs.
             </h2>
             <p className="mt-4 max-w-lg text-base leading-relaxed text-slate-100/90 sm:text-lg">
-              Districts donate the laptops. Small replacement parts keep the bench moving. Pick an
-              amount or type your own to cover parts through HCB, our fiscal sponsor.
+              Districts donate the laptops. Small replacement parts keep the bench moving. Enter any
+              amount to see what it covers through HCB, our fiscal sponsor.
             </p>
             <p className="mt-4 font-mono text-sm font-medium text-petrol-tint">
               Approx. unit costs: $5 charger · $15 battery · $25 SSD
@@ -59,64 +99,82 @@ export default function PartsCalculator() {
             </a>
           </div>
 
-          <div className="rounded-xl border border-white/15 bg-inset p-5 text-inset-ink shadow-sm sm:p-8">
-            <div className="grid grid-cols-2 gap-2.5" role="group" aria-label="Quick donation amounts">
-              {presets.map((preset) => {
-                const active = amount === preset.amount
-                return (
-                  <button
-                    key={preset.amount}
-                    type="button"
-                    onClick={() => setRawValue(String(preset.amount))}
-                    aria-pressed={active}
-                    className={`min-h-[44px] rounded-md border px-3.5 py-2 font-mono text-sm font-semibold transition-[background-color,border-color,transform] duration-150 active:scale-[0.985] ${
-                      active
-                        ? 'border-accent bg-accent text-accent-fg'
-                        : 'border-inset-border bg-inset-wash text-inset-ink hover:border-inset-border-strong hover:bg-inset-wash-hover'
-                    }`}
-                  >
-                    {preset.label}
-                  </button>
-                )
-              })}
+          <div className="rounded-xl border border-white/15 bg-inset p-6 text-inset-ink shadow-sm sm:p-8">
+            <div>
+              <label htmlFor="hcb-amount" className="block text-sm font-semibold text-inset-ink">
+                Your donation (USD)
+              </label>
+              <div className="relative mt-2">
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 font-display text-3xl font-extrabold text-inset-muted sm:text-4xl"
+                >
+                  $
+                </span>
+                <input
+                  id="hcb-amount"
+                  type="number"
+                  inputMode="numeric"
+                  min={1}
+                  max={10000}
+                  step={1}
+                  value={rawValue}
+                  onChange={(e) => setRawValue(e.target.value)}
+                  className="min-h-[60px] w-full rounded-lg border border-inset-border-strong bg-inset pl-11 pr-4 font-display text-3xl font-extrabold tabular-nums text-inset-ink focus:outline focus:outline-[3px] focus:outline-offset-2 focus:outline-accent sm:text-4xl"
+                />
+              </div>
+
+              <div className="mt-3 grid grid-cols-4 gap-2" role="group" aria-label="Quick donation amounts">
+                {presets.map((preset) => {
+                  const active = amount === preset
+                  return (
+                    <button
+                      key={preset}
+                      type="button"
+                      onClick={() => setRawValue(String(preset))}
+                      aria-pressed={active}
+                      className={`min-h-[44px] rounded-md border px-2 py-2 font-mono text-sm font-semibold tabular-nums transition-[background-color,border-color,transform] duration-150 active:scale-[0.985] ${
+                        active
+                          ? 'border-accent bg-accent text-accent-fg'
+                          : 'border-inset-border bg-inset-wash text-inset-ink hover:border-inset-border-strong hover:bg-inset-wash-hover'
+                      }`}
+                    >
+                      ${preset}
+                    </button>
+                  )
+                })}
+              </div>
             </div>
 
-            <div className="mt-6 grid gap-5 sm:grid-cols-[12rem_1fr] sm:items-end">
-              <div>
-                <label htmlFor="hcb-amount" className="mb-1.5 block text-sm font-semibold text-inset-ink">
-                  Your donation (USD)
-                </label>
-                <div className="relative">
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 font-mono text-base font-semibold text-inset-ink"
+            <div className="mt-6">
+              <p className="text-sm font-medium text-inset-muted">
+                {amount >= 5
+                  ? 'Covers any one of these on the bench'
+                  : 'Every dollar goes toward parts through HCB.'}
+              </p>
+
+              <div className="mt-3 grid grid-cols-3 divide-x divide-inset-border border-y border-inset-border py-4">
+                {columns.map((col) => (
+                  <div
+                    key={col.unit}
+                    className="flex flex-col px-2.5 first:pl-0 last:pr-0 sm:px-4"
                   >
-                    $
-                  </span>
-                  <input
-                    id="hcb-amount"
-                    type="number"
-                    inputMode="numeric"
-                    min={1}
-                    max={10000}
-                    step={1}
-                    value={rawValue}
-                    onChange={(e) => setRawValue(e.target.value)}
-                    className="min-h-[48px] w-full rounded-md border border-inset-border-strong bg-inset pl-7 pr-3 font-mono text-lg font-semibold text-inset-ink focus:outline focus:outline-[3px] focus:outline-offset-2 focus:outline-accent"
-                  />
-                </div>
+                    <span
+                      className={`font-display text-3xl font-extrabold leading-none tabular-nums transition-opacity duration-150 sm:text-4xl ${
+                        col.value > 0 ? 'text-teal-mid' : 'text-inset-muted opacity-45'
+                      }`}
+                    >
+                      <RollingNumber value={col.value} />
+                    </span>
+                    <span className="mt-1.5 text-sm font-semibold text-inset-ink">{col.label}</span>
+                    <span className="mt-0.5 font-mono text-sm text-inset-muted">{col.unit}</span>
+                  </div>
+                ))}
               </div>
 
-              <div className="min-h-[48px] rounded-md border border-inset-border bg-inset-wash px-4 py-2.5">
-                <p className="font-mono text-sm font-medium text-inset-muted">
-                  Parts equivalent (pick one)
-                </p>
-                <p aria-live="polite" className="mt-1 font-mono text-sm font-semibold text-inset-ink sm:text-base">
-                  {alternatives.length > 0
-                    ? alternatives.join(' · or ')
-                    : 'Every dollar goes toward parts through HCB.'}
-                </p>
-              </div>
+              <p aria-live="polite" className="sr-only">
+                {announcement}
+              </p>
             </div>
 
             <div className="mt-6">
@@ -124,9 +182,9 @@ export default function PartsCalculator() {
                 href={hcbHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-md bg-accent px-5 py-3 text-sm font-semibold text-accent-fg transition-[background-color,transform] duration-150 hover:bg-accent-hover active:scale-[0.985] sm:w-auto sm:px-6 sm:text-[15px]"
+                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-md bg-accent px-6 py-3 text-[15px] font-semibold text-accent-fg transition-[background-color,transform] duration-150 hover:bg-accent-hover active:scale-[0.985] sm:w-auto"
               >
-                <span>Donate ${safeAmount} via HCB</span>
+                <span>Donate ${safeAmount.toLocaleString('en-US')} via HCB</span>
                 <ExternalLink size={16} aria-hidden="true" className="shrink-0" />
               </a>
             </div>

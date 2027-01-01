@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ArrowRight, FileText } from 'lucide-react'
+import { FileText } from 'lucide-react'
 import {
   batches,
   inventoryCards,
@@ -200,7 +200,6 @@ export default function WorkPage() {
             </div>
             <Link href="/updates/klein-isd-pickup" className="link-more mt-6">
               Read the Klein ISD pickup story
-              <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </div>
         </div>

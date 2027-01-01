@@ -1,5 +1,5 @@
 ---
-title: Our Second Build Session
+title: Our second build session
 date: 2026-11-14T17:53:06Z
 status: In progress
 excerpt: We spent five hours on the rest of the Alvin ISD fleet, and all 100 Dell Latitude 3130s are now cleaned, de-stickered, and checked. Next we are building a tracking system before our first distribution.

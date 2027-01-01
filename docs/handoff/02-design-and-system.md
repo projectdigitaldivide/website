@@ -16,15 +16,28 @@ The December 29–30, 2026 Next.js 15 rebuild and visual overhaul unified every 
   - **Brand Accents:** Deep Petrol Slate `#1E4959` (`--accent`, hover `#153642`, dark `#7AB8CA`) paired with mid-teal `#2A7286` (`--teal-mid`, dark `#7AB8CA`) for `.link-more` action links, `$0` figure, and step numbers. Dark `#18181B` is reserved strictly for the Footer (and dark mode).
   - **Accessibility & contrast:** `@media (prefers-contrast: more)` strengthens borders and muted text; `@media (prefers-reduced-transparency: reduce)` disables header blur; `@media (prefers-reduced-motion: reduce)` collapses transitions.
 - **Surfaces, borders & shadows:**
-  - Quiet `1px` hairlines (`border border-line` on light/dark, `border-white/15` on `#1E4959` / `#18181B` bands) with no hard offset shadows.
-  - Interactive cards use a subtle border-color shift and soft `0 6px 20px -6px` shadow on hover; buttons are flat `rounded-md` with instant `100ms` active press feedback (`active:scale-[0.985]`).
+  - Quiet `1px` hairlines (`border border-line` on light/dark, `border-white/15` on `#1E4959` / `#18181B` bands) with no hard offset shadows and open layouts instead of generic bordered card shells.
+  - Buttons are flat `rounded-md` with instant `100ms` active press feedback (`active:scale-[0.985]`).
   - `.logo-mark` adds a crisp white backing plate in dark mode so dark-navy district logos (Klein ISD, Alvin ISD) remain readable.
 - **Motion & interaction (`src/components/MotionPrimitives.tsx`):**
   - Zero-overshoot critically damped spring: `SPRING_TACTILE = { type: 'spring', bounce: 0, duration: 0.35 }`.
   - Wrapped globally in `<MotionConfig reducedMotion="user">` (`src/components/Providers.tsx`). When `prefers-reduced-motion: reduce` is active, animations degrade to fast opacity-only fades; `@media (prefers-reduced-transparency: reduce)` disables header blur.
-  - Interactive controls maintain `min-height: 44px` (`40px` in compact desktop header links) and `3px solid var(--focus)` focus-visible outlines.
+  - Interactive controls maintain `min-height: 44px` everywhere (including inline `HCB` and `privacy note` links via vertical padding / `::after` hit area) and `3px solid var(--focus)` focus-visible outlines.
 - **Home visual rhythm & constraints:**
-  - Zero stickers, zero dot-grid textures, zero rotated photo frames; clean `1px` rounded photo frames everywhere.
-  - Zero repeated photos on Home (`alvin-pickup-loading.jpg`, `joseph-with-stacks.jpg`, `bench-joshua.jpg`, `michelle-holding-laptops.jpg`, `klein-pickup-1.jpg`).
-  - Zero visible photo captions anywhere (`<figcaption>` is used only for quote attribution in About and code headers in `WorkshopExplorer`).
+  - Zero stickers, zero dot-grid textures, zero rotated photo frames.
+  - Zero repeated photos on Home (`alvin-pickup-loading.jpg`, `joseph-with-stacks.jpg`, `bench-joshua.jpg`, `michelle-holding-laptops.jpg`, `christmas-tree-team-front.jpg`).
+  - Zero visible photo captions anywhere (`<figcaption>` is used only for quote attribution and code headers in `WorkshopExplorer`).
   - Arduino teaser removed from Home; full 8-week curriculum lives on `/workshop-guide` (linked from `/work#workshop`) with `@media print` paper handout styling.
+
+## 2. Design rubric (keep future edits aligned)
+
+1. **Website success (dual audience + performance):**
+   - Fast on phones and 4 GB RAM school laptops (compressed WebP assets in `public/optimized/`, `preload="none"` on video, zero SSR `opacity: 0`).
+   - District CTOs and grant reviewers see immediate legitimacy: real numbers, Alvin/Klein precedent, Heather Brown's quote, plain-English `"Work at a school district?"` drawer, public HCB receipts link, and no AI-template fluff.
+   - Parents and students see an approachable layout with **Request a laptop** unmistakably clickable above the fold.
+2. **Inviting warmth (no cold gray docs, no neon slop):**
+   - `#1E4959` primary accent paired with `#EEF4F6` petrol-tinted bands and `#2A7286` mid-teal links, `$0` callout, and step numbers.
+   - Real student personality intact: candid bench and pickup photos, `"Show baby photos"` toggle on `/about`, and honest `"0 placed with students yet"` status.
+3. **Animation guardrails:**
+   - Critically damped `SPRING_TACTILE` (`bounce: 0`, `duration: 0.35`), `100ms` active press feedback (`active:scale-[0.985]`), instant tab switching (zero `mode="wait"` delay), and sliding underline (`layoutId`) on `/action`.
+   - Never blocks above-the-fold CTAs, never hijacks scroll, strictly respects `prefers-reduced-motion`, and excludes 3D Three.js scenes, scroll-docking widgets, spotlight hover gimmicks, and decorative scroll rails.

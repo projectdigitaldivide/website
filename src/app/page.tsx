@@ -1,5 +1,4 @@
 import Link from 'next/link'
-import { ArrowRight } from 'lucide-react'
 import { photos } from '@/data/photos'
 import { aboutTestimonials } from '@/data/testimonials'
 import { getOptimizedImage } from '@/lib/images'
@@ -60,7 +59,7 @@ export default function HomePage() {
             </div>
 
             <div className="w-full">
-              <div className="overflow-hidden rounded-xl bg-tint">
+              <div className="overflow-hidden rounded-md bg-tint">
                 <img
                   src={heroImg.src}
                   srcSet={heroImg.srcSet}
@@ -119,7 +118,7 @@ export default function HomePage() {
       <section className="border-t border-line bg-canvas py-14 sm:py-20">
         <div className="container-page">
           <div className="grid items-center gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-12">
-            <div className="overflow-hidden rounded-xl border border-line bg-wash">
+            <div className="overflow-hidden rounded-md bg-wash">
               <img
                 src={josephImg.src}
                 srcSet={josephImg.srcSet}
@@ -128,7 +127,7 @@ export default function HomePage() {
                 height={josephImg.height}
                 alt={photos.josephStacks.alt}
                 loading="lazy"
-                className="aspect-[3/2] w-full object-cover"
+                className="aspect-[4/3] w-full object-cover"
               />
             </div>
 
@@ -286,21 +285,13 @@ export default function HomePage() {
                       {latestPost.title}
                     </h3>
                     <p className="mt-3 text-base leading-relaxed text-ink">{latestPost.excerpt}</p>
-                    <span className="link-more mt-5">
-                      Read update
-                      <ArrowRight
-                        size={16}
-                        aria-hidden="true"
-                        className="transition-transform group-hover:translate-x-0.5"
-                      />
-                    </span>
+                    <span className="link-more mt-5">Read update</span>
                   </div>
                 </Link>
 
                 <div className="mt-5">
                   <Link href="/updates" className="link-more">
                     All updates
-                    <ArrowRight size={16} aria-hidden="true" />
                   </Link>
                 </div>
               </div>
