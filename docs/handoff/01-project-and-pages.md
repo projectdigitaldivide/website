@@ -23,8 +23,9 @@ Part of [HANDOFF.md](../../HANDOFF.md).
 
 | Route | File | Purpose |
 | --- | --- | --- |
-| `/` | `src/app/page.tsx` | Home ("One issue: from pickup to desk"): Dark Ink cover, 3 overlapping ledger cards + 2-row monospace packing slip, interactive `BenchPipeline` (`bench-joshua.jpg` + `"Bench proof"` sticker), uneven 3-route placement spread, Bright Teal `PartsCalculator` (`?amount=[cents]`), left-aligned latest update card. |
-| `/work` | `src/app/work/page.tsx` | Hardware & Numbers (`#numbers`: 4 stats, 3 model blocks, interactive `BenchInspector`, batch cards, valuation `<details>` accordion) + separate 8-week Arduino Workshop (`#workshop`: safety rules, interactive `WorkshopExplorer` with copyable code & `@media print` handout, Demo Day capstone). |
+| `/` | `src/app/page.tsx` | Home: Light `#FFFFFF` hero (`alvin-pickup-loading.jpg`), `"Why this matters"` editorial block, `"Where things stand"` (`joseph-with-stacks.jpg` + `200` / `2` / `$0`), interactive `BenchPipeline` (`bench-joshua.jpg`), 3-route placement spread, `#1E4959` `PartsCalculator` (`"Your donation (USD)"`, 2×2 presets, `?amount=[cents]`), left-aligned latest update card. |
+| `/work` | `src/app/work/page.tsx` | Operational numbers (`200` laptops, `200` chargers, `2` districts, `~1 in 5` parts, `0` placed), 2 district hardware cards with chargers included, quiet valuation footnote, `BenchInspector`, batch cards (`alvin-pickup-loading.jpg`, `klein-pickup-2.jpg`), and `#workshop` summary linking to `/workshop-guide`. |
+| `/workshop-guide` | `src/app/workshop-guide/page.tsx` | Dedicated print-ready 8-week Arduino workshop guide (`WorkshopExplorer` with safety rules, copyable code, Demo Day, and `Print / Save as PDF` button). |
 | `/updates` | `src/app/updates/page.tsx` | Featured newest post + earlier post list. |
 | `/updates/[slug]` | `src/app/updates/[slug]/page.tsx` | SSG article page (`StoryArticle` for `layout: story`; `react-markdown` for standard posts; `notFound()` for unknown slugs). |
 | `/about` | `src/app/about/page.tsx` | Story intro + warehouse photo, 32-second first-meeting video (`VideoFeature`), 3 active leads, Outreach & volunteers, Districts & sponsors, Heather Brown quote. |

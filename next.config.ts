@@ -10,6 +10,16 @@ const nextConfig: NextConfig = {
       { source: '/workshop', destination: '/work#workshop', permanent: true },
       { source: '/curriculum', destination: '/work#workshop', permanent: true },
       { source: '/newsletter', destination: '/updates', permanent: true },
+      {
+        source: '/newsletter/alvin-isd-100-laptops',
+        destination: '/updates/introducing-project-digital-divide',
+        permanent: true,
+      },
+      {
+        source: '/updates/alvin-isd-100-laptops',
+        destination: '/updates/introducing-project-digital-divide',
+        permanent: true,
+      },
       { source: '/newsletter/:slug', destination: '/updates/:slug', permanent: true },
       { source: '/get-involved', destination: '/action', permanent: true },
       { source: '/donate', destination: '/action#donate', permanent: true },

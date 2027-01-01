@@ -11,10 +11,10 @@ Part of [HANDOFF.md](../../HANDOFF.md).
 - `src/data/testimonials.ts`: `aboutTestimonials` (Heather Brown quote on Michelle Truong).
 - `src/data/photos.ts`: `photos` map (18 real photo entries with `src` and `alt` only; the 5 newest entries are the December 23, 2026 album photos added on January 1, 2027).
 - `src/data/curriculum.ts`: Typed verbatim port of all 4 safety rules, 8 weekly 60-minute Arduino lessons, `pitchFrame`, `pitchNote`, and 90-minute `capstone`.
-- `src/content/posts/*.md`: Markdown posts loaded at build/server time by `src/lib/posts.ts` (sorted newest first, dates formatted in UTC). `alvin-isd-100-laptops.md` uses `layout: story` and `askHref: /action#donate`.
+- `src/content/posts/*.md`: Four separate newsletter posts loaded at build/server time by `src/lib/posts.ts` (sorted newest first, dates formatted in UTC): `klein-isd-pickup.md`, `second-build-session.md`, `introducing-project-digital-divide.md`, and `welcome.md`. Legacy `/updates/alvin-isd-100-laptops` and `/newsletter/alvin-isd-100-laptops` redirect `308` to `/updates/introducing-project-digital-divide`.
 
 ## 2. SEO, Sitemap, Robots & API Route
 
 - **Metadata:** Configured via Next.js App Router `metadata` in `src/app/layout.tsx` (`metadataBase`, `title.template: '%s | Project Digital Divide'`, `verification.google`, `geo.*`, OpenGraph, Twitter, and `NGO` JSON-LD without `nonprofitStatus`) plus per-page `metadata` / `generateMetadata` exports.
-- **Dynamic Sitemap & Robots:** `src/app/sitemap.ts` emits `/`, `/work`, `/updates`, `/about`, `/action`, and `/updates/<slug>` for every post (7 URLs). `src/app/robots.ts` allows `/` and points to `https://www.projectdigitaldivide.org/sitemap.xml`.
+- **Dynamic Sitemap & Robots:** `src/app/sitemap.ts` emits `/`, `/work`, `/updates`, `/about`, `/action`, and `/updates/<slug>` for all 4 posts (9 URLs). `src/app/robots.ts` allows `/` and points to `https://www.projectdigitaldivide.org/sitemap.xml`.
 - **Form API (`src/app/api/submit/route.ts`):** `POST /api/submit` validates `name` and `email`, treats `_gotcha` honeypot submissions as `200 {"ok":true}` before checking `RESEND_API_KEY`, formats an HTML-escaped table for either `volunteer` or `contact` forms, and sends via Resend.

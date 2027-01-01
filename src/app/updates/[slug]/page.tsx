@@ -6,7 +6,41 @@ import remarkGfm from 'remark-gfm'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { formatPostDate, getAllPosts, getPostBySlug } from '@/lib/posts'
 import { SITE_URL } from '@/data/site'
-import StoryArticle from '@/components/updates/StoryArticle'
+
+interface GalleryImage {
+  alt: string
+  src: string
+}
+
+function splitTrailingGallery(markdown: string): {
+  body: string
+  gallery: GalleryImage[]
+} {
+  const lines = markdown.trimEnd().split(/\r?\n/)
+  const gallery: GalleryImage[] = []
+  let idx = lines.length - 1
+
+  while (idx >= 0) {
+    const trimmed = lines[idx].trim()
+    if (!trimmed) {
+      idx -= 1
+      continue
+    }
+    const match = trimmed.match(/^!\[([^\]]*)\]\((\S+)\)$/)
+    if (!match) break
+    gallery.unshift({ alt: match[1], src: match[2] })
+    idx -= 1
+  }
+
+  if (gallery.length < 2) {
+    return { body: markdown, gallery: [] }
+  }
+
+  return {
+    body: lines.slice(0, idx + 1).join('\n').trimEnd(),
+    gallery,
+  }
+}
 
 export async function generateStaticParams() {
   return getAllPosts().map((post) => ({ slug: post.slug }))
@@ -57,72 +91,93 @@ export default async function UpdateArticlePage({
   if (!post) notFound()
 
   const allPosts = getAllPosts()
-  const nextPost = allPosts.find((p) => p.slug !== post.slug)
-  const coverInBody = Boolean(post.image && post.content.includes(post.image))
+  const currentIndex = allPosts.findIndex((p) => p.slug === post.slug)
+  const nextPost =
+    allPosts.length > 1 ? allPosts[(currentIndex + 1) % allPosts.length] : null
+
+  const { body, gallery } = splitTrailingGallery(post.content)
+  const coverInBody = Boolean(post.image && body.includes(post.image))
 
   return (
     <article className="py-12 sm:py-16">
-      <div className={`container-page ${post.layout === 'story' ? 'max-w-5xl' : 'max-w-3xl'}`}>
+      <div className="container-page max-w-3xl">
         <Link href="/updates" className="link-more">
           <ArrowLeft size={16} aria-hidden="true" />
           All updates
         </Link>
 
-        <header className="mt-8 border-b border-line pb-8">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
+        <header className="mt-6 border-b border-line pb-8">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs font-medium text-muted">
             <time dateTime={post.date}>{formatPostDate(post.date)}</time>
             {post.status && (
               <>
                 <span aria-hidden="true">&middot;</span>
-                <span className="font-medium text-ink">{post.status}</span>
+                <span className="font-semibold text-heading">{post.status}</span>
               </>
             )}
           </div>
-          <h1 className="mt-4 font-display text-4xl font-extrabold leading-[1.06] tracking-[-0.025em] text-heading sm:text-5xl">
+          <h1 className="mt-4 font-display text-4xl font-extrabold leading-[1.05] tracking-[-0.03em] text-heading sm:text-5xl">
             {post.title}
           </h1>
           <p className="mt-5 text-lg leading-relaxed text-ink sm:text-xl">{post.excerpt}</p>
         </header>
 
         <div className="mt-10">
-          {post.layout === 'story' ? (
-            <StoryArticle post={post} />
-          ) : (
-            <div className="prose-pdd">
-              {post.image && !coverInBody && (
-                <img
-                  src={post.image}
-                  alt={post.imageAlt}
-                  className="aspect-[3/2] w-full rounded-2xl object-cover"
-                />
-              )}
-              <ReactMarkdown
-                remarkPlugins={[remarkGfm]}
-                components={{
-                  a: ({ href, children }) => {
-                    const isExternal = href?.startsWith('http')
-                    return (
-                      <a
-                        href={href}
-                        target={isExternal ? '_blank' : undefined}
-                        rel={isExternal ? 'noopener noreferrer' : undefined}
-                      >
-                        {children}
-                      </a>
-                    )
-                  },
-                  img: ({ src, alt }) => (
-                    <img
-                      src={typeof src === 'string' ? src : ''}
-                      alt={alt ?? ''}
-                      loading="lazy"
-                      className="aspect-[3/2] w-full rounded-xl object-cover"
-                    />
-                  ),
-                }}
-              >
-                {post.content}
-              </ReactMarkdown>
+          {post.image && !coverInBody && (
+            <div className="mb-10 overflow-hidden rounded-xl border border-line bg-wash">
+              <img
+                src={post.image}
+                alt={post.imageAlt}
+                className="aspect-[3/2] w-full object-cover"
+              />
+            </div>
+          )}
+
+          <div className="prose-pdd">
+            <ReactMarkdown
+              remarkPlugins={[remarkGfm]}
+              components={{
+                a: ({ href, children }) => {
+                  const isExternal = href?.startsWith('http')
+                  return (
+                    <a
+                      href={href}
+                      target={isExternal ? '_blank' : undefined}
+                      rel={isExternal ? 'noopener noreferrer' : undefined}
+                    >
+                      {children}
+                    </a>
+                  )
+                },
+                img: ({ src, alt }) => (
+                  <img
+                    src={typeof src === 'string' ? src : ''}
+                    alt={alt ?? ''}
+                    loading="lazy"
+                    className="aspect-[3/2] w-full rounded-xl object-cover"
+                  />
+                ),
+              }}
+            >
+              {body}
+            </ReactMarkdown>
+          </div>
+
+          {gallery.length > 0 && (
+            <div className="mt-10 grid gap-4 sm:grid-cols-2">
+              {gallery.map((img) => (
+                <div
+                  key={img.src}
+                  className="overflow-hidden rounded-xl border border-line bg-wash"
+                >
+                  <img
+                    src={img.src}
+                    alt={img.alt}
+                    loading="lazy"
+                    className="aspect-[3/2] w-full object-cover"
+                  />
+                </div>
+              ))}
             </div>
           )}
         </div>

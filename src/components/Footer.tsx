@@ -16,7 +16,7 @@ const footerLinks = [
 
 export default function Footer() {
   return (
-    <footer className="site-footer border-t-2 border-line bg-band text-band-text">
+    <footer className="site-footer border-t border-line bg-band text-band-text">
       <div className="container-page py-14 sm:py-16">
         <div className="grid gap-10 lg:grid-cols-[1.2fr_1fr_auto] lg:items-start">
           <div className="max-w-sm">
@@ -36,7 +36,7 @@ export default function Footer() {
                 href={donate.hcbHomeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-bold text-band-text underline decoration-[#46C0A9] decoration-2 underline-offset-4 transition-colors hover:decoration-white"
+                className="font-semibold text-band-text underline decoration-[#7AB8CA] decoration-2 underline-offset-4 transition-colors hover:decoration-white"
               >
                 HCB
               </a>
@@ -60,7 +60,7 @@ export default function Footer() {
             <a
               href={`mailto:${site.email}`}
               aria-label="Email Project Digital Divide"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-lg border-2 border-white/25 text-band-muted transition-colors hover:border-[#46C0A9] hover:bg-white/10 hover:text-band-text"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-white/15 text-band-muted transition-colors hover:border-white/40 hover:bg-white/10 hover:text-band-text"
             >
               <Mail size={18} aria-hidden="true" />
             </a>
@@ -69,7 +69,7 @@ export default function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Project Digital Divide on Instagram"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-lg border-2 border-white/25 text-band-muted transition-colors hover:border-[#46C0A9] hover:bg-white/10 hover:text-band-text"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-white/15 text-band-muted transition-colors hover:border-white/40 hover:bg-white/10 hover:text-band-text"
             >
               <Instagram size={18} aria-hidden="true" />
             </a>
@@ -78,7 +78,7 @@ export default function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Project Digital Divide on GitHub"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-lg border-2 border-white/25 text-band-muted transition-colors hover:border-[#46C0A9] hover:bg-white/10 hover:text-band-text"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-white/15 text-band-muted transition-colors hover:border-white/40 hover:bg-white/10 hover:text-band-text"
             >
               <Github size={18} aria-hidden="true" />
             </a>

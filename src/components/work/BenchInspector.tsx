@@ -20,7 +20,7 @@ export default function BenchInspector() {
   const [selectedOs, setSelectedOs] = useState(bench.operatingSystems[0])
 
   return (
-    <div className="rounded-2xl border-2 border-line bg-surface shadow-[4px_4px_0_0_var(--border)] p-6 sm:p-8 lg:p-10">
+    <div className="rounded-xl border border-line bg-surface p-6 sm:p-8 lg:p-10">
       <div className="flex flex-col gap-4 border-b border-line pb-6 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="inline-flex items-center gap-2 font-mono text-sm font-medium text-brand-slate dark:text-brand-teal">
@@ -46,9 +46,9 @@ export default function BenchInspector() {
                   type="button"
                   aria-selected={active}
                   onClick={() => setSelectedOs(os)}
-                  className={`relative min-h-[48px] rounded-xl border-2 px-4 py-3 text-left text-base font-bold transition-transform duration-150 hover:-translate-y-[2px] active:scale-[0.98] ${
+                  className={`relative min-h-[48px] rounded-lg border px-4 py-3 text-left text-base font-semibold transition-colors ${
                     active
-                      ? 'border-[#0F172A] bg-[#46C0A9] text-[#0F172A] shadow-[3px_3px_0_0_#0F172A]'
+                      ? 'border-[#1E4959] bg-[#1E4959] text-white dark:border-[#7AB8CA] dark:bg-[#7AB8CA] dark:text-[#0D1117]'
                       : 'border-line bg-canvas text-heading hover:bg-wash'
                   }`}
                 >
@@ -63,7 +63,7 @@ export default function BenchInspector() {
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.2 }}
-            className="mt-5 rounded-xl border-2 border-line-soft bg-wash p-5"
+            className="mt-5 rounded-lg border border-line bg-wash p-5"
           >
             <p className="font-display text-xl font-bold text-heading">{selectedOs}</p>
             <p className="mt-2 text-base leading-relaxed text-ink">{osNotes[selectedOs]}</p>

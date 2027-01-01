@@ -30,11 +30,11 @@ export default function Navbar() {
   }
 
   return (
-    <header className="site-header sticky top-0 z-40 border-b-2 border-line bg-canvas/95 backdrop-blur-md">
-      <div className="container-page flex h-16 items-center justify-between gap-3 md:h-[72px]">
+    <header className="site-header sticky top-0 z-40 border-b border-line bg-canvas/90 backdrop-blur-md">
+      <div className="container-page flex h-14 items-center justify-between gap-3 md:h-16">
         <Link href="/" className="flex min-h-[44px] min-w-0 items-center gap-2.5 sm:gap-3">
-          <BrandMark className="h-8 w-9 sm:h-9 sm:w-10" />
-          <span className="truncate font-display text-[15px] font-extrabold leading-none text-heading max-[359px]:text-sm sm:text-[17px]">
+          <BrandMark className="h-7 w-8 sm:h-8 sm:w-9" />
+          <span className="truncate font-display text-[15px] font-bold leading-none text-heading max-[359px]:text-sm sm:text-base">
             Project Digital Divide
           </span>
         </Link>
@@ -47,10 +47,10 @@ export default function Navbar() {
                 key={link.href}
                 href={link.href}
                 aria-current={active ? 'page' : undefined}
-                className={`inline-flex min-h-[44px] items-center text-[15px] transition-colors ${
+                className={`inline-flex min-h-[40px] items-center text-sm transition-colors ${
                   active
-                    ? 'font-bold text-heading underline decoration-[#46C0A9] decoration-[3px] underline-offset-[8px]'
-                    : 'font-semibold text-ink hover:text-heading'
+                    ? 'font-semibold text-heading underline decoration-[#1E4959] decoration-2 underline-offset-[6px] dark:decoration-[#7AB8CA]'
+                    : 'font-medium text-ink hover:text-heading'
                 }`}
               >
                 {link.label}
@@ -58,9 +58,12 @@ export default function Navbar() {
             )
           })}
 
-          <div className="flex items-center gap-2.5 pl-2">
+          <div className="flex items-center gap-3 pl-2">
             <ThemeToggle />
-            <Link href="/action#request" className="btn-primary px-4 py-2 text-sm">
+            <Link
+              href="/action#request"
+              className="inline-flex min-h-[40px] items-center justify-center rounded-md bg-[#1E4959] px-4 py-2 text-sm font-semibold text-white transition-[background-color,transform] duration-150 hover:bg-[#153642] active:scale-[0.985] dark:bg-[#7AB8CA] dark:text-[#0D1117] dark:hover:bg-[#96CAD9]"
+            >
               Request a laptop
             </Link>
           </div>
@@ -74,9 +77,9 @@ export default function Navbar() {
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border-2 border-transparent text-heading transition-colors hover:border-line hover:bg-wash active:scale-[0.98]"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-transparent text-heading transition-colors hover:border-line hover:bg-wash active:scale-[0.98]"
           >
-            {menuOpen ? <X size={21} aria-hidden="true" /> : <Menu size={21} aria-hidden="true" />}
+            {menuOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
           </button>
         </div>
       </div>
@@ -90,9 +93,9 @@ export default function Navbar() {
             animate={prefersReduced ? { opacity: 1 } : { opacity: 1, height: 'auto' }}
             exit={prefersReduced ? { opacity: 0 } : { opacity: 0, height: 0 }}
             transition={prefersReduced ? { duration: 0.12 } : SPRING_TACTILE}
-            className="overflow-hidden border-t-2 border-line bg-canvas lg:hidden"
+            className="overflow-hidden border-t border-line bg-canvas lg:hidden"
           >
-            <div className="container-page flex flex-col gap-1 py-4">
+            <div className="container-page flex flex-col gap-1 py-3">
               {navLinks.map((link) => {
                 const active = isActive(link.href)
                 return (
@@ -100,10 +103,10 @@ export default function Navbar() {
                     key={link.href}
                     href={link.href}
                     aria-current={active ? 'page' : undefined}
-                    className={`flex min-h-[44px] items-center rounded-lg px-3 text-base transition-colors ${
+                    className={`flex min-h-[44px] items-center rounded-md px-3 text-sm transition-colors ${
                       active
-                        ? 'font-bold text-heading underline decoration-[#46C0A9] decoration-[3px] underline-offset-4'
-                        : 'font-semibold text-ink hover:bg-wash hover:text-heading'
+                        ? 'font-semibold text-heading underline decoration-[#1E4959] decoration-2 underline-offset-4 dark:decoration-[#7AB8CA]'
+                        : 'font-medium text-ink hover:bg-wash hover:text-heading'
                     }`}
                   >
                     {link.label}
@@ -112,11 +115,14 @@ export default function Navbar() {
               })}
               <Link
                 href="/action#donate"
-                className="flex min-h-[44px] items-center rounded-lg px-3 text-base font-semibold text-ink hover:bg-wash hover:text-heading"
+                className="flex min-h-[44px] items-center rounded-md px-3 text-sm font-medium text-ink hover:bg-wash hover:text-heading"
               >
                 Donate &amp; Volunteer
               </Link>
-              <Link href="/action#request" className="btn-primary mt-3 w-full">
+              <Link
+                href="/action#request"
+                className="mt-2 inline-flex min-h-[44px] w-full items-center justify-center rounded-md bg-[#1E4959] px-4 py-2.5 text-sm font-semibold text-white transition-[background-color,transform] duration-150 hover:bg-[#153642] active:scale-[0.985] dark:bg-[#7AB8CA] dark:text-[#0D1117] dark:hover:bg-[#96CAD9]"
+              >
                 Request a laptop
               </Link>
             </div>

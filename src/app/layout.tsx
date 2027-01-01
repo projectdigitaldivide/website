@@ -28,7 +28,7 @@ const jetbrainsMono = JetBrains_Mono({
 })
 
 export const viewport: Viewport = {
-  themeColor: '#FAF8F3',
+  themeColor: '#FFFFFF',
   colorScheme: 'light dark',
 }
 
@@ -108,7 +108,7 @@ const jsonLd = {
   sameAs: [site.socials.github],
 }
 
-const themeScript = `(function(){try{var t=localStorage.getItem('pdd:theme');var d=t==='dark';var r=document.documentElement;r.classList.toggle('dark',d);r.style.colorScheme=d?'dark':'light';var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=d?'#0F172A':'#FAF8F3';}catch(e){}})();`
+const themeScript = `(function(){try{var t=localStorage.getItem('pdd:theme');var d=t==='dark';var r=document.documentElement;r.classList.toggle('dark',d);r.style.colorScheme=d?'dark':'light';var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=d?'#0D1117':'#FFFFFF';}catch(e){}})();`
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -129,7 +129,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Providers>
           <a
             href="#main"
-            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:border-2 focus:border-[#0F172A] focus:bg-[#46C0A9] focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-[#0F172A]"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:border focus:border-transparent focus:bg-[#1E4959] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white dark:focus:bg-[#7AB8CA] dark:focus:text-[#0D1117]"
           >
             Skip to content
           </a>
