@@ -1,12 +1,12 @@
-# Chapter 7 - The 13 pickup and build photos and the site hierarchy
+# Chapter 7 - The 13 pickup and build photos, the 5 new album photos, and the site hierarchy
 
 Part of [HANDOFF.md](../../HANDOFF.md). Quick handoff reference. It records the site as it stands on December 29, 2026, after the December 26 crop removal.
 
 **Source of truth.** This chapter was checked against the code on December 29, 2026, after the December 28 Home redesign and follow-up: `src/App.jsx`, `src/components/Navbar.jsx`, `src/components/Footer.jsx`, `src/components/Layout.jsx`, the page files in `src/pages/`, the post files in `src/content/posts/`, `src/data/photos.js`, `src/data/inventory.js`, `public/sitemap.xml`, and `public/photos/README.md`. Some body text in `HANDOFF.md` and chapters 1, 3, and 4 is older than its top update blocks (December 25 and December 28); when they disagree, trust the code and this chapter. Chapter 4 section 9.2 has the full photo table with `li_` numbers. `public/photos/README.md` shows the album.
 
-## Part A - The 13 pickup and build photos
+## Part A - The 13 pickup and build photos and the 5 new album photos
 
-All 13 photos were first posted in 3 public posts on the project's LinkedIn page. Since December 29, 2026, the site uses the team's full-resolution originals (2304x1536 each; `klein-pickup-3.jpg` is 2223x1478). The 3 Klein ISD photos live in `public/news/`. The 10 Alvin ISD and build-session photos live in `public/photos/`. Twelve of the 13 earn a record in `src/data/photos.js`; `joshua-coffee-break.jpg` does not (it is used only through the story post Markdown). Alt text describes each frame. On every page other than Home, placements use the shared `Photo` component (3:2 unless noted) with `rounded-xl` and no frame, and there are no visible captions. Home is the exception since the December 28 redesign: `src/pages/Home.jsx` draws its own photos and does not import `photos.js`. Its `PhotoStack` prints have white frames, a slight tilt, and small uppercase caption strips; the batch, latest-update, and bench photos sit inside Home cards.
+All 13 photos were first posted in 3 public posts on the project's LinkedIn page. Since December 29, 2026, the site uses the team's full-resolution originals (2304x1536 each; `klein-pickup-3.jpg` is 2223x1478). The 3 Klein ISD photos live in `public/news/`. The 10 Alvin ISD and build-session photos live in `public/photos/`. Five more full-resolution album photos (taken December 23, 2026) were added to `public/photos/` on January 1, 2027 and are not placed on any page yet (see "New album photos added January 1, 2027" below). Twelve of the 13 earn a record in `src/data/photos.js`; `joshua-coffee-break.jpg` does not (it is used only through the story post Markdown). Alt text describes each frame. On every page other than Home, placements use the shared `Photo` component (3:2 unless noted) with `rounded-xl` and no frame, and there are no visible captions. Home is the exception since the December 28 redesign: `src/pages/Home.jsx` draws its own photos and does not import `photos.js`. Its `PhotoStack` prints have white frames, a slight tilt, and small uppercase caption strips; the batch, latest-update, and bench photos sit inside Home cards.
 
 ### Post 1 - Klein ISD pickup, December 20, 2026
 
@@ -41,6 +41,18 @@ Source: [Project Digital Divide is a student-run project in Pearland, Texas](htt
 | li_11 | `public/photos/joseph-with-stacks.jpg` | Joseph kneeling beside stacks of Dell Latitude 3130 laptops. | Alvin ISD story post extras grid only. |
 | li_12 | `public/photos/laptop-stacks.jpg` | Stacks of Dell Latitude 3130 laptops on the floor, with one open and booting. | Home `PhotoStack` print and `BatchSwitcher` Alvin ISD panel photo (both lazy); Numbers Dell Latitude 3130 card (4:3); Workshop hero photo (3:2, `print:hidden`); Alvin ISD story post, "Testing on 4 GB of RAM" section (second of two photos). |
 | li_13 | `public/photos/alvin-pickup-hand-truck.jpg` | A hand truck loaded with stacks of Dell Latitude 3130 laptops in a home entryway, while a team member carries one laptop to the open front door. | Numbers "Where it came from" Alvin ISD batch column (3:2); Alvin ISD story post, "The pickup" section. |
+
+### New album photos added January 1, 2027
+
+Five full-resolution photos (Canon EOS R, 2304 x 1536, taken December 23, 2026) from the team's Photos album. Each has an entry in `src/data/photos.ts`. None is placed on a site page yet.
+
+| Key in `src/data/photos.ts` | File | What it shows |
+| --- | --- | --- |
+| `christmasTreeFront` | `public/photos/christmas-tree-team-front.jpg` | Joshua, Michelle, and Joseph in matching teal Project Digital Divide shirts posing in front of a Christmas tree. |
+| `christmasTreeBack` | `public/photos/christmas-tree-team-back.jpg` | Three team members showing the Project Digital Divide shirts on their backs in front of a Christmas tree. |
+| `josephTableLaptop` | `public/photos/joseph-at-table-laptop.jpg` | Joseph working on a laptop at the table. |
+| `joshuaCouchLaptops` | `public/photos/joshua-couch-laptops.jpg` | Joshua working on two laptops on the couch. |
+| `michelleThreeLaptops` | `public/photos/michelle-three-laptops.jpg` | Michelle working at a table with three open laptops. |
 
 ### Photo notes
 
@@ -238,7 +250,7 @@ src/config.js               Email, socials, donate links (HCB URL, wishlist URL)
 src/index.css               Tokens, shared classes, prose styles, grain, reduced-motion rules, .photo-zoom, .hero-scrim
 api/submit.js               Contact and volunteer email handler (Resend)
 scripts/generate-sitemap.mjs  Build-time sitemap generator
-public/                     Logo files, news/ (3 Klein photos), photos/ (10 Alvin/build photos + album README), team/, partners/, media/,
+public/                     Logo files, news/ (3 Klein photos), photos/ (10 Alvin/build photos, 5 new album photos + album README), team/, partners/, media/,
                             bench-joshua.jpg, robots.txt, sitemap.xml
 vercel.json                 SPA rewrites
 vite.config.js              Vite + React plugin + dev /api/submit middleware

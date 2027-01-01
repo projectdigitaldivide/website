@@ -9,7 +9,7 @@ Part of [HANDOFF.md](../../HANDOFF.md).
 - `src/data/team.ts`: 3 active leads (`Michelle Truong`, `Joseph Hu`, `Joshua de Leon`) + 2 inactive leads (`Sahil Mohammed`, `Kaleb Wu` with `active: false`).
 - `src/data/contributors.ts`: `contributors` (`Evelyn Kamal`, `Rico de Leon`), `partners` (`Alvin ISD`, `Klein ISD`), `sponsors` (`[]`).
 - `src/data/testimonials.ts`: `aboutTestimonials` (Heather Brown quote on Michelle Truong).
-- `src/data/photos.ts`: `photos` map (13 real photo entries with `src` and `alt` only).
+- `src/data/photos.ts`: `photos` map (18 real photo entries with `src` and `alt` only; the 5 newest entries are the December 23, 2026 album photos added on January 1, 2027).
 - `src/data/curriculum.ts`: Typed verbatim port of all 4 safety rules, 8 weekly 60-minute Arduino lessons, `pitchFrame`, `pitchNote`, and 90-minute `capstone`.
 - `src/content/posts/*.md`: Markdown posts loaded at build/server time by `src/lib/posts.ts` (sorted newest first, dates formatted in UTC). `alvin-isd-100-laptops.md` uses `layout: story` and `askHref: /action#donate`.
 

@@ -4,6 +4,8 @@ Real photos from Project Digital Divide pickups, build sessions, and the team. N
 
 The 13 pickup and build photos in the first section now use the team's full-resolution originals (2304 x 1536; `klein-pickup-3.jpg` is 2223 x 1478). They were first posted on the project's public LinkedIn page, which serves 800 px copies. The website's alt text lives in [`src/data/photos.ts`](../../src/data/photos.ts). Photos show no visible captions on the site. The photos from the two November 14 LinkedIn posts are combined in the `100 laptops from Alvin ISD` story post.
 
+Five newer photos from the team's Photos album (taken December 23, 2026, Canon EOS R, 2304 x 1536) were added on January 1, 2027. They are listed under "New album photos, December 23, 2026" below. They are not used on site pages yet.
+
 ## How to reference a photo
 
 - File in this repo: `public/photos/<name>.jpg`, or `public/news/<name>.jpg` for the Klein ISD pickup photos
@@ -47,6 +49,18 @@ Source post: [Project Digital Divide is a student-run project in Pearland, Texas
 | ![Joseph kneeling beside stacks of Dell Latitude 3130 laptops](joseph-with-stacks.jpg) | Joseph with the first stacks of Dell Latitude 3130s.<br>`public/photos/joseph-with-stacks.jpg` |
 | ![Stacks of Dell Latitude 3130 laptops on the floor with one open and booting](laptop-stacks.jpg) | Stacks of Dell Latitude 3130s during a build session.<br>`public/photos/laptop-stacks.jpg` |
 | ![A hand truck loaded with stacks of Dell Latitude 3130 laptops in a home entryway while a team member carries one laptop to the open front door](alvin-pickup-hand-truck.jpg) | Moving the first stacks of Dell Latitude 3130s through the front hall. Used in the `100 laptops from Alvin ISD` story post and the Numbers page.<br>`public/photos/alvin-pickup-hand-truck.jpg` |
+
+### New album photos, December 23, 2026
+
+Five full-resolution photos from the team's Photos album, added on January 1, 2027. Not used on site pages yet.
+
+| Photo | Description and file |
+| --- | --- |
+| ![Joshua, Michelle, and Joseph in matching teal Project Digital Divide shirts posing in front of a Christmas tree](christmas-tree-team-front.jpg) | The team in front of a Christmas tree, December 2026.<br>`public/photos/christmas-tree-team-front.jpg` |
+| ![Three team members showing the Project Digital Divide shirts on their backs in front of a Christmas tree](christmas-tree-team-back.jpg) | The team showing the shirt backs in front of the tree, December 2026.<br>`public/photos/christmas-tree-team-back.jpg` |
+| ![Joseph working on a laptop at the table](joseph-at-table-laptop.jpg) | Joseph working on a laptop at the table, December 2026.<br>`public/photos/joseph-at-table-laptop.jpg` |
+| ![Joshua working on two laptops on the couch](joshua-couch-laptops.jpg) | Joshua working on two laptops on the couch, December 2026.<br>`public/photos/joshua-couch-laptops.jpg` |
+| ![Michelle working at a table with three open laptops](michelle-three-laptops.jpg) | Michelle working at a table with three open laptops, December 2026.<br>`public/photos/michelle-three-laptops.jpg` |
 
 ## Other project photos
 

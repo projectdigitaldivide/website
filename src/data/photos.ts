@@ -52,6 +52,26 @@ export const photos = {
     src: '/photos/asleep-on-laptops.jpg',
     alt: 'A team member resting their head on a stack of laptops at the table',
   },
+  christmasTreeFront: {
+    src: '/photos/christmas-tree-team-front.jpg',
+    alt: 'Joshua, Michelle, and Joseph in matching teal Project Digital Divide shirts posing in front of a Christmas tree',
+  },
+  christmasTreeBack: {
+    src: '/photos/christmas-tree-team-back.jpg',
+    alt: 'Three team members showing the Project Digital Divide shirts on their backs in front of a Christmas tree',
+  },
+  josephTableLaptop: {
+    src: '/photos/joseph-at-table-laptop.jpg',
+    alt: 'Joseph working on a laptop at the table',
+  },
+  joshuaCouchLaptops: {
+    src: '/photos/joshua-couch-laptops.jpg',
+    alt: 'Joshua working on two laptops on the couch',
+  },
+  michelleThreeLaptops: {
+    src: '/photos/michelle-three-laptops.jpg',
+    alt: 'Michelle working at a table with three open laptops',
+  },
   benchJoshua: {
     src: '/bench-joshua.jpg',
     alt: 'Joshua testing laptops at the bench.',

@@ -1,6 +1,6 @@
 # Project Digital Divide - Website Handoff
 
-Last updated: December 29, 2026 (after the ground-up Next.js 15 App Router rebuild and the "One issue: from pickup to desk" visual and interactive upgrade — all pushed to `main`).
+Last updated: January 1, 2027 (added 5 new album photos to `public/photos/`; the site itself is unchanged since the December 29, 2026 Next.js 15 rebuild — all pushed to `main`).
 
 - Repo: https://github.com/projectdigitaldivide/website (owner: `projectdigitaldivide` organization, public)
 - Live site: https://www.projectdigitaldivide.org (canonical host). https://projectdigitaldivide.org redirects (HTTP 308) to `www`.

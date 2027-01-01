@@ -2,6 +2,10 @@
 
 Part of [HANDOFF.md](../../HANDOFF.md).
 
+## Latest work (January 1, 2027)
+
+- Added 5 full-resolution album photos (Canon EOS R, taken December 23, 2026, 2304 × 1536) to `public/photos/`: `christmas-tree-team-front.jpg`, `christmas-tree-team-back.jpg`, `joseph-at-table-laptop.jpg`, `joshua-couch-laptops.jpg`, and `michelle-three-laptops.jpg`. Each has an entry in `src/data/photos.ts` (now 18 entries) and a row in `public/photos/README.md`. They are not placed on site pages yet. `npm run typecheck && npm run build` passed.
+
 ## Latest work (December 29, 2026)
 
 1. **Ground-up Next.js 15 App Router rebuild:**
