@@ -4,7 +4,17 @@ Part of [HANDOFF.md](../../HANDOFF.md).
 
 ## Latest work (January 1, 2027)
 
-- Added 5 full-resolution album photos (Canon EOS R, taken December 23, 2026, 2304 × 1536) to `public/photos/`: `christmas-tree-team-front.jpg`, `christmas-tree-team-back.jpg`, `joseph-at-table-laptop.jpg`, `joshua-couch-laptops.jpg`, and `michelle-three-laptops.jpg`. Each has an entry in `src/data/photos.ts` (now 18 entries) and a row in `public/photos/README.md`. They are not placed on site pages yet. `npm run typecheck && npm run build` passed.
+1. **Five new album photos added (`7b7c2f3`):**
+   - Added 5 full-resolution album photos (Canon EOS R, taken December 23, 2026, 2304 × 1536) to `public/photos/`: `christmas-tree-team-front.jpg`, `christmas-tree-team-back.jpg`, `joseph-at-table-laptop.jpg`, `joshua-couch-laptops.jpg`, and `michelle-three-laptops.jpg` (18 entries in `src/data/photos.ts`).
+2. **Audit fixes, media optimization, warmth & trust upgrades, and new post (`609ad00`):**
+   - Fixed `/action` URL-driven tab/hash routing (`#contact-note`, capture-phase click listener, `pushState`/`popstate`) and added shared `useRovingTabs` keyboard/ARIA navigation across all four tab widgets.
+   - Generated compressed brand marks (`brand-light.webp` 1.1 KB, `brand-dark.webp` 0.9 KB), favicon (`favicon.webp`/`favicon.png`), `1200x630` `/og-image.jpg`, and responsive `640w`/`1200w` WebP derivatives in `public/optimized/` via `src/lib/images.ts` while keeping all originals untouched.
+   - Updated Home H1 to `"Getting retired school laptops ready for Houston students."`, fixed `Escape` close + focus return on mobile menu, fixed `/workshop-guide` heading order (`h1 -> h2 -> h3`), removed all `text-xs` and hardcoded bracket hexes, raised all tap targets to `>= 44 px` (using an invisible `::after` hit area on `HCB.` in `Footer.tsx` and `ActionHub.tsx`), removed SSR `opacity: 0`, and added `preload="none"` on the `/about` video.
+   - Added `/privacy` (linked in footer and sitemap), field-level form validation with `aria-invalid` and real server error alerts, `#EEF4F6` petrol tint + `#2A7286` mid-teal warmth tokens, dark-mode `PartsCalculator` inset tokens, Heather Brown's quote beside `"Why this matters"`, expandable `"Work at a school district?"` drawer (`DistrictDrawer`), public HCB receipts link (`https://hcb.hackclub.com/project-digital-divide`), and `/about` `"Show baby photos"` toggle (`TeamGrid`).
+   - Published `winter-break-build-session.md` (`Automating our Klein ISD setup`, dated `2026-12-23T20:00:00Z`) using `christmas-tree-team-front.jpg` as cover (automatically updating Home's Latest update) and `joshua-couch-laptops.jpg` + `joseph-at-table-laptop.jpg` in the 2-column gallery.
+3. **Live rolling `PartsCalculator` & final editorial polish (`c49158d`):**
+   - Upgraded `PartsCalculator.tsx` with a prominent display-sized `$` input, 4-preset strip (`$5`, `$15`, `$25`, `$50`), and a 3-column live rolling output (`chargers` / `batteries` / `SSDs`) respecting `prefers-reduced-motion`, plus `sr-only` `aria-live="polite"` announcements.
+   - Removed remaining `AnimatePresence mode="wait"` tab delays in `BenchInspector.tsx` and `WorkshopExplorer.tsx`, removed routine `ArrowRight` icons on standalone links across `src/app/`, replaced `[✓]` squares in `BenchPipeline.tsx` with plain `1–4` monospace numbers, varied Home/Updates photo framing (`rounded-md`, `4:3`), sentence-cased older post titles, and added the 3-part design rubric to `docs/handoff/02-design-and-system.md`.
 
 ## Latest work (December 29, 2026)
 
@@ -31,23 +41,19 @@ Part of [HANDOFF.md](../../HANDOFF.md).
    - Streamlined `/work` to lead with operational numbers (`200`, `200`, `2`, `~1 in 5`, `0`), folded chargers into the 2 district cards (removing the blank 3rd card), shrank the valuation estimate to a single footnote line, swapped `alvin-pickup-hand-truck.jpg` to `alvin-pickup-loading.jpg`, and moved the 8-week Arduino LMS to `/workshop-guide` (added to `sitemap.ts`).
    - Updated `/about` H1 to `"Student-run in Pearland, serving Greater Houston."` to match the 4-student `klein-pickup-1.jpg` photo.
 
-## Checks run (December 30, 2026)
+## Checks run (January 1, 2027)
 
-- `npm run typecheck && npm run build`: **passed** (0 errors, 16/16 static routes built, including `/workshop-guide`).
-- Copy & token audit (`src/app/`, `src/components/`): 0 banned buzzwords, 0 em-dashes, 0 leftover `#46C0A9`, `#A3E8DE`, `CHECK 0`, `Packing slip`, `eBay`, or `Realistic cash value`.
-- `curl` checks against production `next start`:
-  - `200` on `/`, `/work`, `/workshop-guide`, `/updates`, `/updates/klein-isd-pickup`, `/about`, `/action`, `/sitemap.xml`, `/robots.txt`.
-  - `308` redirects verified on `/workshop`, `/curriculum`, `/numbers`, `/newsletter`, `/donate`, `/volunteer`, `/request`.
-  - `404` verified on `/hardware`.
-  - `POST /api/submit` with `{"_gotcha":"bot"}` returns `200 {"ok":true}`.
-  - Rendered HTML verified for `"Why this matters"`, `"Where things stand"`, `"Your donation (USD)"`, `"Open Workshop Guide"`, `"USB-C chargers included"`, `alvin-pickup-loading.jpg`, `"Student-run in Pearland, serving Greater Houston."`, and `workshop-guide` in `sitemap.xml`.
+- `npm run typecheck && npm run build`: **passed** (0 errors, 18/18 static routes built, including `/privacy` and `/updates/winter-break-build-session`).
+- Static grep audits: `0` `text-xs`, `0` hardcoded bracket hexes (`[#...]`), `0` `mode="wait"`, `0` `ArrowRight` in `src/app/`.
+- Live Playwright audit (`1440`, `1280`, `390`, `320 px`, light, dark, and `@media print`): zero overflow, zero `< 14 px` text, `>= 44 px` tap targets (including `HCB.` at `47 px` height with zero gap before the period), zero skipped heading levels, zero SSR `opacity: 0`, zero console errors, all 8 print-mode week panels visible with site chrome hidden, and all interactive flows passed (`ActionHub` hash/Footer/Back/keyboard, `DistrictDrawer`, `TeamGrid` baby photos, `ContactForm` validation, mobile `Escape`, `PartsCalculator` live ticks).
+- Live production verification on `https://www.projectdigitaldivide.org`: `200` on `/`, `/privacy`, `/updates/winter-break-build-session`; `308` redirects on `/numbers` and `/donate`; `404` on `/hardware`; `POST /api/submit` honeypot returns `{"ok":true}`.
 
 ## Open items
 
-1. **Automated browser visual & overflow check:** Chrome remote debugging (`DevToolsActivePort`) was not active in the build environment, so live visual inspection across `1440px` -> `320px` (light & dark) and interactive tab clicking in a real browser should be run next.
-2. **Higher-resolution camera originals:** Done December 29, 2026. The 13 pickup and build photos in `public/photos/` and `public/news/` are now the team's full-resolution originals (2304 × 1536; `klein-pickup-3.jpg` is 2223 × 1478), byte-for-byte copies of the camera and phone files.
-3. **Real Arduino workshop photos:** Currently uses `/photos/laptop-stacks.jpg` and `/photos/michelle-laughing.jpg` on `/work#workshop`.
-4. **Resend domain verification & live form test:** Ensure `RESEND_API_KEY` is configured in Vercel project environment variables for production form delivery.
+1. **Real phone check & live form test:** Open `https://www.projectdigitaldivide.org` on a physical phone (iOS Safari/Chrome) to verify calculator `?amount=` prefill and wrapping, and submit one real test note on `/action` to confirm `RESEND_API_KEY` delivers to `projectdigitaldivide.org@gmail.com`.
+2. **Finished laptop desk photo:** Shoot one bright photo of a single finished laptop turned on at a desk so families can picture what a student opens at home.
+3. **Real Arduino workshop photos:** Currently uses `/photos/joshua-working-laptop.jpg` on `/work#workshop` and `/photos/michelle-laughing.jpg` on `/workshop-guide`.
+4. **Optional parent reassurance line on `/action#request`:** Add a one-line reply-window note once the team locks in its schedule.
 
 ## File map
 
@@ -56,28 +62,31 @@ next.config.ts                Permanent 308 redirects, image config
 postcss.config.mjs            Tailwind v4 PostCSS plugin
 tsconfig.json                 TypeScript strict config with @/* alias
 src/app/
-  layout.tsx                  Fonts (Plus Jakarta Sans, Inter, JetBrains Mono), metadata, JSON-LD, theme script
-  globals.css                 Tokens, 1px borders, clean flat buttons/cards, dot-grid/blueprint textures, prose, print rules
-  page.tsx                    Home ("One issue: from pickup to desk")
+  layout.tsx                  Fonts (Plus Jakarta Sans, Inter, JetBrains Mono), metadata, OG/favicon, JSON-LD, theme script
+  globals.css                 Tokens (#1E4959, #EEF4F6, #2A7286, dark inset overrides), hairlines, prefers-contrast, prose, print rules
+  page.tsx                    Home (hero, Why this matters + Heather Brown quote, Where things stand + DistrictDrawer, BenchPipeline, 3 routes, PartsCalculator, Latest update)
   not-found.tsx               HTTP 404 page
-  sitemap.ts / robots.ts      Dynamic sitemap (10 URLs) & robots.txt
+  privacy/page.tsx            Plain-language privacy summary
+  sitemap.ts / robots.ts      Dynamic sitemap (12 URLs) & robots.txt
   api/submit/route.ts         Resend contact + volunteer POST handler
-  work/page.tsx               Operational numbers, 2 district cards, BenchInspector, workshop summary
+  work/page.tsx               Operational numbers, 2 district sections, BenchInspector, workshop summary
   workshop-guide/page.tsx     Printable 8-week Arduino workshop guide
-  updates/page.tsx            Updates list
+  updates/page.tsx            Updates list (featured + hairline-divided horizontal list)
   updates/[slug]/page.tsx     SSG article renderer (with 2-column trailing photo grid)
-  about/page.tsx              Team, first-meeting video, wider circle, quote
+  about/page.tsx              Team (with baby-photo toggle), first-meeting video, wider circle, quote
   action/page.tsx             Take Action (Request / Donate / Volunteer hub)
 src/components/
-  Navbar.tsx, Footer.tsx, BrandMark.tsx, ThemeToggle.tsx, Providers.tsx
-  MotionPrimitives.tsx        SPRING_TACTILE, FadeUp, StaggerGroup, StaggerItem
+  Navbar.tsx, Footer.tsx, BrandMark.tsx, ThemeToggle.tsx, Providers.tsx, Tabs.tsx
+  MotionPrimitives.tsx        SPRING_TACTILE, no-JS-safe FadeUp/Stagger wrappers
   ContactForm.tsx, VolunteerForm.tsx
-  home/BenchPipeline.tsx, home/PartsCalculator.tsx
+  home/BenchPipeline.tsx, home/DistrictDrawer.tsx, home/PartsCalculator.tsx
   work/BenchInspector.tsx, work/WorkshopExplorer.tsx, work/PrintGuideButton.tsx, work/CurriculumIcons.tsx
-  about/VideoFeature.tsx
+  about/TeamGrid.tsx, about/VideoFeature.tsx
   action/ActionHub.tsx
 src/data/                     site.ts, inventory.ts, team.ts, contributors.ts, testimonials.ts, photos.ts, curriculum.ts
+src/lib/images.ts             Responsive 640w/1200w WebP asset map
 src/lib/posts.ts              Server-side Markdown loader + UTC date formatter
-src/content/posts/            klein-isd-pickup.md, second-build-session.md, introducing-project-digital-divide.md, welcome.md
-public/                       All real photos, team portraits, district logos, first-meeting video & poster
+src/content/posts/            winter-break-build-session.md, klein-isd-pickup.md, second-build-session.md, introducing-project-digital-divide.md, welcome.md
+public/                       Original camera photos, district logos, video, brand/favicon/OG assets
+public/optimized/             Compressed responsive WebP derivatives (640w, 1200w, team portraits)
 ```
