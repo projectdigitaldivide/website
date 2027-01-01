@@ -2,8 +2,9 @@
 
 import { useState } from 'react'
 import { Check, Laptop } from 'lucide-react'
-import { motion } from 'framer-motion'
+import { AnimatePresence, motion } from 'framer-motion'
 import { bench } from '@/data/inventory'
+import { useRovingTabs } from '@/components/Tabs'
 
 const osNotes: Record<string, string> = {
   Lubuntu:
@@ -17,15 +18,21 @@ const osNotes: Record<string, string> = {
 }
 
 export default function BenchInspector() {
-  const [selectedOs, setSelectedOs] = useState(bench.operatingSystems[0])
+  const [selectedIndex, setSelectedIndex] = useState(0)
+  const selectedOs = bench.operatingSystems[selectedIndex]
+  const { getTabRef, handleKeyDown } = useRovingTabs({
+    count: bench.operatingSystems.length,
+    onSelect: setSelectedIndex,
+    orientation: 'both',
+  })
 
   return (
-    <div className="rounded-xl border border-line bg-surface p-6 sm:p-8 lg:p-10">
-      <div className="flex flex-col gap-4 border-b border-line pb-6 sm:flex-row sm:items-end sm:justify-between">
+    <div className="border-t border-line pt-10">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="inline-flex items-center gap-2 font-mono text-sm font-medium text-brand-slate dark:text-brand-teal">
+          <p className="inline-flex items-center gap-2 font-mono text-sm font-medium text-teal-mid">
             <Laptop size={16} aria-hidden="true" />
-            Bench notes &middot; {bench.machine}
+            {bench.machine}
           </p>
           <h3 className="mt-2 font-display text-2xl font-bold tracking-tight text-heading sm:text-3xl">
             Operating systems in testing
@@ -37,18 +44,23 @@ export default function BenchInspector() {
       <div className="mt-7 grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12">
         <div>
           <div role="tablist" aria-label="Operating systems in testing" className="grid gap-2 sm:grid-cols-2">
-            {bench.operatingSystems.map((os) => {
-              const active = selectedOs === os
+            {bench.operatingSystems.map((os, idx) => {
+              const active = idx === selectedIndex
               return (
                 <button
                   key={os}
+                  ref={getTabRef(idx)}
+                  id={`os-tab-${idx}`}
                   role="tab"
                   type="button"
                   aria-selected={active}
-                  onClick={() => setSelectedOs(os)}
+                  aria-controls={`os-panel-${idx}`}
+                  tabIndex={active ? 0 : -1}
+                  onClick={() => setSelectedIndex(idx)}
+                  onKeyDown={(e) => handleKeyDown(e, idx)}
                   className={`relative min-h-[48px] rounded-lg border px-4 py-3 text-left text-base font-semibold transition-colors ${
                     active
-                      ? 'border-[#1E4959] bg-[#1E4959] text-white dark:border-[#7AB8CA] dark:bg-[#7AB8CA] dark:text-[#0D1117]'
+                      ? 'border-accent bg-accent text-accent-fg'
                       : 'border-line bg-canvas text-heading hover:bg-wash'
                   }`}
                 >
@@ -58,16 +70,22 @@ export default function BenchInspector() {
             })}
           </div>
 
-          <motion.div
-            key={selectedOs}
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.2 }}
-            className="mt-5 rounded-lg border border-line bg-wash p-5"
-          >
-            <p className="font-display text-xl font-bold text-heading">{selectedOs}</p>
-            <p className="mt-2 text-base leading-relaxed text-ink">{osNotes[selectedOs]}</p>
-          </motion.div>
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={selectedOs}
+              id={`os-panel-${selectedIndex}`}
+              role="tabpanel"
+              aria-labelledby={`os-tab-${selectedIndex}`}
+              initial={{ opacity: 0.7, y: 4 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0.7, y: -4 }}
+              transition={{ duration: 0.14 }}
+              className="mt-5 rounded-xl bg-tint p-5 sm:p-6"
+            >
+              <p className="font-display text-xl font-bold text-heading">{selectedOs}</p>
+              <p className="mt-2 text-base leading-relaxed text-ink">{osNotes[selectedOs]}</p>
+            </motion.div>
+          </AnimatePresence>
         </div>
 
         <div className="border-t border-line pt-6 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">

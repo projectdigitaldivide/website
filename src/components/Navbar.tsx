@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
@@ -10,7 +10,7 @@ import ThemeToggle from './ThemeToggle'
 import { SPRING_TACTILE } from './MotionPrimitives'
 
 const navLinks = [
-  { href: '/work', label: 'Our Work' },
+  { href: '/work', label: 'Our work' },
   { href: '/updates', label: 'Updates' },
   { href: '/about', label: 'About' },
 ]
@@ -19,10 +19,23 @@ export default function Navbar() {
   const pathname = usePathname()
   const prefersReduced = useReducedMotion()
   const [menuOpen, setMenuOpen] = useState(false)
+  const menuButtonRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
     setMenuOpen(false)
   }, [pathname])
+
+  useEffect(() => {
+    if (!menuOpen) return
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMenuOpen(false)
+        menuButtonRef.current?.focus()
+      }
+    }
+    document.addEventListener('keydown', onKeyDown)
+    return () => document.removeEventListener('keydown', onKeyDown)
+  }, [menuOpen])
 
   function isActive(href: string) {
     if (href === '/') return pathname === '/'
@@ -47,9 +60,9 @@ export default function Navbar() {
                 key={link.href}
                 href={link.href}
                 aria-current={active ? 'page' : undefined}
-                className={`inline-flex min-h-[40px] items-center text-sm transition-colors ${
+                className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-2 text-sm transition-colors ${
                   active
-                    ? 'font-semibold text-heading underline decoration-[#1E4959] decoration-2 underline-offset-[6px] dark:decoration-[#7AB8CA]'
+                    ? 'font-semibold text-heading underline decoration-accent decoration-2 underline-offset-[6px]'
                     : 'font-medium text-ink hover:text-heading'
                 }`}
               >
@@ -62,7 +75,10 @@ export default function Navbar() {
             <ThemeToggle />
             <Link
               href="/action#request"
-              className="inline-flex min-h-[40px] items-center justify-center rounded-md bg-[#1E4959] px-4 py-2 text-sm font-semibold text-white transition-[background-color,transform] duration-150 hover:bg-[#153642] active:scale-[0.985] dark:bg-[#7AB8CA] dark:text-[#0D1117] dark:hover:bg-[#96CAD9]"
+              aria-current={isActive('/action') ? 'page' : undefined}
+              className={`inline-flex min-h-[44px] items-center justify-center rounded-md bg-accent px-4 py-2 text-sm font-semibold text-accent-fg transition-[background-color,transform] duration-150 hover:bg-accent-hover active:scale-[0.985] ${
+                isActive('/action') ? 'bg-accent-hover underline decoration-2 underline-offset-4' : ''
+              }`}
             >
               Request a laptop
             </Link>
@@ -72,12 +88,13 @@ export default function Navbar() {
         <div className="flex items-center gap-1 lg:hidden">
           <ThemeToggle />
           <button
+            ref={menuButtonRef}
             type="button"
             onClick={() => setMenuOpen((prev) => !prev)}
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-transparent text-heading transition-colors hover:border-line hover:bg-wash active:scale-[0.98]"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-transparent text-heading transition-colors hover:border-line hover:bg-wash active:scale-[0.98]"
           >
             {menuOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
           </button>
@@ -105,7 +122,7 @@ export default function Navbar() {
                     aria-current={active ? 'page' : undefined}
                     className={`flex min-h-[44px] items-center rounded-md px-3 text-sm transition-colors ${
                       active
-                        ? 'font-semibold text-heading underline decoration-[#1E4959] decoration-2 underline-offset-4 dark:decoration-[#7AB8CA]'
+                        ? 'font-semibold text-heading underline decoration-accent decoration-2 underline-offset-4'
                         : 'font-medium text-ink hover:bg-wash hover:text-heading'
                     }`}
                   >
@@ -115,13 +132,25 @@ export default function Navbar() {
               })}
               <Link
                 href="/action#donate"
+                onClick={() => setMenuOpen(false)}
                 className="flex min-h-[44px] items-center rounded-md px-3 text-sm font-medium text-ink hover:bg-wash hover:text-heading"
               >
-                Donate &amp; Volunteer
+                Donate
+              </Link>
+              <Link
+                href="/action#volunteer"
+                onClick={() => setMenuOpen(false)}
+                className="flex min-h-[44px] items-center rounded-md px-3 text-sm font-medium text-ink hover:bg-wash hover:text-heading"
+              >
+                Volunteer
               </Link>
               <Link
                 href="/action#request"
-                className="mt-2 inline-flex min-h-[44px] w-full items-center justify-center rounded-md bg-[#1E4959] px-4 py-2.5 text-sm font-semibold text-white transition-[background-color,transform] duration-150 hover:bg-[#153642] active:scale-[0.985] dark:bg-[#7AB8CA] dark:text-[#0D1117] dark:hover:bg-[#96CAD9]"
+                aria-current={isActive('/action') ? 'page' : undefined}
+                onClick={() => setMenuOpen(false)}
+                className={`mt-2 inline-flex min-h-[44px] w-full items-center justify-center rounded-md bg-accent px-4 py-2.5 text-sm font-semibold text-accent-fg transition-[background-color,transform] duration-150 hover:bg-accent-hover active:scale-[0.985] ${
+                  isActive('/action') ? 'bg-accent-hover underline decoration-2 underline-offset-4' : ''
+                }`}
               >
                 Request a laptop
               </Link>

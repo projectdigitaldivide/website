@@ -4,12 +4,14 @@
 :root {
   --bg: #FFFFFF;
   --bg-alt: #F6F7F8;
+  --tint: #EEF4F6;
+  --teal-mid: #2A7286;
   --surface: #FFFFFF;
   --border: #E4E7EC;
   --border-soft: #E4E7EC;
   --text: #18181B;
   --text-muted: #52525B;
-  --text-subtle: #71717A;
+  --text-subtle: #57575F;
 
   --brand-ink: #18181B;
   --brand-slate: #1E4959;
@@ -19,6 +21,27 @@
   --brand-mid: #2C677B;
   --brand-cyan: #EEF4F6;
 
+  --accent: #1E4959;
+  --accent-hover: #153642;
+  --accent-fg: #FFFFFF;
+  --accent-tint: #CFE2E8;
+  --petrol: #1E4959;
+  --petrol-hover: #153642;
+  --petrol-tint: #CFE2E8;
+
+  --inset-bg: #FFFFFF;
+  --inset-wash: #F6F7F8;
+  --inset-wash-hover: #ECEFF2;
+  --inset-ink: #18181B;
+  --inset-muted: #52525B;
+  --inset-border: #E4E7EC;
+  --inset-border-strong: #CBD5E1;
+
+  --media-bg: #18181B;
+  --code-fg: #F4F4F5;
+  --code-accent: #CFE2E8;
+  --error: #B91C1C;
+
   --btn-bg: #1E4959;
   --btn-hover: #153642;
   --btn-text: #FFFFFF;
@@ -26,15 +49,16 @@
   --band-bg: #18181B;
   --band-text: #FAFAFA;
   --band-muted: #A1A1AA;
+  --band-accent: #7AB8CA;
 
   --focus: #1E4959;
-  --grid-dot: rgba(24, 24, 27, 0.04);
-  --grid-line: rgba(24, 24, 27, 0.04);
 }
 
 .dark {
   --bg: #0D1117;
   --bg-alt: #131922;
+  --tint: #111C24;
+  --teal-mid: #7AB8CA;
   --surface: #1A222E;
   --border: rgba(255, 255, 255, 0.12);
   --border-soft: rgba(255, 255, 255, 0.08);
@@ -46,6 +70,19 @@
   --brand-teal-deep: #7AB8CA;
   --brand-cyan: #1A2E38;
 
+  --accent: #7AB8CA;
+  --accent-hover: #96CAD9;
+  --accent-fg: #0D1117;
+  --accent-tint: rgba(13, 17, 23, 0.8);
+  --inset-bg: #131922;
+  --inset-wash: #1A222E;
+  --inset-wash-hover: #222C3B;
+  --inset-ink: #F4F4F5;
+  --inset-muted: #A1A1AA;
+  --inset-border: rgba(255, 255, 255, 0.14);
+  --inset-border-strong: rgba(255, 255, 255, 0.24);
+  --error: #F87171;
+
   --btn-bg: #7AB8CA;
   --btn-hover: #96CAD9;
   --btn-text: #0D1117;
@@ -53,21 +90,43 @@
   --band-bg: #090C10;
   --band-text: #F4F4F5;
   --band-muted: #A1A1AA;
+  --band-accent: #7AB8CA;
 
   --focus: #7AB8CA;
-  --grid-dot: rgba(122, 184, 202, 0.05);
-  --grid-line: rgba(122, 184, 202, 0.05);
 }
 
 @theme inline {
   --color-canvas: var(--bg);
   --color-wash: var(--bg-alt);
+  --color-tint: var(--tint);
+  --color-teal-mid: var(--teal-mid);
   --color-surface: var(--surface);
   --color-line: var(--border);
   --color-line-soft: var(--border-soft);
   --color-heading: var(--text);
   --color-ink: var(--text-muted);
   --color-muted: var(--text-subtle);
+
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-tint: var(--accent-tint);
+  --color-petrol: var(--petrol);
+  --color-petrol-hover: var(--petrol-hover);
+  --color-petrol-tint: var(--petrol-tint);
+
+  --color-inset: var(--inset-bg);
+  --color-inset-wash: var(--inset-wash);
+  --color-inset-wash-hover: var(--inset-wash-hover);
+  --color-inset-ink: var(--inset-ink);
+  --color-inset-muted: var(--inset-muted);
+  --color-inset-border: var(--inset-border);
+  --color-inset-border-strong: var(--inset-border-strong);
+
+  --color-media: var(--media-bg);
+  --color-code-fg: var(--code-fg);
+  --color-code-accent: var(--code-accent);
+  --color-error: var(--error);
 
   --color-brand-ink: var(--brand-ink);
   --color-brand-slate: var(--brand-slate);
@@ -80,6 +139,7 @@
   --color-band: var(--band-bg);
   --color-band-text: var(--band-text);
   --color-band-muted: var(--band-muted);
+  --color-band-accent: var(--band-accent);
 
   --font-display: var(--font-jakarta), system-ui, -apple-system, sans-serif;
   --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
@@ -151,49 +211,6 @@
     letter-spacing: -0.025em;
   }
 
-  .workshop-grid {
-    background-image: radial-gradient(var(--grid-dot) 1.25px, transparent 1.25px);
-    background-size: 22px 22px;
-  }
-
-  .workshop-blueprint {
-    background-image:
-      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-    background-size: 40px 40px;
-  }
-
-  .card-tactile {
-    border: 1px solid var(--border);
-    border-radius: 0.75rem;
-    background-color: var(--surface);
-    box-shadow: none;
-  }
-
-  .card-tactile-interactive {
-    border: 1px solid var(--border);
-    border-radius: 0.75rem;
-    background-color: var(--surface);
-    box-shadow: none;
-    transition: border-color 180ms ease, box-shadow 180ms ease;
-  }
-
-  @media (hover: hover) {
-    .card-tactile-interactive:hover {
-      border-color: #94A3B8;
-      box-shadow: 0 6px 20px -6px rgb(15 23 42 / 0.08);
-    }
-
-    .dark .card-tactile-interactive:hover {
-      border-color: rgba(255, 255, 255, 0.28);
-      box-shadow: 0 8px 24px -8px rgb(0 0 0 / 0.35);
-    }
-  }
-
-  .card-tactile-interactive:active {
-    transform: scale(0.99);
-  }
-
   .btn-primary {
     display: inline-flex;
     align-items: center;
@@ -261,20 +278,6 @@
     transform: scale(0.985);
   }
 
-  .hover-lift {
-    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  @media (hover: hover) {
-    .hover-lift:hover {
-      transform: translateY(-3px);
-    }
-  }
-
-  .hover-lift:active {
-    transform: scale(0.98);
-  }
-
   .link-accent {
     font-weight: 600;
     color: var(--text);
@@ -296,13 +299,13 @@
     min-height: 44px;
     font-size: 0.9375rem;
     font-weight: 700;
-    color: var(--text);
+    color: var(--teal-mid);
     text-underline-offset: 4px;
     transition: color 150ms ease;
   }
 
   .link-more:hover {
-    color: var(--focus);
+    color: var(--heading);
     text-decoration: underline;
   }
 
@@ -488,6 +491,22 @@
   .ca-stroke-brown { stroke: #8a5a3c; }
 }
 
+@media (prefers-contrast: more) {
+  :root {
+    --border: #94A3B8;
+    --border-soft: #94A3B8;
+    --text-muted: #18181B;
+    --text-subtle: #3F3F46;
+  }
+
+  .dark {
+    --border: rgba(255, 255, 255, 0.4);
+    --border-soft: rgba(255, 255, 255, 0.3);
+    --text-muted: #F4F4F5;
+    --text-subtle: #D4D4D8;
+  }
+}
+
 @media (prefers-reduced-transparency: reduce) {
   .site-header {
     background-color: var(--bg);
@@ -505,10 +524,8 @@
     transition-duration: 0.001ms !important;
   }
   .photo-hover,
-  .card-tactile-interactive:hover,
   .btn-primary:hover,
-  .btn-secondary:hover,
-  .hover-lift:hover {
+  .btn-secondary:hover {
     transform: none !important;
   }
 }

@@ -61,14 +61,14 @@ export const metadata: Metadata = {
     title: 'Project Digital Divide | Student-Run Laptop Program in Pearland, TX',
     description:
       'Project Digital Divide is a student-run laptop program in Pearland, Texas. We pick up retired laptops from school districts and get them ready for Houston students at no cost to families.',
-    images: [{ url: '/logo.webp', alt: site.name }],
+    images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: site.name }],
   },
   twitter: {
-    card: 'summary',
+    card: 'summary_large_image',
     title: 'Project Digital Divide | Student-Run Laptop Program in Pearland, TX',
     description:
       'Project Digital Divide is a student-run laptop program in Pearland, Texas. We pick up retired laptops from school districts and get them ready for Houston students at no cost to families.',
-    images: ['/logo.webp'],
+    images: ['/og-image.jpg'],
   },
   verification: {
     google: 'ZDrUqx8Kipn9681MdjJ3uJdtLb3b0_D0gQ2nisOha9o',
@@ -85,7 +85,7 @@ const jsonLd = {
   name: 'Project Digital Divide',
   alternateName: 'PDD',
   url: SITE_URL,
-  logo: `${SITE_URL}/logo.webp`,
+  logo: `${SITE_URL}/brand-light.webp`,
   description:
     'Project Digital Divide is a student-run laptop program in Pearland, Texas. We pick up retired laptops from school districts and get them ready for Houston students at no cost to families.',
   email: site.email,
@@ -118,7 +118,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${jakarta.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
       <head>
-        <link rel="icon" type="image/webp" href="/logo.webp" sizes="48x48" />
+        <link rel="icon" type="image/webp" href="/favicon.webp" sizes="48x48" />
+        <link rel="icon" type="image/png" href="/favicon.png" sizes="48x48" />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script
           type="application/ld+json"
@@ -129,7 +130,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Providers>
           <a
             href="#main"
-            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:border focus:border-transparent focus:bg-[#1E4959] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white dark:focus:bg-[#7AB8CA] dark:focus:text-[#0D1117]"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:border focus:border-transparent focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-accent-fg"
           >
             Skip to content
           </a>

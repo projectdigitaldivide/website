@@ -34,7 +34,7 @@ export default function PartsCalculator() {
   const hcbHref = `${donate.hcbUrl}?amount=${safeAmount * 100}`
 
   return (
-    <section className="border-y border-line bg-[#1E4959] py-14 text-white sm:py-18">
+    <section className="border-y border-line bg-petrol py-14 text-white sm:py-18">
       <div className="container-page">
         <div className="grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-14">
           <div>
@@ -45,12 +45,21 @@ export default function PartsCalculator() {
               Districts donate the laptops. Small replacement parts keep the bench moving. Pick an
               amount or type your own to cover parts through HCB, our fiscal sponsor.
             </p>
-            <p className="mt-4 font-mono text-sm font-medium text-[#CFE2E8]">
+            <p className="mt-4 font-mono text-sm font-medium text-petrol-tint">
               Approx. unit costs: $5 charger · $15 battery · $25 SSD
             </p>
+            <a
+              href={donate.hcbTransparencyUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-white underline decoration-petrol-tint decoration-2 underline-offset-4 transition-colors hover:decoration-white"
+            >
+              <span>Every dollar is public on HCB</span>
+              <ExternalLink size={15} aria-hidden="true" />
+            </a>
           </div>
 
-          <div className="rounded-xl border border-white/15 bg-white p-5 text-[#18181B] shadow-sm sm:p-8">
+          <div className="rounded-xl border border-white/15 bg-inset p-5 text-inset-ink shadow-sm sm:p-8">
             <div className="grid grid-cols-2 gap-2.5" role="group" aria-label="Quick donation amounts">
               {presets.map((preset) => {
                 const active = amount === preset.amount
@@ -62,8 +71,8 @@ export default function PartsCalculator() {
                     aria-pressed={active}
                     className={`min-h-[44px] rounded-md border px-3.5 py-2 font-mono text-sm font-semibold transition-[background-color,border-color,transform] duration-150 active:scale-[0.985] ${
                       active
-                        ? 'border-[#1E4959] bg-[#1E4959] text-white'
-                        : 'border-[#E4E7EC] bg-[#F6F7F8] text-[#18181B] hover:border-[#CBD5E1] hover:bg-[#ECEFF2]'
+                        ? 'border-accent bg-accent text-accent-fg'
+                        : 'border-inset-border bg-inset-wash text-inset-ink hover:border-inset-border-strong hover:bg-inset-wash-hover'
                     }`}
                   >
                     {preset.label}
@@ -74,13 +83,13 @@ export default function PartsCalculator() {
 
             <div className="mt-6 grid gap-5 sm:grid-cols-[12rem_1fr] sm:items-end">
               <div>
-                <label htmlFor="hcb-amount" className="mb-1.5 block text-sm font-semibold text-[#18181B]">
+                <label htmlFor="hcb-amount" className="mb-1.5 block text-sm font-semibold text-inset-ink">
                   Your donation (USD)
                 </label>
                 <div className="relative">
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 font-mono text-base font-semibold text-[#18181B]"
+                    className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 font-mono text-base font-semibold text-inset-ink"
                   >
                     $
                   </span>
@@ -93,16 +102,16 @@ export default function PartsCalculator() {
                     step={1}
                     value={rawValue}
                     onChange={(e) => setRawValue(e.target.value)}
-                    className="min-h-[48px] w-full rounded-md border border-[#CBD5E1] bg-white pl-8 pr-3 font-mono text-lg font-semibold text-[#18181B] focus:outline focus:outline-[3px] focus:outline-offset-2 focus:outline-[#1E4959]"
+                    className="min-h-[48px] w-full rounded-md border border-inset-border-strong bg-inset pl-7 pr-3 font-mono text-lg font-semibold text-inset-ink focus:outline focus:outline-[3px] focus:outline-offset-2 focus:outline-accent"
                   />
                 </div>
               </div>
 
-              <div className="min-h-[48px] rounded-md border border-[#E4E7EC] bg-[#F6F7F8] px-4 py-2.5">
-                <p className="font-mono text-xs font-medium text-[#52525B]">
+              <div className="min-h-[48px] rounded-md border border-inset-border bg-inset-wash px-4 py-2.5">
+                <p className="font-mono text-sm font-medium text-inset-muted">
                   Parts equivalent (pick one)
                 </p>
-                <p aria-live="polite" className="mt-1 font-mono text-sm font-semibold text-[#18181B] sm:text-base">
+                <p aria-live="polite" className="mt-1 font-mono text-sm font-semibold text-inset-ink sm:text-base">
                   {alternatives.length > 0
                     ? alternatives.join(' · or ')
                     : 'Every dollar goes toward parts through HCB.'}
@@ -115,7 +124,7 @@ export default function PartsCalculator() {
                 href={hcbHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-md bg-[#1E4959] px-5 py-3 text-sm font-semibold text-white transition-[background-color,transform] duration-150 hover:bg-[#153642] active:scale-[0.985] sm:w-auto sm:px-6 sm:text-[15px]"
+                className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-md bg-accent px-5 py-3 text-sm font-semibold text-accent-fg transition-[background-color,transform] duration-150 hover:bg-accent-hover active:scale-[0.985] sm:w-auto sm:px-6 sm:text-[15px]"
               >
                 <span>Donate ${safeAmount} via HCB</span>
                 <ExternalLink size={16} aria-hidden="true" className="shrink-0" />

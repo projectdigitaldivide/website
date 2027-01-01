@@ -1,10 +1,3 @@
-export interface ValueTotal {
-  id: 'used' | 'retail'
-  name: string
-  basis: string
-  value: number
-}
-
 export interface InventoryCard {
   id: string
   name: string
@@ -24,11 +17,6 @@ export interface BenchInfo {
   checks: string[]
   operatingSystems: string[]
   note: string
-}
-
-export interface ValueNote {
-  title: string
-  body: string
 }
 
 export interface Batch {
@@ -54,21 +42,6 @@ export const inventoryTotals = {
   usedValue: 9500,
   retailValue: 27000,
 }
-
-export const valueTotals: ValueTotal[] = [
-  {
-    id: 'used',
-    name: 'Very used / district-surplus resale',
-    basis: 'Realistic cash value',
-    value: 9500,
-  },
-  {
-    id: 'retail',
-    name: 'Brand new / sealed retail replacement',
-    basis: 'Retail replacement value',
-    value: 27000,
-  },
-]
 
 export const inventoryCards: InventoryCard[] = [
   {
@@ -117,24 +90,6 @@ export const bench: BenchInfo = {
   note: 'About one in five machines needs a minor part swapped. The rest need software.',
 }
 
-export const basisNote =
-  'Both totals are the low end of each estimate. The used figure is what the gear would realistically bring in cash. The retail figure is what it would cost to replace every item new and sealed. These are estimates, not appraisals.'
-
-export const valueNotes: ValueNote[] = [
-  {
-    title: 'eBay fees and shipping eat the top end',
-    body: 'Individual working 11.6-inch school laptops often list around $60–$90. Pre-owned and surplus units and parts lots sit lower. After shipping and fees, a 100-unit lot nets closer to the $40–$65 band.',
-  },
-  {
-    title: 'Chargers have low standalone resale',
-    body: 'Used OEM USB-C bricks usually move for $5–$8 each in bulk. Single eBay listings often ask about $9–$19 before fees and shipping.',
-  },
-  {
-    title: 'Grant and in-kind value vs. cash',
-    body: 'For grant or sponsor in-kind reporting, use the conservative used numbers. Overstating retail value on retired 4 GB education hardware usually gets flagged.',
-  },
-]
-
 export const batches: Batch[] = [
   {
     district: 'Alvin ISD',
@@ -166,22 +121,3 @@ export const batches: Batch[] = [
 export const pilotStatus = {
   devicesDeployed: 0,
 }
-
-export const placementRoutes = [
-  {
-    id: 'build-it-keep-it',
-    title: 'Build It, Keep It',
-    detail:
-      'Three-hour weekend workshops where students open the case, install the drive, and set up their own operating system with our help.',
-  },
-  {
-    id: 'counselor-referrals',
-    title: 'Counselor referrals',
-    detail: 'School counselors match finished laptops with students who need one.',
-  },
-  {
-    id: 'community-lending',
-    title: 'Community lending',
-    detail: 'Laptops rotate through a library or community center on two-week loans.',
-  },
-]

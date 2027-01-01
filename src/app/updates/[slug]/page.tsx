@@ -5,6 +5,7 @@ import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { formatPostDate, getAllPosts, getPostBySlug } from '@/lib/posts'
+import { getOptimizedImage } from '@/lib/images'
 import { SITE_URL } from '@/data/site'
 
 interface GalleryImage {
@@ -97,6 +98,7 @@ export default async function UpdateArticlePage({
 
   const { body, gallery } = splitTrailingGallery(post.content)
   const coverInBody = Boolean(post.image && body.includes(post.image))
+  const coverImg = post.image ? getOptimizedImage(post.image) : null
 
   return (
     <article className="py-12 sm:py-16">
@@ -107,7 +109,7 @@ export default async function UpdateArticlePage({
         </Link>
 
         <header className="mt-6 border-b border-line pb-8">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs font-medium text-muted">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-sm font-medium text-muted">
             <time dateTime={post.date}>{formatPostDate(post.date)}</time>
             {post.status && (
               <>
@@ -126,7 +128,11 @@ export default async function UpdateArticlePage({
           {post.image && !coverInBody && (
             <div className="mb-10 overflow-hidden rounded-xl border border-line bg-wash">
               <img
-                src={post.image}
+                src={coverImg?.src ?? post.image}
+                srcSet={coverImg?.srcSet}
+                sizes="(min-width: 768px) 44rem, 100vw"
+                width={coverImg?.width ?? 1200}
+                height={coverImg?.height ?? 800}
                 alt={post.imageAlt}
                 className="aspect-[3/2] w-full object-cover"
               />
@@ -149,14 +155,22 @@ export default async function UpdateArticlePage({
                     </a>
                   )
                 },
-                img: ({ src, alt }) => (
-                  <img
-                    src={typeof src === 'string' ? src : ''}
-                    alt={alt ?? ''}
-                    loading="lazy"
-                    className="aspect-[3/2] w-full rounded-xl object-cover"
-                  />
-                ),
+                img: ({ src, alt }) => {
+                  const rawSrc = typeof src === 'string' ? src : ''
+                  const opt = getOptimizedImage(rawSrc)
+                  return (
+                    <img
+                      src={opt.src}
+                      srcSet={opt.srcSet}
+                      sizes="(min-width: 768px) 44rem, 100vw"
+                      width={opt.width}
+                      height={opt.height}
+                      alt={alt ?? ''}
+                      loading="lazy"
+                      className="aspect-[3/2] w-full rounded-xl object-cover"
+                    />
+                  )
+                },
               }}
             >
               {body}
@@ -165,19 +179,26 @@ export default async function UpdateArticlePage({
 
           {gallery.length > 0 && (
             <div className="mt-10 grid gap-4 sm:grid-cols-2">
-              {gallery.map((img) => (
+              {gallery.map((img) => {
+                const opt = getOptimizedImage(img.src)
+                return (
                 <div
                   key={img.src}
                   className="overflow-hidden rounded-xl border border-line bg-wash"
                 >
                   <img
-                    src={img.src}
+                    src={opt.src}
+                    srcSet={opt.srcSet}
+                    sizes="(min-width: 640px) 22rem, 100vw"
+                    width={opt.width}
+                    height={opt.height}
                     alt={img.alt}
                     loading="lazy"
                     className="aspect-[3/2] w-full object-cover"
                   />
                 </div>
-              ))}
+                )
+              })}
             </div>
           )}
         </div>

@@ -3,7 +3,7 @@ import { SITE_URL } from '@/data/site'
 import { getAllPosts } from '@/lib/posts'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticRoutes = ['', '/work', '/workshop-guide', '/updates', '/about', '/action'].map((route) => ({
+  const staticRoutes = ['', '/work', '/workshop-guide', '/updates', '/about', '/action', '/privacy'].map((route) => ({
     url: `${SITE_URL}${route}`,
     changeFrequency: 'weekly' as const,
     priority: route === '' ? 1 : 0.8,

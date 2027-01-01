@@ -13,12 +13,12 @@ export default function VideoFeature() {
   }
 
   return (
-    <div className="relative overflow-hidden rounded-xl border border-line bg-[#18181B]">
+    <div className="relative overflow-hidden rounded-xl border border-line bg-media">
       <video
         ref={videoRef}
         controls
         playsInline
-        preload="metadata"
+        preload="none"
         poster="/media/first-meeting-poster.jpg"
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
@@ -30,16 +30,16 @@ export default function VideoFeature() {
       </video>
 
       {!playing && (
-        <button
-          type="button"
-          onClick={handlePlay}
-          aria-label="Play the first meeting video"
-          className="group absolute inset-0 flex items-center justify-center bg-[#18181B]/25 transition-colors hover:bg-[#18181B]/15"
-        >
-          <span className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-[#1E4959] text-white shadow-lg transition-transform group-hover:scale-105 group-active:scale-95 dark:bg-[#7AB8CA] dark:text-[#0D1117]">
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-media/20">
+          <button
+            type="button"
+            onClick={handlePlay}
+            aria-label="Play the first meeting video"
+            className="pointer-events-auto inline-flex h-16 w-16 items-center justify-center rounded-full bg-accent text-accent-fg shadow-lg transition-transform hover:scale-105 active:scale-95"
+          >
             <Play size={26} fill="currentColor" className="translate-x-0.5" aria-hidden="true" />
-          </span>
-        </button>
+          </button>
+        </div>
       )}
     </div>
   )

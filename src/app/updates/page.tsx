@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { getAllPosts, formatPostDate } from '@/lib/posts'
+import { getOptimizedImage } from '@/lib/images'
 import { FadeUp } from '@/components/MotionPrimitives'
 
 export const metadata: Metadata = {
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
 export default function UpdatesPage() {
   const posts = getAllPosts()
   const [featured, ...earlier] = posts
+  const featuredImg = featured ? getOptimizedImage(featured.image) : null
 
   return (
     <>
@@ -23,8 +25,7 @@ export default function UpdatesPage() {
             Updates
           </h1>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink sm:text-xl">
-            Notes from our pickups, repairs, and build sessions. Written by the three of us in
-            Pearland.
+            Notes from our pickups, repairs, and build sessions. Written by our team in Pearland.
           </p>
         </div>
       </section>
@@ -35,17 +36,21 @@ export default function UpdatesPage() {
             <FadeUp>
               <Link
                 href={`/updates/${featured.slug}`}
-                className="card-tactile-interactive group grid overflow-hidden lg:grid-cols-[1.15fr_0.85fr] lg:items-center"
+                className="group grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-12"
               >
-                <div className="overflow-hidden border-b border-line bg-wash lg:border-b-0 lg:border-r">
+                <div className="overflow-hidden rounded-xl bg-wash">
                   <img
-                    src={featured.image}
+                    src={featuredImg?.src ?? featured.image}
+                    srcSet={featuredImg?.srcSet}
+                    sizes="(min-width: 1024px) 54vw, 100vw"
+                    width={featuredImg?.width ?? 1200}
+                    height={featuredImg?.height ?? 800}
                     alt={featured.imageAlt}
                     className="photo-hover aspect-[3/2] h-full w-full object-cover"
                   />
                 </div>
-                <div className="p-6 sm:p-8 lg:pr-10">
-                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs font-medium text-muted">
+                <div>
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-sm font-medium text-muted">
                     <time dateTime={featured.date}>{formatPostDate(featured.date)}</time>
                     {featured.status && (
                       <>
@@ -81,23 +86,29 @@ export default function UpdatesPage() {
             <h2 className="font-display text-2xl font-extrabold tracking-[-0.03em] text-heading sm:text-3xl">
               Earlier posts
             </h2>
-            <div className="mt-8 grid gap-6 md:grid-cols-3">
-              {earlier.map((post) => (
+            <div className="mt-8 divide-y divide-line border-t border-line">
+              {earlier.map((post) => {
+                const postImg = getOptimizedImage(post.image)
+                return (
                 <Link
                   key={post.slug}
                   href={`/updates/${post.slug}`}
-                  className="card-tactile-interactive group flex flex-col overflow-hidden"
+                  className="group grid gap-6 py-8 sm:grid-cols-[15rem_1fr] sm:items-center sm:gap-8"
                 >
-                  <div className="overflow-hidden border-b border-line bg-surface">
+                  <div className="overflow-hidden rounded-xl bg-surface">
                     <img
-                      src={post.image}
+                      src={postImg.src}
+                      srcSet={postImg.srcSet}
+                      sizes="(min-width: 640px) 15rem, 100vw"
+                      width={postImg.width}
+                      height={postImg.height}
                       alt={post.imageAlt}
                       loading="lazy"
                       className="photo-hover aspect-[3/2] w-full object-cover"
                     />
                   </div>
-                  <div className="flex flex-1 flex-col p-5 sm:p-6">
-                    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-xs font-medium text-muted">
+                  <div className="max-w-2xl">
+                    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-sm font-medium text-muted">
                       <time dateTime={post.date}>{formatPostDate(post.date)}</time>
                       {post.status && (
                         <>
@@ -106,13 +117,13 @@ export default function UpdatesPage() {
                         </>
                       )}
                     </div>
-                    <h3 className="mt-2.5 font-display text-xl font-bold leading-snug tracking-[-0.02em] text-heading">
+                    <h3 className="mt-2 font-display text-2xl font-bold leading-snug tracking-[-0.02em] text-heading">
                       {post.title}
                     </h3>
-                    <p className="mt-2 flex-1 text-sm leading-relaxed text-ink">
+                    <p className="mt-2 text-base leading-relaxed text-ink">
                       {post.excerpt}
                     </p>
-                    <span className="link-more mt-4 text-sm">
+                    <span className="link-more mt-3 text-sm">
                       Read update
                       <ArrowRight
                         size={15}
@@ -122,7 +133,8 @@ export default function UpdatesPage() {
                     </span>
                   </div>
                 </Link>
-              ))}
+                )
+              })}
             </div>
           </div>
         </section>

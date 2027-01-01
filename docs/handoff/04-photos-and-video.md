@@ -2,28 +2,31 @@
 
 Part of [HANDOFF.md](../../HANDOFF.md).
 
-All 27 referenced media paths in `public/` remain untouched and verified:
+All original photos in `public/` remain untouched alongside responsive WebP derivatives in `public/optimized/` (`640w`/`1200w`, plus `brand-light.webp`, `brand-dark.webp`, `favicon.webp`/`favicon.png`, and `og-image.jpg` via `src/lib/images.ts`):
 
 - **Home (5 unique photos, zero repeats):**
-  - Cover tilted print: `/photos/alvin-pickup-loading.jpg`
-  - Ledger overlap: `/photos/joseph-with-stacks.jpg`
-  - Cream Work Spread (`BenchPipeline`): `/bench-joshua.jpg`
-  - Build It, Keep It feature card: `/photos/michelle-holding-laptops.jpg`
-  - Latest update card: `/news/klein-pickup-1.jpg` (from `klein-isd-pickup.md`)
+  - Hero: `/photos/alvin-pickup-loading.jpg`
+  - Where things stand: `/photos/joseph-with-stacks.jpg`
+  - `BenchPipeline`: `/bench-joshua.jpg`
+  - Build It, Keep It feature: `/photos/michelle-holding-laptops.jpg`
+  - Latest update: `/photos/christmas-tree-team-front.jpg` (from `winter-break-build-session.md`)
 - **Our Work (`/work`):**
-  - Inventory model row (4:3): `/photos/laptop-stacks.jpg`, `/news/klein-pickup-3.jpg` (chargers card renders without a photo after `chargers.jpg` crop removal)
-  - Batch cards (3:2): `/photos/alvin-pickup-hand-truck.jpg`, `/news/klein-pickup-2.jpg`
-  - Workshop header & capstone (`print:hidden`): `/photos/laptop-stacks.jpg`, `/photos/michelle-laughing.jpg`
+  - Inventory model row: `/photos/laptop-stacks.jpg`, `/news/klein-pickup-3.jpg`
+  - Batch rows: `/photos/alvin-pickup-loading.jpg`, `/news/klein-pickup-2.jpg`
+  - Workshop summary: `/photos/joshua-working-laptop.jpg`
+- **Workshop Guide (`/workshop-guide`):**
+  - Capstone (`print:hidden`): `/photos/michelle-laughing.jpg`
 - **About (`/about`):**
   - Header photo: `/news/klein-pickup-1.jpg`
-  - First-meeting video: `/media/first-meeting.mp4` + `/media/first-meeting-poster.jpg` (32.2s, 1280×720)
-  - Leads (4:5): `/team/michelle.jpg`, `/team/joseph.jpg`, `/team/josh.jpg`
+  - First-meeting video: `/media/first-meeting.mp4` (`preload="none"`) + `/media/first-meeting-poster.jpg` (32.2s, 1280×720)
+  - Leads (4:5) + baby-photo toggle: `/team/michelle.jpg` (`/team/babymichelle.jpg`), `/team/joseph.jpg` (`/team/babyjoseph.jpg`), `/team/josh.jpg` (`/team/babyjoshua.jpg`)
   - Contributors (4:5): `/team/evelyn.jpg`, `/team/rico.webp`
   - District logos (`.logo-mark`): `/partners/alvin-isd.png`, `/partners/klein-isd.png`
 - **Take Action (`/action`):**
   - Donate photo duet: `/photos/alvin-pickup-trunk.jpg`, `/news/klein-pickup-3.jpg`
   - Volunteer photo: `/photos/michelle-laughing.jpg`
 - **Updates (`/updates` & `/updates/[slug]`):**
+  - `winter-break-build-session.md`: cover `christmas-tree-team-front.jpg` + 2-column grid (`joshua-couch-laptops.jpg`, `joseph-at-table-laptop.jpg`)
   - `klein-isd-pickup.md`: `klein-pickup-1.jpg`, `klein-pickup-2.jpg`, `klein-pickup-3.jpg` (inline)
   - `second-build-session.md`: cover `michelle-holding-laptops.jpg` + 2-column grid (`joshua-coffee-break.jpg`, `asleep-on-laptops.jpg`, `michelle-laughing.jpg`, `joshua-working-laptop.jpg`)
   - `introducing-project-digital-divide.md`: cover `alvin-pickup-loading.jpg` + 2-column grid (`alvin-pickup-trunk.jpg`, `joseph-with-stacks.jpg`, `laptop-stacks.jpg`, `alvin-pickup-hand-truck.jpg`)

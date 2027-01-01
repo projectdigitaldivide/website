@@ -4,7 +4,9 @@ import { useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { Check } from 'lucide-react'
 import { photos } from '@/data/photos'
+import { getOptimizedImage } from '@/lib/images'
 import { SPRING_TACTILE } from '@/components/MotionPrimitives'
+import { useRovingTabs } from '@/components/Tabs'
 
 interface BenchStage {
   id: string
@@ -47,6 +49,12 @@ const benchStages: BenchStage[] = [
 export default function BenchPipeline() {
   const [activeIndex, setActiveIndex] = useState(0)
   const prefersReduced = useReducedMotion()
+  const benchImg = getOptimizedImage(photos.benchJoshua.src)
+  const { getTabRef, handleKeyDown } = useRovingTabs({
+    count: benchStages.length,
+    onSelect: setActiveIndex,
+    orientation: 'vertical',
+  })
 
   return (
     <div className="grid gap-10 lg:grid-cols-[1.06fr_0.94fr] lg:items-center lg:gap-14">
@@ -58,28 +66,42 @@ export default function BenchPipeline() {
           Select a step below to see what happens on our bench before a laptop goes to a student.
         </p>
 
-        <div role="tablist" aria-label="Bench checklist steps" className="mt-7 space-y-2.5">
+        <div
+          role="tablist"
+          aria-label="Bench checklist steps"
+          aria-orientation="vertical"
+          className="mt-7 divide-y divide-line border-y border-line"
+        >
           {benchStages.map((stage, idx) => {
             const isActive = idx === activeIndex
+            const tabId = `bench-tab-${stage.id}`
+            const panelId = `bench-panel-${stage.id}`
             return (
               <div
                 key={stage.id}
-                className={`overflow-hidden rounded-xl border border-line transition-colors duration-150 ${
-                  isActive ? 'bg-surface' : 'bg-canvas/70 hover:bg-surface/80'
+                className={`transition-colors duration-150 ${
+                  isActive
+                    ? 'border-l-[3px] border-l-accent bg-canvas'
+                    : 'border-l-[3px] border-l-transparent hover:bg-canvas/50'
                 }`}
               >
                 <button
+                  ref={getTabRef(idx)}
+                  id={tabId}
                   type="button"
                   role="tab"
                   aria-selected={isActive}
+                  aria-controls={panelId}
+                  tabIndex={isActive ? 0 : -1}
                   onClick={() => setActiveIndex(idx)}
-                  className="flex min-h-[52px] w-full items-center gap-3.5 px-5 py-3.5 text-left"
+                  onKeyDown={(e) => handleKeyDown(e, idx)}
+                  className="flex min-h-[54px] w-full items-center gap-3.5 px-4 py-3.5 text-left sm:px-5"
                 >
                   <span
                     className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border transition-colors ${
                       isActive
-                        ? 'border-[#1E4959] bg-[#1E4959] text-white dark:border-[#7AB8CA] dark:bg-[#7AB8CA] dark:text-[#0D1117]'
-                        : 'border-line bg-surface text-muted'
+                        ? 'border-accent bg-accent text-accent-fg'
+                        : 'border-line bg-canvas text-muted'
                     }`}
                   >
                     <Check size={14} strokeWidth={2.5} aria-hidden="true" />
@@ -92,15 +114,18 @@ export default function BenchPipeline() {
                 <AnimatePresence initial={false}>
                   {isActive && (
                     <motion.div
+                      id={panelId}
+                      role="tabpanel"
+                      aria-labelledby={tabId}
                       initial={prefersReduced ? { opacity: 0 } : { opacity: 0, height: 0 }}
                       animate={prefersReduced ? { opacity: 1 } : { opacity: 1, height: 'auto' }}
                       exit={prefersReduced ? { opacity: 0 } : { opacity: 0, height: 0 }}
                       transition={prefersReduced ? { duration: 0.12 } : SPRING_TACTILE}
                       className="overflow-hidden"
                     >
-                      <div className="border-t border-line-soft px-5 pb-4 pt-3.5">
+                      <div className="px-4 pb-5 pl-[3.25rem] pt-1 sm:px-5 sm:pl-[3.5rem]">
                         <p className="text-base leading-relaxed text-ink">{stage.detail}</p>
-                        <p className="mt-2 font-mono text-xs font-medium text-brand-slate dark:text-brand-teal">
+                        <p className="mt-2 font-mono text-sm font-medium text-teal-mid">
                           {stage.note}
                         </p>
                       </div>
@@ -113,9 +138,13 @@ export default function BenchPipeline() {
         </div>
       </div>
 
-      <div className="overflow-hidden rounded-xl border border-line bg-surface">
+      <div className="overflow-hidden rounded-xl bg-canvas">
         <img
-          src={photos.benchJoshua.src}
+          src={benchImg.src}
+          srcSet={benchImg.srcSet}
+          sizes="(min-width: 1024px) 45vw, 100vw"
+          width={benchImg.width}
+          height={benchImg.height}
           alt={photos.benchJoshua.alt}
           loading="lazy"
           className="aspect-[3/2] w-full object-cover"

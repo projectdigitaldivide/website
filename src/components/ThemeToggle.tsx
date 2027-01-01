@@ -34,7 +34,7 @@ export default function ThemeToggle() {
       aria-pressed={dark}
       aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
       title={dark ? 'Switch to light mode' : 'Switch to dark mode'}
-      className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-transparent text-ink transition-colors hover:border-line hover:bg-wash hover:text-heading"
+      className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-transparent text-ink transition-colors hover:border-line hover:bg-wash hover:text-heading"
     >
       {mounted ? (
         dark ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />

@@ -5,8 +5,10 @@ import { team } from '@/data/team'
 import { contributors, partners, sponsors } from '@/data/contributors'
 import { aboutTestimonials } from '@/data/testimonials'
 import { photos } from '@/data/photos'
+import { getOptimizedImage } from '@/lib/images'
 import VideoFeature from '@/components/about/VideoFeature'
-import { FadeUp, StaggerGroup, StaggerItem } from '@/components/MotionPrimitives'
+import TeamGrid from '@/components/about/TeamGrid'
+import { FadeUp } from '@/components/MotionPrimitives'
 
 export const metadata: Metadata = {
   title: 'About',
@@ -17,6 +19,7 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   const activeLeads = team.filter((m) => m.active)
+  const heroImg = getOptimizedImage(photos.kleinWarehouse.src)
 
   return (
     <>
@@ -39,7 +42,11 @@ export default function AboutPage() {
 
             <div className="overflow-hidden rounded-xl border border-line bg-wash">
               <img
-                src={photos.kleinWarehouse.src}
+                src={heroImg.src}
+                srcSet={heroImg.srcSet}
+                sizes="(min-width: 1024px) 45vw, 100vw"
+                width={heroImg.width}
+                height={heroImg.height}
                 alt={photos.kleinWarehouse.alt}
                 className="aspect-[3/2] w-full object-cover"
               />
@@ -73,37 +80,7 @@ export default function AboutPage() {
 
       <section className="py-12 sm:py-16">
         <div className="container-page">
-          <FadeUp>
-            <h2 className="font-display text-3xl font-extrabold leading-[1.08] tracking-[-0.02em] text-heading sm:text-4xl">
-              The three of us.
-            </h2>
-          </FadeUp>
-
-          <StaggerGroup className="mt-8 grid gap-10 sm:grid-cols-3 sm:gap-8">
-            {activeLeads.map((member) => (
-              <StaggerItem key={member.name}>
-                <article className="flex flex-col">
-                  {member.photo && (
-                    <div className="overflow-hidden rounded-xl border border-line bg-wash">
-                      <img
-                        src={member.photo}
-                        alt={member.name}
-                        loading="lazy"
-                        className="aspect-[4/5] w-full object-cover object-top"
-                      />
-                    </div>
-                  )}
-                  <h3 className="mt-4 font-display text-2xl font-bold tracking-tight text-heading">
-                    {member.name}
-                  </h3>
-                  <p className="mt-1 text-sm font-semibold text-brand-slate dark:text-brand-teal">
-                    {member.focus}
-                  </p>
-                  <p className="mt-2.5 text-base leading-relaxed text-ink">{member.bio}</p>
-                </article>
-              </StaggerItem>
-            ))}
-          </StaggerGroup>
+          <TeamGrid members={activeLeads} />
         </div>
       </section>
 
@@ -115,16 +92,20 @@ export default function AboutPage() {
                 Outreach &amp; volunteers
               </h2>
             </FadeUp>
-            <div className="mt-8 grid gap-6 md:grid-cols-2">
-              {contributors.map((person) => (
+            <div className="mt-8 grid gap-10 border-t border-line pt-8 md:grid-cols-2">
+              {contributors.map((person) => {
+                const personImg = person.photo ? getOptimizedImage(person.photo) : null
+                return (
                 <article
                   key={person.name}
-                  className="grid gap-5 rounded-xl border border-line bg-surface p-5 sm:grid-cols-[8.5rem_1fr] sm:items-start sm:p-6"
+                  className="grid gap-5 sm:grid-cols-[8.5rem_1fr] sm:items-start"
                 >
-                  {person.photo && (
-                    <div className="overflow-hidden rounded-lg border border-line bg-wash">
+                  {person.photo && personImg && (
+                    <div className="overflow-hidden rounded-xl bg-surface">
                       <img
-                        src={person.photo}
+                        src={personImg.src}
+                        width={personImg.width}
+                        height={personImg.height}
                         alt={person.name}
                         loading="lazy"
                         className="aspect-[4/5] w-full object-cover object-top"
@@ -141,7 +122,8 @@ export default function AboutPage() {
                     <p className="mt-3 text-base leading-relaxed text-ink">{person.contribution}</p>
                   </div>
                 </article>
-              ))}
+                )
+              })}
             </div>
           </div>
 
@@ -155,12 +137,9 @@ export default function AboutPage() {
               </p>
             </FadeUp>
 
-            <div className="mt-8 grid gap-6 sm:grid-cols-2">
+            <div className="mt-8 grid gap-10 border-t border-line pt-8 sm:grid-cols-2">
               {partners.map((partner) => (
-                <article
-                  key={partner.name}
-                  className="rounded-xl border border-line bg-surface p-6 sm:p-7"
-                >
+                <article key={partner.name}>
                   <div className="flex items-center justify-between gap-4">
                     <img
                       src={partner.logo}
@@ -181,7 +160,7 @@ export default function AboutPage() {
             </div>
 
             {sponsors.length === 0 && (
-              <div className="mt-6 flex flex-col gap-5 rounded-xl border border-line bg-surface p-6 sm:flex-row sm:items-center sm:justify-between sm:p-7">
+              <div className="mt-10 flex flex-col gap-5 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <h3 className="font-display text-2xl font-bold tracking-tight text-heading">
                     Be our first sponsor
