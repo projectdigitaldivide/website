@@ -22,7 +22,7 @@ The December 29–30, 2026 Next.js 15 rebuild and visual overhaul unified every 
 - **Motion & interaction (`src/components/MotionPrimitives.tsx`):**
   - Zero-overshoot critically damped spring: `SPRING_TACTILE = { type: 'spring', bounce: 0, duration: 0.35 }`.
   - Wrapped globally in `<MotionConfig reducedMotion="user">` (`src/components/Providers.tsx`). When `prefers-reduced-motion: reduce` is active, animations degrade to fast opacity-only fades; `@media (prefers-reduced-transparency: reduce)` disables header blur.
-  - Interactive controls maintain `min-height: 44px` everywhere (including inline `HCB` and `privacy note` links via vertical padding / `::after` hit area) and `3px solid var(--focus)` focus-visible outlines.
+  - Interactive controls maintain `min-height: 44px` everywhere (including the focused skip link, inline `HCB`, and `privacy note` links via vertical padding / `::after` hit area), visible text stays at `14px` or larger (including workshop code blocks), and focus-visible outlines use `3px solid var(--focus)`.
 - **Home visual rhythm & constraints:**
   - Zero stickers, zero dot-grid textures, zero rotated photo frames.
   - Zero repeated photos on Home (`alvin-pickup-loading.jpg`, `joseph-with-stacks.jpg`, `bench-joshua.jpg`, `michelle-holding-laptops.jpg`, `christmas-tree-team-front.jpg`).

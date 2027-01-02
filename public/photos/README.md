@@ -4,7 +4,9 @@ Real photos from Project Digital Divide pickups, build sessions, and the team. N
 
 The 13 pickup and build photos in the first section now use the team's full-resolution originals (2304 x 1536; `klein-pickup-3.jpg` is 2223 x 1478). They were first posted on the project's public LinkedIn page, which serves 800 px copies. The website's alt text lives in [`src/data/photos.ts`](../../src/data/photos.ts). Photos show no visible captions on the site. The photos from the two November 14 LinkedIn posts are combined in the `100 laptops from Alvin ISD` story post.
 
-Five newer photos from the team's Photos album (taken December 23, 2026, Canon EOS R, 2304 x 1536) were added on January 1, 2027. They are listed under "New album photos, December 23, 2026" below. They are not used on site pages yet.
+The site loads compressed responsive WebP copies from `public/optimized/` (`640w`/`1200w`, mapped in `src/lib/images.ts`); the originals stay in `public/photos/` and `public/news/`.
+
+Five newer photos from the team's Photos album (taken December 23, 2026, Canon EOS R, 2304 x 1536) were added on January 1, 2027. They are listed under "New album photos, December 23, 2026" below. Three of them (`christmas-tree-team-front.jpg`, `joshua-couch-laptops.jpg`, and `joseph-at-table-laptop.jpg`) are used in the `Automating our Klein ISD setup` update.
 
 ## How to reference a photo
 
@@ -52,7 +54,7 @@ Source post: [Project Digital Divide is a student-run project in Pearland, Texas
 
 ### New album photos, December 23, 2026
 
-Five full-resolution photos from the team's Photos album, added on January 1, 2027. Not used on site pages yet.
+Five full-resolution photos from the team's Photos album, added on January 1, 2027. `christmas-tree-team-front.jpg` is the cover and `joshua-couch-laptops.jpg` and `joseph-at-table-laptop.jpg` appear in the gallery for `winter-break-build-session.md` (`Automating our Klein ISD setup`).
 
 | Photo | Description and file |
 | --- | --- |
@@ -66,7 +68,7 @@ Five full-resolution photos from the team's Photos album, added on January 1, 20
 
 | Photo | Details |
 | --- | --- |
-| ![Joshua testing laptops at the bench](../bench-joshua.jpg) | Joshua testing laptops at the bench. Used in the Home help block. 1600 x 1066.<br>`public/bench-joshua.jpg` |
+| ![Joshua testing laptops at the bench](../bench-joshua.jpg) | Joshua testing laptops at the bench. Used in Home's `BenchPipeline`. 1600 x 1066.<br>`public/bench-joshua.jpg` |
 | ![Michelle smiling at the camera from the first-meeting video](../media/first-meeting-poster.jpg) | Poster frame for the first-meeting video, 2026. 1280 x 720. The 32-second video is `public/media/first-meeting.mp4`.<br>`public/media/first-meeting-poster.jpg` |
 
 ### Team photos
@@ -87,9 +89,13 @@ Five full-resolution photos from the team's Photos album, added on January 1, 20
 
 | Image | Details |
 | --- | --- |
-| ![Project Digital Divide bird logo on a white background](../PDD2048light.jpg) | Logo tile for the light theme (navbar and footer). 2048 x 2048.<br>`public/PDD2048light.jpg` |
-| ![Project Digital Divide bird logo on a dark background](../PDD2048dark.jpeg) | Logo tile for the dark theme (navbar and footer). 2048 x 2048.<br>`public/PDD2048dark.jpeg` |
-| ![Project Digital Divide bird logo on a white background](../logo.webp) | Favicon and default share image. 1680 x 1680.<br>`public/logo.webp` |
+| ![Project Digital Divide logo tile for light mode](../brand-light.webp) | Small logo tile for the navbar and footer in light mode. 128 x 128.<br>`public/brand-light.webp` |
+| ![Project Digital Divide logo tile for dark mode](../brand-dark.webp) | Small logo tile for the navbar and footer in dark mode. 128 x 128.<br>`public/brand-dark.webp` |
+| ![Project Digital Divide browser tab icon](../favicon.webp) | Browser tab icon (`favicon.webp` 48 x 48; `favicon.png` is the PNG fallback).<br>`public/favicon.webp`, `public/favicon.png` |
+| ![Project Digital Divide share card](../og-image.jpg) | Default share image for Open Graph and Twitter. 1200 x 630.<br>`public/og-image.jpg` |
+| ![Project Digital Divide bird logo on a white background](../PDD2048light.jpg) | Full-size light logo original. 2048 x 2048.<br>`public/PDD2048light.jpg` |
+| ![Project Digital Divide bird logo on a dark background](../PDD2048dark.jpeg) | Full-size dark logo original. 2048 x 2048.<br>`public/PDD2048dark.jpeg` |
+| ![Project Digital Divide bird logo on a white background](../logo.webp) | Full-size WebP logo. 1680 x 1680.<br>`public/logo.webp` |
 | ![Project Digital Divide bird logo on a white background](../logo.png) | Full-size PNG logo. 1680 x 1680.<br>`public/logo.png` |
 | ![Project Digital Divide bird logo on a dark background](../logo-dark.jpeg) | Small dark logo. 512 x 512.<br>`public/logo-dark.jpeg` |
 | ![Alvin Independent School District seal](../partners/alvin-isd.png) | Alvin ISD partner logo. 256 x 256.<br>`public/partners/alvin-isd.png` |

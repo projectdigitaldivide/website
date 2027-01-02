@@ -16,6 +16,6 @@ Part of [HANDOFF.md](../../HANDOFF.md).
 
 ## 2. SEO, Sitemap, Robots & API Route
 
-- **Metadata:** Configured via Next.js App Router `metadata` in `src/app/layout.tsx` (`metadataBase`, `title.template: '%s | Project Digital Divide'`, `verification.google`, `geo.*`, OpenGraph `/og-image.jpg`, Twitter `summary_large_image`, `/favicon.webp` + `/favicon.png`, and `NGO` JSON-LD without `nonprofitStatus`) plus per-page `metadata` / `generateMetadata` exports.
+- **Metadata:** Configured via Next.js App Router `metadata` in `src/app/layout.tsx` (`metadataBase`, `title.template: '%s | Project Digital Divide'`, `verification.google`, `geo.*`, OpenGraph `1200×630` `/og-image.jpg`, Twitter `summary_large_image`, `/favicon.webp` + `/favicon.png`, and `NGO` JSON-LD without `nonprofitStatus`) plus per-page `metadata` / `generateMetadata` exports.
 - **Dynamic Sitemap & Robots:** `src/app/sitemap.ts` emits `/`, `/work`, `/workshop-guide`, `/updates`, `/about`, `/action`, `/privacy`, and `/updates/<slug>` for all 5 posts (12 URLs). `src/app/robots.ts` allows `/` and points to `https://www.projectdigitaldivide.org/sitemap.xml`.
 - **Form API (`src/app/api/submit/route.ts`):** `POST /api/submit` validates `name` and `email`, treats `_gotcha` honeypot submissions as `200 {"ok":true}` before checking `RESEND_API_KEY`, formats an HTML-escaped table for either `volunteer` or `contact` forms, and sends via Resend.

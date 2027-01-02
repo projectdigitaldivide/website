@@ -2,7 +2,7 @@
 
 Part of [HANDOFF.md](../../HANDOFF.md).
 
-All original photos in `public/` remain untouched alongside responsive WebP derivatives in `public/optimized/` (`640w`/`1200w`, plus `brand-light.webp`, `brand-dark.webp`, `favicon.webp`/`favicon.png`, and `og-image.jpg` via `src/lib/images.ts`):
+All original photos in `public/` remain untouched alongside responsive WebP derivatives in `public/optimized/` (`640w`/`1200w`, mapped in `src/lib/images.ts`). Brand and social assets sit at the root of `public/`: `brand-light.webp` and `brand-dark.webp` (128×128, used by `BrandMark`), `favicon.webp` and `favicon.png` (48×48, linked from `src/app/layout.tsx`), and `og-image.jpg` (1200×630, Open Graph and Twitter share image):
 
 - **Home (5 unique photos, zero repeats):**
   - Hero: `/photos/alvin-pickup-loading.jpg`

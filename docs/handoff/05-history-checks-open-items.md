@@ -2,6 +2,14 @@
 
 Part of [HANDOFF.md](../../HANDOFF.md).
 
+## Latest work (January 2, 2027)
+
+1. **Accessibility follow-up on the January 1 audit fixes:**
+   - Raised the `/workshop-guide` code blocks from `13px` to `14px` (`text-sm`), closing the last sub-`14px` text on the site.
+   - Enlarged the skip link to a `44px`-tall target when focused (`src/app/layout.tsx`).
+   - Closed the mobile menu on taps of the logo or a nav link for the current page, where the pathname does not change (`src/components/Navbar.tsx`). Escape, focus return, and cross-route link clicks already worked.
+   - Updated `HANDOFF.md`, Chapters 2–4, and `public/photos/README.md` to match the assets and behavior on `main` (brand marks, favicon, OG image, WebP derivatives, and the album photos used in `winter-break-build-session.md`).
+
 ## Latest work (January 1, 2027)
 
 1. **Five new album photos added (`7b7c2f3`):**
@@ -40,6 +48,14 @@ Part of [HANDOFF.md](../../HANDOFF.md).
    - Rebuilt Home on light `#FFFFFF`, added the plainspoken `"Why this matters"` section, removed the monospace Packing Slip and `CHECK 01`–`04` tags, and updated `PartsCalculator` to `#1E4959`.
    - Streamlined `/work` to lead with operational numbers (`200`, `200`, `2`, `~1 in 5`, `0`), folded chargers into the 2 district cards (removing the blank 3rd card), shrank the valuation estimate to a single footnote line, swapped `alvin-pickup-hand-truck.jpg` to `alvin-pickup-loading.jpg`, and moved the 8-week Arduino LMS to `/workshop-guide` (added to `sitemap.ts`).
    - Updated `/about` H1 to `"Student-run in Pearland, serving Greater Houston."` to match the 4-student `klein-pickup-1.jpg` photo.
+
+## Checks run (January 2, 2027)
+
+- `npm run typecheck` and `npm run build`: **passed** (0 errors, 18/18 static routes).
+- Browser check (Playwright, production `next start`):
+  - `/workshop-guide` at `1280px`: smallest visible text `14px`, code blocks `14px`, one `h1` with no skipped heading levels, focused skip link `136 × 44px`.
+  - At `390px`: `/workshop-guide` has no horizontal overflow and `14px` code text; the mobile menu closes after tapping the current-page nav link (`Our work` on `/work`) and after tapping the logo on `/`.
+- The January 1 Playwright pass missed the `13px` code text and the unfocused skip link; both are fixed and rechecked above.
 
 ## Checks run (January 1, 2027)
 

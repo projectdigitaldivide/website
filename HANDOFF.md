@@ -1,6 +1,6 @@
 # Project Digital Divide - Website Handoff
 
-Last updated: January 1, 2027 (after the `#EEF4F6` warmth + editorial polish pass, accessibility & asset-weight audit fixes, `/privacy` route, and `winter-break-build-session.md` update).
+Last updated: January 2, 2027 (after the accessibility follow-up on the January 1 audit fixes: `14 px` workshop code text, `44 px` focused skip link, and mobile menu close on same-page links; tab routing, WebP media, favicon, OG image, and audit fixes are on `main`).
 
 - Repo: https://github.com/projectdigitaldivide/website (owner: `projectdigitaldivide` organization, public)
 - Live site: https://www.projectdigitaldivide.org (canonical host). https://projectdigitaldivide.org redirects (HTTP 308) to `www`.
@@ -20,7 +20,7 @@ This is the master handoff for the website. Read it before changing anything. It
 6. [Hack Club research: brand, design system, styling, and interactivity](docs/handoff/06-hack-club-research.md) (background reference only)
 7. [Photo list and site hierarchy](docs/handoff/07-photo-list-and-site-hierarchy.md)
 
-## January 1, 2027 state at a glance
+## January 2, 2027 state at a glance
 
 | Item | Value |
 | --- | --- |
@@ -32,7 +32,7 @@ This is the master handoff for the website. Read it before changing anything. It
 | Permanent redirects (`308`) | `/numbers` -> `/work`, `/workshop` -> `/work#workshop`, `/curriculum` -> `/work#workshop`, `/newsletter` -> `/updates`, `/newsletter/alvin-isd-100-laptops` -> `/updates/introducing-project-digital-divide`, `/updates/alvin-isd-100-laptops` -> `/updates/introducing-project-digital-divide`, `/newsletter/:slug` -> `/updates/:slug`, `/get-involved` -> `/action`, `/donate` -> `/action#donate`, `/volunteer` -> `/action#volunteer`, `/request` -> `/action#request`. `/hardware` intentionally returns `404`. |
 | API & Forms | `src/app/api/submit/route.ts` (`POST /api/submit` via Resend; supports `form: 'contact'` and `form: 'volunteer'`, plus `_gotcha` honeypot returning `200 {"ok":true}`). |
 | SEO & Crawling | Next.js Metadata API in `src/app/layout.tsx` and page exports; dynamic `src/app/sitemap.ts` (12 canonical URLs: 7 static + 5 posts) and `src/app/robots.ts`; `NGO` JSON-LD (no `501(c)(3)` claim); `1200x630` `/og-image.jpg`. |
-| Verification | `npm run typecheck` and `npm run build` pass (18/18 static routes); Playwright live audit across `1440`, `1280`, `390`, and `320 px` (light, dark, and print) passes with zero overflow, zero `< 14 px` text, `>= 44 px` tap targets, zero skipped heading levels, zero SSR `opacity: 0`, and all interactive tab/hash/drawer/form flows verified. |
+| Verification | `npm run typecheck` and `npm run build` pass (18/18 static routes); Playwright live audit across `1440`, `1280`, `390`, and `320 px` (light, dark, and print) passes with zero overflow, zero `< 14 px` text, `>= 44 px` tap targets, zero skipped heading levels, zero SSR `opacity: 0`, and all interactive tab/hash/drawer/form flows verified. January 2 follow-up: `npm run typecheck` and `npm run build` pass (18/18 static routes); browser checks confirm `14 px` code text, zero skipped headings, a `136 × 44 px` focused skip link, and mobile menu close on same-route nav link and logo taps. |
 
 ## One-paragraph summary
 
