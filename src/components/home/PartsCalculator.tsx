@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ExternalLink } from 'lucide-react'
 import { useReducedMotion } from 'framer-motion'
 import { donate } from '@/data/site'
+import DistrictDrawer from '@/components/home/DistrictDrawer'
 
 const presets = [5, 15, 25, 50]
 
@@ -52,9 +53,18 @@ function RollingNumber({ value }: { value: number }) {
 export default function PartsCalculator() {
   const [rawValue, setRawValue] = useState('25')
 
+  function handleAmountChange(raw: string) {
+    const digits = raw.replace(/\D/g, '')
+    if (digits === '') {
+      setRawValue('')
+      return
+    }
+    const next = Number.parseInt(digits, 10)
+    setRawValue(next > 10000 ? '10000' : String(next))
+  }
+
   const parsed = Number.parseInt(rawValue, 10)
   const amount = Number.isFinite(parsed) && parsed > 0 ? Math.min(parsed, 10000) : 0
-  const safeAmount = amount > 0 ? amount : 5
 
   const chargers = Math.floor(amount / 5)
   const batteries = Math.floor(amount / 15)
@@ -71,22 +81,20 @@ export default function PartsCalculator() {
       ? `$${amount} covers ${chargers} ${plural(chargers, 'charger', 'chargers')}, or ${batteries} ${plural(batteries, 'battery', 'batteries')}, or ${ssds} ${plural(ssds, 'SSD', 'SSDs')}.`
       : 'Every dollar goes toward parts through HCB.'
 
-  const hcbHref = `${donate.hcbUrl}?amount=${safeAmount * 100}`
+  const hcbHref = amount > 0 ? `${donate.hcbUrl}?amount=${amount * 100}` : donate.hcbUrl
+  const hcbLabel = amount > 0 ? `Donate $${amount.toLocaleString('en-US')} via HCB` : 'Donate via HCB'
 
   return (
-    <section className="border-y border-line bg-petrol py-14 text-white sm:py-18">
+    <section className="border-y border-line bg-petrol py-14 text-white [--focus:var(--petrol-tint)] sm:py-18">
       <div className="container-page">
         <div className="grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-14">
           <div>
             <h2 className="font-display text-3xl font-extrabold leading-[1.06] text-white sm:text-5xl">
               We need chargers and SSDs.
             </h2>
-            <p className="mt-4 max-w-lg text-base leading-relaxed text-slate-100/90 sm:text-lg">
+            <p className="mt-4 max-w-lg text-base leading-relaxed text-white/90 sm:text-lg">
               Districts donate the laptops. Small replacement parts keep the bench moving. Enter any
               amount to see what it covers through HCB, our fiscal sponsor.
-            </p>
-            <p className="mt-4 font-mono text-sm font-medium text-petrol-tint">
-              Approx. unit costs: $5 charger · $15 battery · $25 SSD
             </p>
             <a
               href={donate.hcbTransparencyUrl}
@@ -97,9 +105,10 @@ export default function PartsCalculator() {
               <span>Every dollar is public on HCB</span>
               <ExternalLink size={15} aria-hidden="true" />
             </a>
+            <DistrictDrawer />
           </div>
 
-          <div className="rounded-xl border border-white/15 bg-inset p-6 text-inset-ink shadow-sm sm:p-8">
+          <div className="rounded-xl border border-white/15 bg-inset p-6 text-inset-ink shadow-sm [--focus:var(--accent)] sm:p-8">
             <div>
               <label htmlFor="hcb-amount" className="block text-sm font-semibold text-inset-ink">
                 Your donation (USD)
@@ -119,7 +128,7 @@ export default function PartsCalculator() {
                   max={10000}
                   step={1}
                   value={rawValue}
-                  onChange={(e) => setRawValue(e.target.value)}
+                  onChange={(e) => handleAmountChange(e.target.value)}
                   className="min-h-[60px] w-full rounded-lg border border-inset-border-strong bg-inset pl-11 pr-4 font-display text-3xl font-extrabold tabular-nums text-inset-ink focus:outline focus:outline-[3px] focus:outline-offset-2 focus:outline-accent sm:text-4xl"
                 />
               </div>
@@ -160,8 +169,8 @@ export default function PartsCalculator() {
                     className="flex flex-col px-2.5 first:pl-0 last:pr-0 sm:px-4"
                   >
                     <span
-                      className={`font-display text-3xl font-extrabold leading-none tabular-nums transition-opacity duration-150 sm:text-4xl ${
-                        col.value > 0 ? 'text-teal-mid' : 'text-inset-muted opacity-45'
+                      className={`font-display text-3xl font-extrabold leading-none tabular-nums sm:text-4xl ${
+                        col.value > 0 ? 'text-teal-mid' : 'text-inset-muted'
                       }`}
                     >
                       <RollingNumber value={col.value} />
@@ -184,7 +193,7 @@ export default function PartsCalculator() {
                 rel="noopener noreferrer"
                 className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-md bg-accent px-6 py-3 text-[15px] font-semibold text-accent-fg transition-[background-color,transform] duration-150 hover:bg-accent-hover active:scale-[0.985] sm:w-auto"
               >
-                <span>Donate ${safeAmount.toLocaleString('en-US')} via HCB</span>
+                <span>{hcbLabel}</span>
                 <ExternalLink size={16} aria-hidden="true" className="shrink-0" />
               </a>
             </div>

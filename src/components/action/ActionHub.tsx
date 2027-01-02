@@ -377,15 +377,14 @@ export default function ActionHub() {
               </p>
               <p className="mt-4 text-sm leading-relaxed text-ink">
                 Fiscally sponsored by{' '}
-                <a
-                  href={donate.hcbHomeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="link-accent relative -my-3 inline-block py-3 after:absolute after:-inset-x-2 after:inset-y-0 after:content-['']"
-                >
-                  HCB
-                </a>
-                .
+                <span className="whitespace-nowrap">
+                  <a
+                    href={donate.hcbHomeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="link-accent relative -my-3 inline-block py-3 after:absolute after:-inset-x-2 after:inset-y-0 after:content-['']"
+                  >HCB</a>.
+                </span>
               </p>
               <p className="mt-1 text-sm">
                 <a

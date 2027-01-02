@@ -17,7 +17,7 @@ const footerLinks = [
 
 export default function Footer() {
   return (
-    <footer className="site-footer border-t border-line bg-band text-band-text">
+    <footer className="site-footer border-t border-line bg-band text-band-text [--focus:var(--band-accent)]">
       <div className="container-page py-14 sm:py-16">
         <div className="grid gap-10 lg:grid-cols-[1.2fr_1fr_auto] lg:items-start">
           <div className="max-w-sm">
@@ -33,15 +33,14 @@ export default function Footer() {
             </p>
             <p className="mt-3 text-sm leading-relaxed text-band-muted">
               Fiscally sponsored by{' '}
-              <a
-                href={donate.hcbHomeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="relative -my-3 inline-block py-3 font-semibold text-band-text underline decoration-band-accent decoration-2 underline-offset-4 transition-colors after:absolute after:-inset-x-2 after:inset-y-0 after:content-[''] hover:decoration-white"
-              >
-                HCB
-              </a>
-              .
+              <span className="whitespace-nowrap">
+                <a
+                  href={donate.hcbHomeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="relative -my-3 inline-block py-3 font-semibold text-band-text underline decoration-band-accent decoration-2 underline-offset-4 transition-colors after:absolute after:-inset-x-2 after:inset-y-0 after:content-[''] hover:decoration-white"
+                >HCB</a>.
+              </span>
             </p>
           </div>
 

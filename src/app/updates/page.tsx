@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { getAllPosts, formatPostDate } from '@/lib/posts'
 import { getOptimizedImage } from '@/lib/images'
-import { FadeUp } from '@/components/MotionPrimitives'
 
 export const metadata: Metadata = {
   title: 'Updates',
@@ -32,42 +31,40 @@ export default function UpdatesPage() {
       {featured && (
         <section className="py-12 sm:py-16">
           <div className="container-page">
-            <FadeUp>
-              <Link
-                href={`/updates/${featured.slug}`}
-                className="group grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-12"
-              >
-                <div className="overflow-hidden rounded-md bg-wash">
-                  <img
-                    src={featuredImg?.src ?? featured.image}
-                    srcSet={featuredImg?.srcSet}
-                    sizes="(min-width: 1024px) 54vw, 100vw"
-                    width={featuredImg?.width ?? 1200}
-                    height={featuredImg?.height ?? 800}
-                    alt={featured.imageAlt}
-                    className="photo-hover aspect-[3/2] h-full w-full object-cover"
-                  />
+            <Link
+              href={`/updates/${featured.slug}`}
+              className="group grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-12"
+            >
+              <div className="overflow-hidden rounded-xl bg-wash">
+                <img
+                  src={featuredImg?.src ?? featured.image}
+                  srcSet={featuredImg?.srcSet}
+                  sizes="(min-width: 1024px) 54vw, 100vw"
+                  width={featuredImg?.width ?? 1200}
+                  height={featuredImg?.height ?? 800}
+                  alt={featured.imageAlt}
+                  className="photo-hover aspect-[3/2] h-full w-full object-cover"
+                />
+              </div>
+              <div>
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-sm font-medium text-muted">
+                  <time dateTime={featured.date}>{formatPostDate(featured.date)}</time>
+                  {featured.status && (
+                    <>
+                      <span aria-hidden="true">&middot;</span>
+                      <span className="font-semibold text-heading">{featured.status}</span>
+                    </>
+                  )}
                 </div>
-                <div>
-                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-sm font-medium text-muted">
-                    <time dateTime={featured.date}>{formatPostDate(featured.date)}</time>
-                    {featured.status && (
-                      <>
-                        <span aria-hidden="true">&middot;</span>
-                        <span className="font-semibold text-heading">{featured.status}</span>
-                      </>
-                    )}
-                  </div>
-                  <h2 className="mt-3 font-display text-3xl font-extrabold leading-[1.08] tracking-[-0.03em] text-heading sm:text-4xl">
-                    {featured.title}
-                  </h2>
-                  <p className="mt-4 text-base leading-relaxed text-ink sm:text-lg">
-                    {featured.excerpt}
-                  </p>
-                  <span className="link-more mt-6">Read the article</span>
-                </div>
-              </Link>
-            </FadeUp>
+                <h2 className="mt-3 font-display text-3xl font-extrabold leading-[1.08] tracking-[-0.03em] text-heading sm:text-4xl">
+                  {featured.title}
+                </h2>
+                <p className="mt-4 text-base leading-relaxed text-ink sm:text-lg">
+                  {featured.excerpt}
+                </p>
+                <span className="link-more mt-6">Read the article</span>
+              </div>
+            </Link>
           </div>
         </section>
       )}

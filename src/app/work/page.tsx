@@ -11,7 +11,6 @@ import {
 import { photos } from '@/data/photos'
 import { getOptimizedImage } from '@/lib/images'
 import BenchInspector from '@/components/work/BenchInspector'
-import { FadeUp } from '@/components/MotionPrimitives'
 
 export const metadata: Metadata = {
   title: 'Our Work',
@@ -109,6 +108,7 @@ export default function WorkPage() {
             <div className="mt-7 grid gap-10 border-t border-line pt-8 md:grid-cols-2">
               {districtLaptopCards.map((item) => {
                 const img = getOptimizedImage(item.photo ?? '')
+                const batch = batches.find((b) => b.district === item.district)
                 return (
                 <article key={item.id} className="flex flex-col">
                   <div className="overflow-hidden rounded-xl bg-wash">
@@ -124,7 +124,22 @@ export default function WorkPage() {
                     />
                   </div>
                   <div className="mt-5 flex flex-1 flex-col">
-                    <p className="font-mono text-sm font-medium text-brand-slate dark:text-brand-teal">
+                    {batch && (
+                      <div className="mb-4 flex items-center justify-between gap-4">
+                        <img
+                          src={batch.logo}
+                          alt={`${batch.district} logo`}
+                          width={batch.logoWidth}
+                          height={batch.logoHeight}
+                          loading="lazy"
+                          className="logo-mark"
+                        />
+                        <span className="text-sm font-medium text-muted">
+                          {batch.status} in {batch.date}
+                        </span>
+                      </div>
+                    )}
+                    <p className="font-mono text-sm font-medium text-teal-mid">
                       {item.district} &middot; {item.count} units
                     </p>
                     <h4 className="mt-2 font-display text-2xl font-bold leading-snug text-heading">
@@ -149,59 +164,12 @@ export default function WorkPage() {
               resale value, or {formatUsd(inventoryTotals.retailValue)} retail replacement (not an
               appraisal).
             </p>
-          </div>
-
-          <FadeUp>
-            <BenchInspector />
-          </FadeUp>
-
-          <div>
-            <h3 className="font-display text-2xl font-bold tracking-tight text-heading sm:text-3xl">
-              Where it came from
-            </h3>
-            <div className="mt-7 grid gap-10 border-t border-line pt-8 md:grid-cols-2">
-              {batches.map((batch) => {
-                const batchImg = getOptimizedImage(batch.photo)
-                return (
-                <article key={batch.district}>
-                  <img
-                    src={batchImg.src}
-                    srcSet={batchImg.srcSet}
-                    sizes="(min-width: 768px) 48vw, 100vw"
-                    width={batchImg.width}
-                    height={batchImg.height}
-                    alt={batch.photoAlt}
-                    loading="lazy"
-                    className="aspect-[3/2] w-full rounded-xl object-cover object-center"
-                  />
-                  <div className="mt-5">
-                    <div className="flex items-center justify-between gap-4">
-                      <img
-                        src={batch.logo}
-                        alt={`${batch.district} logo`}
-                        width={batch.logoWidth}
-                        height={batch.logoHeight}
-                        loading="lazy"
-                        className="logo-mark"
-                      />
-                      <span className="text-sm font-medium text-muted">
-                        {batch.status} in {batch.date}
-                      </span>
-                    </div>
-                    <h4 className="mt-4 font-display text-2xl font-bold text-heading">
-                      {batch.district}
-                    </h4>
-                    <p className="mt-1 text-base font-medium text-heading">{batch.model}</p>
-                    <p className="mt-1.5 text-base leading-relaxed text-ink">{batch.detail}</p>
-                  </div>
-                </article>
-                )
-              })}
-            </div>
-            <Link href="/updates/klein-isd-pickup" className="link-more mt-6">
+            <Link href="/updates/klein-isd-pickup" className="link-more mt-3">
               Read the Klein ISD pickup story
             </Link>
           </div>
+
+          <BenchInspector />
         </div>
       </section>
 
