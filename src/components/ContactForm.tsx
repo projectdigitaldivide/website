@@ -108,8 +108,8 @@ export default function ContactForm({
 
   if (status === 'success') {
     return (
-      <div className="rounded-xl border border-line bg-surface p-7 sm:p-8">
-        <CheckCircle2 className="text-brand-slate dark:text-brand-teal" size={30} aria-hidden="true" />
+      <div className="rounded-2xl border border-line bg-surface p-7 sm:p-8">
+        <CheckCircle2 className="text-seafoam-text" size={30} aria-hidden="true" />
         <h3 className="mt-4 font-display text-2xl font-bold tracking-tight text-heading">
           Thanks for reaching out.
         </h3>
@@ -146,11 +146,11 @@ export default function ContactForm({
             aria-invalid={Boolean(errors.name)}
             aria-describedby={errors.name ? `${idPrefix}-name-error` : undefined}
             onChange={() => clearError('name')}
-            className={`field-input ${errors.name ? 'border-red-700 dark:border-red-400' : ''}`}
+            className={`field-input ${errors.name ? 'border-error' : ''}`}
             placeholder="Your name"
           />
           {errors.name && (
-            <p id={`${idPrefix}-name-error`} className="mt-1.5 text-sm font-medium text-red-700 dark:text-red-400">
+            <p id={`${idPrefix}-name-error`} className="mt-1.5 text-sm font-medium text-error">
               {errors.name}
             </p>
           )}
@@ -167,11 +167,11 @@ export default function ContactForm({
             aria-invalid={Boolean(errors.email)}
             aria-describedby={errors.email ? `${idPrefix}-email-error` : undefined}
             onChange={() => clearError('email')}
-            className={`field-input ${errors.email ? 'border-red-700 dark:border-red-400' : ''}`}
+            className={`field-input ${errors.email ? 'border-error' : ''}`}
             placeholder="you@email.com"
           />
           {errors.email && (
-            <p id={`${idPrefix}-email-error`} className="mt-1.5 text-sm font-medium text-red-700 dark:text-red-400">
+            <p id={`${idPrefix}-email-error`} className="mt-1.5 text-sm font-medium text-error">
               {errors.email}
             </p>
           )}
@@ -190,7 +190,7 @@ export default function ContactForm({
           aria-invalid={Boolean(errors.reason)}
           aria-describedby={errors.reason ? `${idPrefix}-reason-error` : undefined}
           onChange={() => clearError('reason')}
-          className={`field-input ${errors.reason ? 'border-red-700 dark:border-red-400' : ''}`}
+          className={`field-input ${errors.reason ? 'border-error' : ''}`}
         >
           <option value="" disabled>
             Select a reason
@@ -202,7 +202,7 @@ export default function ContactForm({
           ))}
         </select>
         {errors.reason && (
-          <p id={`${idPrefix}-reason-error`} className="mt-1.5 text-sm font-medium text-red-700 dark:text-red-400">
+          <p id={`${idPrefix}-reason-error`} className="mt-1.5 text-sm font-medium text-error">
             {errors.reason}
           </p>
         )}
@@ -220,18 +220,18 @@ export default function ContactForm({
           aria-invalid={Boolean(errors.message)}
           aria-describedby={errors.message ? `${idPrefix}-message-error` : undefined}
           onChange={() => clearError('message')}
-          className={`field-input resize-y ${errors.message ? 'border-red-700 dark:border-red-400' : ''}`}
+          className={`field-input resize-y ${errors.message ? 'border-error' : ''}`}
           placeholder="What you have or need, and roughly where you are. Leave student names out for now."
         />
         {errors.message && (
-          <p id={`${idPrefix}-message-error`} className="mt-1.5 text-sm font-medium text-red-700 dark:text-red-400">
+          <p id={`${idPrefix}-message-error`} className="mt-1.5 text-sm font-medium text-error">
             {errors.message}
           </p>
         )}
       </div>
 
       {status === 'error' && serverError && (
-        <p role="alert" className="text-sm font-medium text-red-700 dark:text-red-400">
+        <p role="alert" className="text-sm font-medium text-error">
           {serverError}
         </p>
       )}

@@ -6,7 +6,6 @@ import { donate, site } from '@/data/site'
 const footerLinks = [
   { href: '/', label: 'Home' },
   { href: '/work', label: 'Our work' },
-  { href: '/work#workshop', label: 'Arduino workshop' },
   { href: '/updates', label: 'Updates' },
   { href: '/about', label: 'About' },
   { href: '/action#request', label: 'Request a laptop' },
@@ -17,13 +16,13 @@ const footerLinks = [
 
 export default function Footer() {
   return (
-    <footer className="site-footer border-t border-line bg-band text-band-text [--focus:var(--band-accent)]">
+    <footer className="site-footer border-t border-white/10 bg-band text-band-text [--focus:var(--band-accent)]">
       <div className="container-page py-14 sm:py-16">
         <div className="grid gap-10 lg:grid-cols-[1.2fr_1fr_auto] lg:items-start">
           <div className="max-w-sm">
             <Link href="/" className="inline-flex min-h-[44px] items-center gap-3">
-              <BrandMark className="h-10 w-10" tone="dark" />
-              <span className="font-display text-lg font-extrabold text-band-text">
+              <BrandMark className="h-9 w-auto" tone="dark" />
+              <span className="font-display text-lg font-semibold tracking-[-0.02em] text-band-text">
                 Project Digital Divide
               </span>
             </Link>
@@ -49,7 +48,7 @@ export default function Footer() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="inline-flex min-h-[44px] items-center font-medium text-band-muted underline-offset-4 transition-colors hover:text-band-text hover:underline"
+                className="inline-flex min-h-[44px] items-center font-medium text-band-muted underline-offset-4 transition-colors hover:text-band-text hover:underline hover:decoration-band-accent"
               >
                 {link.label}
               </Link>
@@ -60,7 +59,7 @@ export default function Footer() {
             <a
               href={`mailto:${site.email}`}
               aria-label="Email Project Digital Divide"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-white/15 text-band-muted transition-colors hover:border-white/40 hover:bg-white/10 hover:text-band-text"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/15 text-band-muted transition-colors hover:border-band-accent/70 hover:bg-white/5 hover:text-band-text"
             >
               <Mail size={18} aria-hidden="true" />
             </a>
@@ -69,7 +68,7 @@ export default function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Project Digital Divide on Instagram"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-white/15 text-band-muted transition-colors hover:border-white/40 hover:bg-white/10 hover:text-band-text"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/15 text-band-muted transition-colors hover:border-band-accent/70 hover:bg-white/5 hover:text-band-text"
             >
               <Instagram size={18} aria-hidden="true" />
             </a>
@@ -78,14 +77,14 @@ export default function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Project Digital Divide on GitHub"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-white/15 text-band-muted transition-colors hover:border-white/40 hover:bg-white/10 hover:text-band-text"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/15 text-band-muted transition-colors hover:border-band-accent/70 hover:bg-white/5 hover:text-band-text"
             >
               <Github size={18} aria-hidden="true" />
             </a>
           </div>
         </div>
 
-        <div className="mt-12 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-white/15 pt-6 font-mono text-sm text-band-muted">
+        <div className="mt-12 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-white/12 pt-6 text-sm text-band-muted">
           <p>&copy; {new Date().getFullYear()} Project Digital Divide</p>
           <p>Pearland, Texas &middot; Houston area</p>
         </div>

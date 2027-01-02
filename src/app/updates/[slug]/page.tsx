@@ -109,16 +109,16 @@ export default async function UpdateArticlePage({
         </Link>
 
         <header className="mt-6 border-b border-line pb-8">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-sm font-medium text-muted">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-medium text-muted">
             <time dateTime={post.date}>{formatPostDate(post.date)}</time>
             {post.status && (
               <>
                 <span aria-hidden="true">&middot;</span>
-                <span className="font-semibold text-heading">{post.status}</span>
+                <span className="font-semibold text-seafoam-text">{post.status}</span>
               </>
             )}
           </div>
-          <h1 className="mt-4 font-display text-4xl font-extrabold leading-[1.05] tracking-[-0.03em] text-heading sm:text-5xl">
+          <h1 className="mt-4 font-display text-4xl font-bold leading-[1.05] tracking-[-0.03em] text-heading sm:text-5xl">
             {post.title}
           </h1>
           <p className="mt-5 text-lg leading-relaxed text-ink sm:text-xl">{post.excerpt}</p>
@@ -126,7 +126,7 @@ export default async function UpdateArticlePage({
 
         <div className="mt-10">
           {post.image && !coverInBody && (
-            <div className="mb-10 overflow-hidden rounded-xl border border-line bg-wash">
+            <div className="mb-10 overflow-hidden rounded-2xl border border-line bg-wash">
               <img
                 src={coverImg?.src ?? post.image}
                 srcSet={coverImg?.srcSet}
@@ -167,7 +167,7 @@ export default async function UpdateArticlePage({
                       height={opt.height}
                       alt={alt ?? ''}
                       loading="lazy"
-                      className="aspect-[3/2] w-full rounded-xl object-cover"
+                      className="aspect-[3/2] w-full rounded-2xl object-cover"
                     />
                   )
                 },
@@ -184,7 +184,7 @@ export default async function UpdateArticlePage({
                 return (
                 <div
                   key={img.src}
-                  className="overflow-hidden rounded-xl border border-line bg-wash"
+                  className="overflow-hidden rounded-2xl border border-line bg-wash"
                 >
                   <img
                     src={opt.src}

@@ -33,41 +33,43 @@ export default function BenchPipeline() {
   const benchImg = getOptimizedImage(photos.benchJoshua.src)
 
   return (
-    <div>
-      <div className="max-w-2xl">
-        <h2 className="font-display text-3xl font-extrabold leading-[1.08] text-heading sm:text-4xl">
+    <div className="grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-start lg:gap-14">
+      <div>
+        <h2 className="font-display text-3xl font-bold leading-[1.08] text-heading sm:text-4xl">
           How we prep every laptop
         </h2>
-        <p className="mt-3 text-base leading-relaxed text-ink sm:text-lg">
+        <p className="mt-3 max-w-md text-base leading-relaxed text-ink sm:text-[17px]">
           Every donated machine goes through the same four checks on our bench.
         </p>
+
+        <ol className="mt-8 divide-y divide-line border-t border-line">
+          {benchStages.map((stage) => (
+            <li key={stage.number} className="grid grid-cols-[1.75rem_1fr] gap-4 py-5">
+              <span
+                aria-hidden="true"
+                className="pt-0.5 text-sm font-semibold tabular-nums text-seafoam-text"
+              >
+                {stage.number}
+              </span>
+              <div>
+                <h3 className="font-display text-lg font-semibold leading-snug text-heading">
+                  {stage.title}
+                </h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-ink sm:text-[15px]">
+                  {stage.detail}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
 
-      <ol className="mt-8 grid gap-6 border-y border-line py-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-        {benchStages.map((stage) => (
-          <li key={stage.number} className="flex flex-col">
-            <span
-              aria-hidden="true"
-              className="font-mono text-sm font-semibold tabular-nums text-teal-mid"
-            >
-              {stage.number}
-            </span>
-            <h3 className="mt-2 font-display text-lg font-bold text-heading">
-              {stage.title}
-            </h3>
-            <p className="mt-2 text-sm leading-relaxed text-ink sm:text-[15px]">
-              {stage.detail}
-            </p>
-          </li>
-        ))}
-      </ol>
-
-      <div className="mt-8 grid gap-5 sm:grid-cols-2">
-        <div className="overflow-hidden rounded-xl bg-wash">
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-1">
+        <div className="overflow-hidden rounded-2xl bg-canvas">
           <img
             src={josephImg.src}
             srcSet={josephImg.srcSet}
-            sizes="(min-width: 640px) 48vw, 100vw"
+            sizes="(min-width: 1024px) 48vw, (min-width: 640px) 48vw, 100vw"
             width={josephImg.width}
             height={josephImg.height}
             alt={photos.josephStacks.alt}
@@ -75,16 +77,16 @@ export default function BenchPipeline() {
             className="aspect-[3/2] w-full object-cover"
           />
         </div>
-        <div className="overflow-hidden rounded-xl bg-wash">
+        <div className="overflow-hidden rounded-2xl bg-canvas">
           <img
             src={benchImg.src}
             srcSet={benchImg.srcSet}
-            sizes="(min-width: 640px) 48vw, 100vw"
+            sizes="(min-width: 1024px) 48vw, (min-width: 640px) 48vw, 100vw"
             width={benchImg.width}
             height={benchImg.height}
             alt={photos.benchJoshua.alt}
             loading="lazy"
-            className="aspect-[3/2] w-full object-cover"
+            className="aspect-[16/10] w-full object-cover"
           />
         </div>
       </div>

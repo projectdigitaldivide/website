@@ -1,35 +1,35 @@
 export default function BrandMark({
-  className = 'h-9 w-9',
+  className = 'h-8 w-auto',
   tone = 'auto',
 }: {
   className?: string
   tone?: 'auto' | 'dark'
 }) {
   return (
-    <span className={`relative block shrink-0 overflow-hidden rounded-lg ${className}`} aria-hidden="true">
+    <span className="inline-flex shrink-0 items-center" aria-hidden="true">
       {tone === 'dark' ? (
         <img
-          src="/brand-dark.webp"
+          src="/brand-mark-dark.webp"
           alt=""
-          width={40}
-          height={40}
-          className="h-full w-full scale-[1.38] object-cover"
+          width={266}
+          height={240}
+          className={`object-contain ${className}`}
         />
       ) : (
         <>
           <img
-            src="/brand-light.webp"
+            src="/brand-mark-light.webp"
             alt=""
-            width={40}
-            height={40}
-            className="h-full w-full scale-[1.38] object-cover dark:hidden"
+            width={266}
+            height={240}
+            className={`object-contain dark:hidden ${className}`}
           />
           <img
-            src="/brand-dark.webp"
+            src="/brand-mark-dark.webp"
             alt=""
-            width={40}
-            height={40}
-            className="hidden h-full w-full scale-[1.38] object-cover dark:block"
+            width={266}
+            height={240}
+            className={`hidden object-contain dark:block ${className}`}
           />
         </>
       )}

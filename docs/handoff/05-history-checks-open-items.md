@@ -4,7 +4,14 @@ Part of [HANDOFF.md](../../HANDOFF.md).
 
 ## Latest work (January 2, 2027)
 
-1. **Accessibility follow-up on the January 1 audit fixes:**
+1. **Logo-matched editorial redesign & `/design-research` polish:**
+   - Generated crisp transparent origami hummingbird WebP cutouts (`public/brand-mark-light.webp`, `public/brand-mark-dark.webp`) from `public/PDD2048light.jpg` and updated `BrandMark.tsx` to render unboxed transparent marks.
+   - Sampled exact palette from the logo assets (`#4CB7A9` seafoam, `#2C546C` maritime slate, `#1D262D` dark bands) across light (`#FCFDFD` / `#EDF7F5` / `#F4F7F8`) and dark (`#151D23` / `#1B252D` / `#10171C`) modes in `globals.css`, verified at WCAG AA/AAA across all token pairs.
+   - Swapped `Plus Jakarta Sans`, `Inter`, and `JetBrains Mono` for variable `Bricolage Grotesque` + `DM Sans` (`layout.tsx`) and stripped UI `font-mono` everywhere except `WorkshopExplorer` code blocks and `<code>pdd:theme</code>` in `/privacy`.
+   - Slimmed `Navbar.tsx` to a 4-link translucent bar (`Our work`, `Updates`, `About`, `Get involved`, no duplicate CTA button, full wordmark visible at `320px`) and removed trailing redirect-button clutter across Home, `/about`, `/work`, `/updates`, and `/action`.
+   - Removed `VideoFeature` from `/about` (keeping `first-meeting.mp4` and `VideoFeature.tsx` on disk), fixed left-edge alignment on `"What school staff say"`, and converted the sponsor CTA into a calm inline email link.
+   - Fixed `/action` (`Get involved`) hash-scroll clipping via `panel-*` IDs so `#request`, `#donate`, and `#volunteer` land cleanly at `scrollY: 0` with `opacity: 1` initial mount, enforced 1 primary + 2 secondary buttons on Donate, tightened `PartsCalculator` `$25` spacing, framed Home's Latest update card with an `ArrowUpRight` affordance, and brought all visible interactive links up to `>= 44 px` tap height.
+2. **Accessibility follow-up on the January 1 audit fixes:**
    - Raised the `/workshop-guide` code blocks from `13px` to `14px` (`text-sm`), closing the last sub-`14px` text on the site.
    - Enlarged the skip link to a `44px`-tall target when focused (`src/app/layout.tsx`).
    - Closed the mobile menu on taps of the logo or a nav link for the current page, where the pathname does not change (`src/components/Navbar.tsx`). Escape, focus return, and cross-route link clicks already worked.

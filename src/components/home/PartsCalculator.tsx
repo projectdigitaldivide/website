@@ -85,30 +85,30 @@ export default function PartsCalculator() {
   const hcbLabel = amount > 0 ? `Donate $${amount.toLocaleString('en-US')} via HCB` : 'Donate via HCB'
 
   return (
-    <section className="border-y border-line bg-petrol py-14 text-white [--focus:var(--petrol-tint)] sm:py-18">
+    <section className="border-y border-white/10 bg-band py-16 text-band-text [--focus:var(--band-accent)] sm:py-22">
       <div className="container-page">
         <div className="grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-14">
           <div>
-            <h2 className="font-display text-3xl font-extrabold leading-[1.06] text-white sm:text-5xl">
+            <h2 className="font-display text-3xl font-bold leading-[1.06] text-white sm:text-5xl">
               We need chargers and SSDs.
             </h2>
-            <p className="mt-4 max-w-lg text-base leading-relaxed text-white/90 sm:text-lg">
+            <p className="mt-4 max-w-lg text-base leading-relaxed text-band-muted sm:text-lg">
               Districts donate the laptops. Small replacement parts keep the bench moving. Enter any
-              amount to see what it covers through HCB, our fiscal sponsor.
+              amount to see what it covers through{' '}
+              <a
+                href={donate.hcbTransparencyUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="relative -my-2.5 inline-block py-2.5 font-semibold text-white underline decoration-band-accent decoration-2 underline-offset-4 transition-colors hover:decoration-white"
+              >
+                HCB, our fiscal sponsor
+              </a>
+              , where every dollar is public.
             </p>
-            <a
-              href={donate.hcbTransparencyUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-4 inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-white underline decoration-petrol-tint decoration-2 underline-offset-4 transition-colors hover:decoration-white"
-            >
-              <span>Every dollar is public on HCB</span>
-              <ExternalLink size={15} aria-hidden="true" />
-            </a>
             <DistrictDrawer />
           </div>
 
-          <div className="rounded-xl border border-white/15 bg-inset p-6 text-inset-ink shadow-sm [--focus:var(--accent)] sm:p-8">
+          <div className="rounded-2xl border border-white/10 bg-inset p-6 text-inset-ink [--focus:var(--accent)] sm:p-8">
             <div>
               <label htmlFor="hcb-amount" className="block text-sm font-semibold text-inset-ink">
                 Your donation (USD)
@@ -116,7 +116,7 @@ export default function PartsCalculator() {
               <div className="relative mt-2">
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 font-display text-3xl font-extrabold text-inset-muted sm:text-4xl"
+                  className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 font-display text-3xl font-bold text-inset-muted sm:text-4xl"
                 >
                   $
                 </span>
@@ -129,7 +129,7 @@ export default function PartsCalculator() {
                   step={1}
                   value={rawValue}
                   onChange={(e) => handleAmountChange(e.target.value)}
-                  className="min-h-[60px] w-full rounded-lg border border-inset-border-strong bg-inset pl-11 pr-4 font-display text-3xl font-extrabold tabular-nums text-inset-ink focus:outline focus:outline-[3px] focus:outline-offset-2 focus:outline-accent sm:text-4xl"
+                  className="min-h-[60px] w-full rounded-lg border border-inset-border-strong bg-inset pl-10 pr-4 font-display text-3xl font-bold tabular-nums text-inset-ink focus:outline focus:outline-[3px] focus:outline-offset-2 focus:outline-accent sm:text-4xl"
                 />
               </div>
 
@@ -142,7 +142,7 @@ export default function PartsCalculator() {
                       type="button"
                       onClick={() => setRawValue(String(preset))}
                       aria-pressed={active}
-                      className={`min-h-[44px] rounded-md border px-2 py-2 font-mono text-sm font-semibold tabular-nums transition-[background-color,border-color,transform] duration-150 active:scale-[0.985] ${
+                      className={`min-h-[44px] rounded-lg border px-2 py-2 text-sm font-semibold tabular-nums transition-[background-color,border-color,transform] duration-150 active:scale-[0.975] ${
                         active
                           ? 'border-accent bg-accent text-accent-fg'
                           : 'border-inset-border bg-inset-wash text-inset-ink hover:border-inset-border-strong hover:bg-inset-wash-hover'
@@ -169,14 +169,14 @@ export default function PartsCalculator() {
                     className="flex flex-col px-2.5 first:pl-0 last:pr-0 sm:px-4"
                   >
                     <span
-                      className={`font-display text-3xl font-extrabold leading-none tabular-nums sm:text-4xl ${
-                        col.value > 0 ? 'text-teal-mid' : 'text-inset-muted'
+                      className={`font-display text-3xl font-bold leading-none tabular-nums sm:text-4xl ${
+                        col.value > 0 ? 'text-seafoam-text' : 'text-inset-muted'
                       }`}
                     >
                       <RollingNumber value={col.value} />
                     </span>
                     <span className="mt-1.5 text-sm font-semibold text-inset-ink">{col.label}</span>
-                    <span className="mt-0.5 font-mono text-sm text-inset-muted">{col.unit}</span>
+                    <span className="mt-0.5 text-sm text-inset-muted">{col.unit}</span>
                   </div>
                 ))}
               </div>
@@ -191,7 +191,7 @@ export default function PartsCalculator() {
                 href={hcbHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-md bg-accent px-6 py-3 text-[15px] font-semibold text-accent-fg transition-[background-color,transform] duration-150 hover:bg-accent-hover active:scale-[0.985] sm:w-auto"
+                className="btn-primary min-h-[48px] w-full whitespace-nowrap px-6 py-3 sm:w-auto"
               >
                 <span>{hcbLabel}</span>
                 <ExternalLink size={16} aria-hidden="true" className="shrink-0" />

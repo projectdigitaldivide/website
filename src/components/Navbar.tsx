@@ -13,6 +13,7 @@ const navLinks = [
   { href: '/work', label: 'Our work' },
   { href: '/updates', label: 'Updates' },
   { href: '/about', label: 'About' },
+  { href: '/action', label: 'Get involved' },
 ]
 
 export default function Navbar() {
@@ -43,20 +44,20 @@ export default function Navbar() {
   }
 
   return (
-    <header className="site-header sticky top-0 z-40 border-b border-line bg-canvas/90 backdrop-blur-md">
+    <header className="site-header sticky top-0 z-40 border-b border-line/80 bg-canvas/80 backdrop-blur-xl backdrop-saturate-150">
       <div className="container-page flex h-14 items-center justify-between gap-3 md:h-16">
         <Link
           href="/"
           onClick={() => setMenuOpen(false)}
-          className="flex min-h-[44px] min-w-0 items-center gap-2.5 sm:gap-3"
+          className="flex min-h-[44px] min-w-0 items-center gap-2 sm:gap-3"
         >
-          <BrandMark className="h-7 w-8 sm:h-8 sm:w-9" />
-          <span className="truncate font-display text-[15px] font-bold leading-none text-heading max-[359px]:text-sm sm:text-base">
+          <BrandMark className="h-6 w-auto sm:h-8" />
+          <span className="truncate font-display text-[14px] font-semibold leading-none tracking-[-0.02em] text-heading max-[359px]:text-[13.5px] sm:text-[16px]">
             Project Digital Divide
           </span>
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-6 lg:flex">
+        <nav aria-label="Main" className="hidden items-center gap-7 lg:flex">
           {navLinks.map((link) => {
             const active = isActive(link.href)
             return (
@@ -64,9 +65,9 @@ export default function Navbar() {
                 key={link.href}
                 href={link.href}
                 aria-current={active ? 'page' : undefined}
-                className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-2 text-sm transition-colors ${
+                className={`inline-flex min-h-[44px] items-center text-[15px] transition-colors ${
                   active
-                    ? 'font-semibold text-heading underline decoration-accent decoration-2 underline-offset-[6px]'
+                    ? 'font-semibold text-heading underline decoration-seafoam decoration-2 underline-offset-[6px]'
                     : 'font-medium text-ink hover:text-heading'
                 }`}
               >
@@ -75,17 +76,8 @@ export default function Navbar() {
             )
           })}
 
-          <div className="flex items-center gap-3 pl-2">
+          <div className="pl-1">
             <ThemeToggle />
-            <Link
-              href="/action#request"
-              aria-current={isActive('/action') ? 'page' : undefined}
-              className={`inline-flex min-h-[44px] items-center justify-center rounded-md bg-accent px-4 py-2 text-sm font-semibold text-accent-fg transition-[background-color,transform] duration-150 hover:bg-accent-hover active:scale-[0.985] ${
-                isActive('/action') ? 'bg-accent-hover underline decoration-2 underline-offset-4' : ''
-              }`}
-            >
-              Request a laptop
-            </Link>
           </div>
         </nav>
 
@@ -98,7 +90,7 @@ export default function Navbar() {
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-transparent text-heading transition-colors hover:border-line hover:bg-wash active:scale-[0.98]"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-transparent text-heading transition-[background-color,border-color,transform] duration-150 hover:border-line hover:bg-wash active:scale-[0.95]"
           >
             {menuOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
           </button>
@@ -117,7 +109,7 @@ export default function Navbar() {
             className="overflow-hidden border-t border-line bg-canvas lg:hidden"
           >
             <div className="container-page flex flex-col gap-1 py-3">
-              {navLinks.map((link) => {
+              {navLinks.slice(0, 3).map((link) => {
                 const active = isActive(link.href)
                 return (
                   <Link
@@ -125,9 +117,9 @@ export default function Navbar() {
                     href={link.href}
                     onClick={() => setMenuOpen(false)}
                     aria-current={active ? 'page' : undefined}
-                    className={`flex min-h-[44px] items-center rounded-md px-3 text-sm transition-colors ${
+                    className={`flex min-h-[44px] items-center rounded-lg px-3 text-[15px] transition-colors ${
                       active
-                        ? 'font-semibold text-heading underline decoration-accent decoration-2 underline-offset-4'
+                        ? 'font-semibold text-heading underline decoration-seafoam decoration-2 underline-offset-4'
                         : 'font-medium text-ink hover:bg-wash hover:text-heading'
                     }`}
                   >
@@ -135,29 +127,27 @@ export default function Navbar() {
                   </Link>
                 )
               })}
+              <div className="my-1.5 border-t border-line-soft" />
+              <Link
+                href="/action#request"
+                onClick={() => setMenuOpen(false)}
+                className="flex min-h-[44px] items-center rounded-lg px-3 text-[15px] font-semibold text-heading hover:bg-wash"
+              >
+                Request a laptop
+              </Link>
               <Link
                 href="/action#donate"
                 onClick={() => setMenuOpen(false)}
-                className="flex min-h-[44px] items-center rounded-md px-3 text-sm font-medium text-ink hover:bg-wash hover:text-heading"
+                className="flex min-h-[44px] items-center rounded-lg px-3 text-[15px] font-medium text-ink hover:bg-wash hover:text-heading"
               >
                 Donate
               </Link>
               <Link
                 href="/action#volunteer"
                 onClick={() => setMenuOpen(false)}
-                className="flex min-h-[44px] items-center rounded-md px-3 text-sm font-medium text-ink hover:bg-wash hover:text-heading"
+                className="flex min-h-[44px] items-center rounded-lg px-3 text-[15px] font-medium text-ink hover:bg-wash hover:text-heading"
               >
                 Volunteer
-              </Link>
-              <Link
-                href="/action#request"
-                aria-current={isActive('/action') ? 'page' : undefined}
-                onClick={() => setMenuOpen(false)}
-                className={`mt-2 inline-flex min-h-[44px] w-full items-center justify-center rounded-md bg-accent px-4 py-2.5 text-sm font-semibold text-accent-fg transition-[background-color,transform] duration-150 hover:bg-accent-hover active:scale-[0.985] ${
-                  isActive('/action') ? 'bg-accent-hover underline decoration-2 underline-offset-4' : ''
-                }`}
-              >
-                Request a laptop
               </Link>
             </div>
           </motion.nav>

@@ -23,15 +23,15 @@ Part of [HANDOFF.md](../../HANDOFF.md).
 
 | Route | File | Purpose |
 | --- | --- | --- |
-| `/` | `src/app/page.tsx` | Home: 3-line `#FFFFFF` hero (`alvin-pickup-loading.jpg`, `Request a laptop` + `Donate parts`), full-width `200 / 2 / $0` proof strip (`#EEF4F6`) with single `"0 placed with students yet"` status line, centered `"Why this matters"` prose, quiet centered Heather Brown quote band, 4-step horizontal `BenchPipeline` strip + `joseph-with-stacks.jpg` / `bench-joshua.jpg` diptych, 3-column planned-routes row, `#1E4959` `PartsCalculator` (hosting `DistrictDrawer`, clamped input, `?amount=[cents]`, public HCB receipts link), and compact horizontal Latest update strip (`christmas-tree-team-front.jpg`). |
-| `/work` | `src/app/work/page.tsx` | Operational numbers (`200` laptops, `200` chargers, `2` districts, `~1 in 5` minor parts, `0` placed), unified `"What we collected"` showcase pairing district logos, pickup dates, hardware specs, and chargers (plus valuation footnote and Klein ISD story link), open `BenchInspector`, and `#workshop` summary (`joshua-working-laptop.jpg`) linking to `/workshop-guide`. |
+| `/` | `src/app/page.tsx` | Home: asymmetric hero (`alvin-pickup-loading.jpg`, single `Request a laptop` CTA), `200 / 2 / $0` proof strip with seafoam ticks, `"Why this matters"` photo + story split (`michelle-holding-laptops.jpg`), offset Heather Brown quote, 2-column `BenchPipeline` (`joseph-with-stacks.jpg` + `bench-joshua.jpg`), 3-row planned-routes ledger, `#1D262D` `PartsCalculator` (with `DistrictDrawer`, clamped input, `?amount=[cents]`, inline HCB receipts link), and bordered Latest update card (`christmas-tree-team-front.jpg`). |
+| `/work` | `src/app/work/page.tsx` | Operational numbers (`200` laptops, `200` chargers, `2` districts, `~1 in 5` minor parts, `0` placed), unified `"What we collected"` showcase pairing district logos, pickup dates, hardware specs, and chargers (plus valuation footnote), open `BenchInspector`, and `#workshop` summary (`joshua-working-laptop.jpg`) with single `Open printable workshop guide` CTA -> `/workshop-guide`. |
 | `/workshop-guide` | `src/app/workshop-guide/page.tsx` | Dedicated print-ready 8-week Arduino workshop guide (`WorkshopExplorer` with safety rules, copyable code, Demo Day, and `Print / Save as PDF` button). |
-| `/updates` | `src/app/updates/page.tsx` | Featured newest post + hairline-divided horizontal post list. |
+| `/updates` | `src/app/updates/page.tsx` | Featured newest post + hairline-divided horizontal post list (linked titles with hover underline, no trailing `"Read"` labels). |
 | `/updates/[slug]` | `src/app/updates/[slug]/page.tsx` | SSG article page (`react-markdown` + 2-column trailing photo grid; `notFound()` for unknown slugs). |
-| `/about` | `src/app/about/page.tsx` | Story intro + warehouse photo, 32-second first-meeting video (`VideoFeature`, `preload="none"`), 3 active leads (`TeamGrid` with `"Show baby photos"` toggle), Outreach & volunteers, Districts & sponsors, Heather Brown quote. |
-| `/action` | `src/app/action/page.tsx` | Hash-synced 3-tab hub (`ActionHub`: `#request`, `#donate`, `#volunteer`) with underline tabs, keyboard roving-tab support, field-level form validation, and privacy notes. |
+| `/about` | `src/app/about/page.tsx` | Story intro + warehouse photo (`klein-pickup-1.jpg`), 3 active leads (`TeamGrid` with `"Show baby photos"` toggle), Outreach & volunteers, Districts & sponsors (with inline sponsor email link), Heather Brown quote. Video section removed. |
+| `/action` | `src/app/action/page.tsx` | `Get involved`: hash-synced 3-tab hub (`ActionHub`: `#request`, `#donate`, `#volunteer`) with `panel-*` IDs so hash navigation lands at `scrollY: 0`, underline tabs, keyboard roving-tab support, field-level form validation, and privacy notes. |
 | `/privacy` | `src/app/privacy/page.tsx` | Plain-language privacy summary for contact and volunteer form submissions. |
-| `404` | `src/app/not-found.tsx` | Real HTTP 404 page with `noindex` and links to Home, Our Work, and Take Action. |
+| `404` | `src/app/not-found.tsx` | Real HTTP 404 page with `noindex` and links to Home and Our work. |
 
 ### Legacy `308` redirects (`next.config.ts`)
 - `/numbers` -> `/work`

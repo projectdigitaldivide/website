@@ -30,7 +30,7 @@ export default function BenchInspector() {
     <div className="border-t border-line pt-10">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="inline-flex items-center gap-2 font-mono text-sm font-medium text-teal-mid">
+          <p className="inline-flex items-center gap-2 text-sm font-semibold text-seafoam-text">
             <Laptop size={16} aria-hidden="true" />
             {bench.machine}
           </p>
@@ -58,7 +58,7 @@ export default function BenchInspector() {
                   tabIndex={active ? 0 : -1}
                   onClick={() => setSelectedIndex(idx)}
                   onKeyDown={(e) => handleKeyDown(e, idx)}
-                  className={`relative min-h-[48px] rounded-lg border px-4 py-3 text-left text-base font-semibold transition-colors ${
+                  className={`relative min-h-[48px] rounded-lg border px-4 py-3 text-left text-base font-semibold transition-[background-color,border-color,transform] duration-150 active:scale-[0.98] ${
                     active
                       ? 'border-accent bg-accent text-accent-fg'
                       : 'border-line bg-canvas text-heading hover:bg-wash'
@@ -78,7 +78,7 @@ export default function BenchInspector() {
             initial={{ opacity: 0.7, y: 4 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.14 }}
-            className="mt-5 rounded-xl bg-tint p-5 sm:p-6"
+            className="mt-5 rounded-2xl bg-tint p-5 sm:p-6"
           >
             <p className="font-display text-xl font-bold text-heading">{selectedOs}</p>
             <p className="mt-2 text-base leading-relaxed text-ink">{osNotes[selectedOs]}</p>
@@ -92,7 +92,7 @@ export default function BenchInspector() {
               <li key={item} className="flex items-start gap-3 text-base text-ink">
                 <Check
                   size={18}
-                  className="mt-0.5 shrink-0 text-brand-slate dark:text-brand-teal"
+                  className="mt-0.5 shrink-0 text-seafoam-text"
                   aria-hidden="true"
                 />
                 <span>{item}</span>

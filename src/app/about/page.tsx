@@ -1,11 +1,10 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 import { team } from '@/data/team'
 import { contributors, partners, sponsors } from '@/data/contributors'
 import { aboutTestimonials } from '@/data/testimonials'
 import { photos } from '@/data/photos'
+import { site } from '@/data/site'
 import { getOptimizedImage } from '@/lib/images'
-import VideoFeature from '@/components/about/VideoFeature'
 import TeamGrid from '@/components/about/TeamGrid'
 import { FadeUp } from '@/components/MotionPrimitives'
 
@@ -22,11 +21,11 @@ export default function AboutPage() {
 
   return (
     <>
-      <section className="py-12 sm:py-16">
+      <section className="bg-canvas py-12 sm:py-16">
         <div className="container-page">
           <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-14">
             <div className="max-w-xl">
-              <h1 className="font-display text-4xl font-extrabold leading-[1.04] tracking-[-0.025em] text-heading sm:text-5xl lg:text-6xl">
+              <h1 className="font-display text-4xl font-bold leading-[1.04] tracking-[-0.03em] text-heading sm:text-5xl lg:text-6xl">
                 Student-run in Pearland, serving Greater Houston.
               </h1>
               <p className="mt-6 text-lg leading-relaxed text-ink sm:text-xl">
@@ -39,7 +38,7 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <div className="overflow-hidden rounded-xl border border-line bg-wash">
+            <div className="overflow-hidden rounded-2xl bg-wash">
               <img
                 src={heroImg.src}
                 srcSet={heroImg.srcSet}
@@ -47,6 +46,7 @@ export default function AboutPage() {
                 width={heroImg.width}
                 height={heroImg.height}
                 alt={photos.kleinWarehouse.alt}
+                fetchPriority="high"
                 className="aspect-[3/2] w-full object-cover"
               />
             </div>
@@ -54,52 +54,29 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="border-y border-line bg-wash py-12 sm:py-16">
-        <div className="container-page max-w-4xl">
-          <FadeUp className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <h2 className="font-display text-3xl font-extrabold leading-[1.08] tracking-[-0.02em] text-heading sm:text-4xl">
-                First meeting, 2026.
-              </h2>
-              <p className="mt-2 text-base leading-relaxed text-ink sm:text-lg">
-                Thirty-two seconds from our first meeting.
-              </p>
-            </div>
-            <Link href="/updates" className="link-more shrink-0">
-              Read our updates
-            </Link>
-          </FadeUp>
-
-          <FadeUp delay={0.06} className="mt-6">
-            <VideoFeature />
-          </FadeUp>
-        </div>
-      </section>
-
-      <section className="py-12 sm:py-16">
+      <section className="border-y border-line bg-tint py-14 sm:py-20">
         <div className="container-page">
           <TeamGrid members={activeLeads} />
         </div>
       </section>
 
-      <section className="border-t border-line bg-wash py-12 sm:py-16">
-        <div className="container-page space-y-12">
-          <div>
-            <FadeUp>
-              <h2 className="font-display text-3xl font-extrabold leading-[1.08] tracking-[-0.02em] text-heading sm:text-4xl">
-                Outreach &amp; volunteers
-              </h2>
-            </FadeUp>
-            <div className="mt-8 grid gap-10 border-t border-line pt-8 md:grid-cols-2">
-              {contributors.map((person) => {
-                const personImg = person.photo ? getOptimizedImage(person.photo) : null
-                return (
+      <section className="bg-canvas py-14 sm:py-18">
+        <div className="container-page">
+          <FadeUp>
+            <h2 className="font-display text-3xl font-bold leading-[1.08] tracking-[-0.025em] text-heading sm:text-4xl">
+              Outreach &amp; volunteers
+            </h2>
+          </FadeUp>
+          <div className="mt-8 grid gap-10 border-t border-line pt-8 md:grid-cols-2">
+            {contributors.map((person) => {
+              const personImg = person.photo ? getOptimizedImage(person.photo) : null
+              return (
                 <article
                   key={person.name}
                   className="grid gap-5 sm:grid-cols-[8.5rem_1fr] sm:items-start"
                 >
                   {person.photo && personImg && (
-                    <div className="overflow-hidden rounded-xl bg-surface">
+                    <div className="overflow-hidden rounded-2xl bg-wash">
                       <img
                         src={personImg.src}
                         width={personImg.width}
@@ -114,95 +91,86 @@ export default function AboutPage() {
                     <h3 className="font-display text-2xl font-bold tracking-tight text-heading">
                       {person.name}
                     </h3>
-                    <p className="mt-1 text-sm font-semibold text-brand-slate dark:text-brand-teal">
-                      {person.role}
-                    </p>
+                    <p className="mt-1 text-sm font-semibold text-seafoam-text">{person.role}</p>
                     <p className="mt-3 text-base leading-relaxed text-ink">{person.contribution}</p>
                   </div>
                 </article>
-                )
-              })}
-            </div>
-          </div>
-
-          <div className="border-t border-line pt-12">
-            <FadeUp>
-              <h2 className="font-display text-3xl font-extrabold leading-[1.08] tracking-[-0.02em] text-heading sm:text-4xl">
-                Districts &amp; sponsors
-              </h2>
-              <p className="mt-2.5 max-w-xl text-base leading-relaxed text-ink sm:text-lg">
-                Two districts have donated retired devices.
-              </p>
-            </FadeUp>
-
-            <div className="mt-8 grid gap-10 border-t border-line pt-8 sm:grid-cols-2">
-              {partners.map((partner) => (
-                <article key={partner.name}>
-                  <div className="flex items-center justify-between gap-4">
-                    <img
-                      src={partner.logo}
-                      alt={`${partner.name} logo`}
-                      width={partner.logoWidth}
-                      height={partner.logoHeight}
-                      loading="lazy"
-                      className="logo-mark"
-                    />
-                    <span className="font-mono text-sm font-medium text-ink">{partner.status}</span>
-                  </div>
-                  <h3 className="mt-5 font-display text-2xl font-bold tracking-tight text-heading">
-                    {partner.name}
-                  </h3>
-                  <p className="mt-2 text-base leading-relaxed text-ink">{partner.note}</p>
-                </article>
-              ))}
-            </div>
-
-            {sponsors.length === 0 && (
-              <div className="mt-10 flex flex-col gap-5 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between">
-                <div>
-                  <h3 className="font-display text-2xl font-bold tracking-tight text-heading">
-                    Be our first sponsor
-                  </h3>
-                  <p className="mt-2 max-w-xl text-base leading-relaxed text-ink">
-                    We are looking for local sponsors to help cover chargers, replacement batteries,
-                    and SSDs through HCB.
-                  </p>
-                </div>
-                <Link href="/action#donate" className="btn-secondary shrink-0">
-                  Get in touch
-                </Link>
-              </div>
-            )}
+              )
+            })}
           </div>
         </div>
       </section>
 
-      <section className="border-t border-line py-12 sm:py-16">
-        <div className="container-page max-w-4xl">
+      <section className="border-y border-line bg-wash py-14 sm:py-18">
+        <div className="container-page">
           <FadeUp>
-            <h2 className="font-display text-3xl font-extrabold leading-[1.08] tracking-[-0.02em] text-heading sm:text-4xl">
-              What school staff say
+            <h2 className="font-display text-3xl font-bold leading-[1.08] tracking-[-0.025em] text-heading sm:text-4xl">
+              Districts &amp; sponsors
             </h2>
+            <p className="mt-2.5 max-w-xl text-base leading-relaxed text-ink sm:text-lg">
+              Two districts have donated retired devices.
+            </p>
           </FadeUp>
 
-          <div className="mt-10 space-y-10">
-            {aboutTestimonials.map((item) => (
-              <figure key={item.name} className="border-l-2 border-brand-slate pl-6 sm:pl-8 dark:border-brand-teal">
-                <blockquote className="font-display text-2xl font-medium leading-[1.35] text-heading sm:text-3xl">
-                  &ldquo;{item.quote}&rdquo;
-                </blockquote>
-                <figcaption className="mt-5 text-base leading-relaxed text-ink">
-                  <span className="font-semibold text-heading">{item.name}</span>, {item.role}
-                  {item.about ? `, on ${item.about}` : ''}
-                </figcaption>
-              </figure>
+          <div className="mt-8 grid gap-10 border-t border-line pt-8 sm:grid-cols-2">
+            {partners.map((partner) => (
+              <article key={partner.name}>
+                <div className="flex items-center justify-between gap-4">
+                  <img
+                    src={partner.logo}
+                    alt={`${partner.name} logo`}
+                    width={partner.logoWidth}
+                    height={partner.logoHeight}
+                    loading="lazy"
+                    className="logo-mark"
+                  />
+                  <span className="text-sm font-medium text-muted">{partner.status}</span>
+                </div>
+                <h3 className="mt-5 font-display text-2xl font-bold tracking-tight text-heading">
+                  {partner.name}
+                </h3>
+                <p className="mt-2 text-base leading-relaxed text-ink">{partner.note}</p>
+              </article>
             ))}
           </div>
 
-          <div className="mt-14 border-t border-line pt-8">
-            <Link href="/work" className="link-more">
-              See the hardware and numbers
-            </Link>
+          {sponsors.length === 0 && (
+            <p className="mt-10 border-t border-line pt-6 text-base leading-relaxed text-ink">
+              Looking to sponsor chargers, batteries, or SSDs through HCB? Write to{' '}
+              <a
+                href={`mailto:${site.email}`}
+                className="link-accent relative -my-2.5 inline-block py-2.5 [overflow-wrap:anywhere]"
+              >
+                {site.email}
+              </a>
+              .
+            </p>
+          )}
+        </div>
+      </section>
+
+      <section className="bg-canvas py-14 sm:py-20">
+        <div className="container-page">
+          <div className="max-w-4xl">
+            <FadeUp>
+              <h2 className="font-display text-3xl font-bold leading-[1.08] tracking-[-0.025em] text-heading sm:text-4xl">
+                What school staff say
+              </h2>
+            </FadeUp>
+
+            <div className="mt-10 space-y-10">
+              {aboutTestimonials.map((item) => (
+                <figure key={item.name} className="border-l-[3px] border-seafoam pl-6 sm:pl-10">
+                  <blockquote className="font-display text-2xl font-medium leading-[1.35] text-heading sm:text-3xl">
+                    &ldquo;{item.quote}&rdquo;
+                  </blockquote>
+                  <figcaption className="mt-5 text-base leading-relaxed text-ink">
+                    <span className="font-semibold text-heading">{item.name}</span>, {item.role}
+                    {item.about ? `, on ${item.about}` : ''}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
           </div>
         </div>
       </section>

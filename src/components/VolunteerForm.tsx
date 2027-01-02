@@ -100,8 +100,8 @@ export default function VolunteerForm() {
 
   if (status === 'success') {
     return (
-      <div className="rounded-xl border border-line bg-surface p-7 sm:p-8">
-        <CheckCircle2 className="text-brand-slate dark:text-brand-teal" size={30} aria-hidden="true" />
+      <div className="rounded-2xl border border-line bg-surface p-7 sm:p-8">
+        <CheckCircle2 className="text-seafoam-text" size={30} aria-hidden="true" />
         <h3 className="mt-4 font-display text-2xl font-bold tracking-tight text-heading">
           Thanks, we got it.
         </h3>
@@ -139,11 +139,11 @@ export default function VolunteerForm() {
             aria-invalid={Boolean(errors.name)}
             aria-describedby={errors.name ? 'v-name-error' : undefined}
             onChange={() => clearError('name')}
-            className={`field-input ${errors.name ? 'border-red-700 dark:border-red-400' : ''}`}
+            className={`field-input ${errors.name ? 'border-error' : ''}`}
             placeholder="Your name"
           />
           {errors.name && (
-            <p id="v-name-error" className="mt-1.5 text-sm font-medium text-red-700 dark:text-red-400">
+            <p id="v-name-error" className="mt-1.5 text-sm font-medium text-error">
               {errors.name}
             </p>
           )}
@@ -160,11 +160,11 @@ export default function VolunteerForm() {
             aria-invalid={Boolean(errors.email)}
             aria-describedby={errors.email ? 'v-email-error' : undefined}
             onChange={() => clearError('email')}
-            className={`field-input ${errors.email ? 'border-red-700 dark:border-red-400' : ''}`}
+            className={`field-input ${errors.email ? 'border-error' : ''}`}
             placeholder="you@email.com"
           />
           {errors.email && (
-            <p id="v-email-error" className="mt-1.5 text-sm font-medium text-red-700 dark:text-red-400">
+            <p id="v-email-error" className="mt-1.5 text-sm font-medium text-error">
               {errors.email}
             </p>
           )}
@@ -203,11 +203,11 @@ export default function VolunteerForm() {
             aria-invalid={Boolean(errors.parent_email)}
             aria-describedby={errors.parent_email ? 'v-parent-error' : undefined}
             onChange={() => clearError('parent_email')}
-            className={`field-input ${errors.parent_email ? 'border-red-700 dark:border-red-400' : ''}`}
+            className={`field-input ${errors.parent_email ? 'border-error' : ''}`}
             placeholder="Optional"
           />
           {errors.parent_email && (
-            <p id="v-parent-error" className="mt-1.5 text-sm font-medium text-red-700 dark:text-red-400">
+            <p id="v-parent-error" className="mt-1.5 text-sm font-medium text-error">
               {errors.parent_email}
             </p>
           )}
@@ -253,7 +253,7 @@ export default function VolunteerForm() {
           })}
         </div>
         {errors.interest_area ? (
-          <p id="v-interest-error" className="text-sm font-medium text-red-700 dark:text-red-400">
+          <p id="v-interest-error" className="text-sm font-medium text-error">
             {errors.interest_area}
           </p>
         ) : (
@@ -277,7 +277,7 @@ export default function VolunteerForm() {
       </div>
 
       {status === 'error' && serverError && (
-        <p role="alert" className="text-sm font-medium text-red-700 dark:text-red-400">
+        <p role="alert" className="text-sm font-medium text-error">
           {serverError}
         </p>
       )}

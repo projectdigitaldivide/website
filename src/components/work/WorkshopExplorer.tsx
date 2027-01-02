@@ -17,8 +17,8 @@ import { useRovingTabs } from '@/components/Tabs'
 import { getOptimizedImage } from '@/lib/images'
 
 const barTones = [
-  'bg-brand-slate dark:bg-brand-teal',
-  'bg-brand-mid dark:bg-brand-cyan',
+  'bg-accent',
+  'bg-seafoam',
   'bg-heading/55',
   'bg-heading/30',
 ]
@@ -74,7 +74,7 @@ function AgendaBar({ agenda }: { agenda: AgendaItem[] }) {
     <div>
       <div className="flex items-baseline justify-between gap-4">
         <h3 className="font-display text-xl font-bold text-heading">Session agenda</h3>
-        <span className="font-mono text-sm text-muted">{total} min total</span>
+        <span className="text-sm font-medium tabular-nums text-muted">{total} min total</span>
       </div>
       <div className="mt-3 flex h-3 w-full overflow-hidden rounded-full bg-wash" aria-hidden="true">
         {agenda.map((item, idx) => (
@@ -88,7 +88,7 @@ function AgendaBar({ agenda }: { agenda: AgendaItem[] }) {
       <ul className="mt-4 divide-y divide-line border-t border-line">
         {agenda.map((item, idx) => (
           <li key={item.title} className="grid gap-1 py-3 sm:grid-cols-[5rem_1fr] sm:gap-4">
-            <span className="inline-flex items-center gap-2 font-mono text-sm font-medium text-heading">
+            <span className="inline-flex items-center gap-2 text-sm font-semibold tabular-nums text-heading">
               <span
                 className={`inline-block h-2.5 w-2.5 rounded-full ${barTones[idx % barTones.length]}`}
                 aria-hidden="true"
@@ -179,8 +179,8 @@ export default function WorkshopExplorer() {
                 }`}
               >
                 <span
-                  className={`font-mono text-sm font-semibold ${
-                    active ? 'text-accent-tint' : 'text-brand-slate dark:text-brand-teal'
+                  className={`text-sm font-semibold tabular-nums ${
+                    active ? 'text-accent-tint' : 'text-seafoam-text'
                   }`}
                 >
                   Week {week.number} &middot; {week.minutes} min
@@ -201,7 +201,7 @@ export default function WorkshopExplorer() {
               initial={{ opacity: 0.7, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
-              className="rounded-xl border border-line bg-surface p-6 sm:p-8 lg:p-10"
+              className="rounded-2xl border border-line bg-surface p-6 sm:p-8 lg:p-10"
             >
               <WeekContent week={current} />
               <div className="mt-10 flex items-center justify-between gap-4 border-t border-line pt-6">
@@ -209,7 +209,7 @@ export default function WorkshopExplorer() {
                   <ChevronLeft size={16} aria-hidden="true" />
                   Prev week
                 </button>
-                <span className="font-mono text-sm text-muted">
+                <span className="text-sm font-medium tabular-nums text-muted">
                   {current.number} / {weeks.length}
                 </span>
                 <button type="button" onClick={() => go(selectedIndex + 1)} className="btn-secondary">
@@ -230,11 +230,11 @@ export default function WorkshopExplorer() {
         </div>
       </section>
 
-      <section id="capstone" className="rounded-xl border border-line bg-wash p-6 sm:p-10">
+      <section id="capstone" className="rounded-2xl border border-line bg-wash p-6 sm:p-10">
         <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-start lg:gap-12">
           <div className="space-y-6">
             <div>
-              <p className="font-mono text-sm font-medium text-brand-slate dark:text-brand-teal">
+              <p className="text-sm font-semibold tabular-nums text-seafoam-text">
                 {capstone.minutes}-minute showcase finale
               </p>
               <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-heading sm:text-4xl">
@@ -276,7 +276,7 @@ function WeekContent({ week }: { week: (typeof weeks)[number] }) {
   return (
     <div className="space-y-8">
       <header className="border-b border-line pb-6">
-        <div className="flex flex-wrap items-center gap-3 font-mono text-sm font-medium text-brand-slate dark:text-brand-teal">
+        <div className="flex flex-wrap items-center gap-3 text-sm font-semibold tabular-nums text-seafoam-text">
           <span>Week {week.number}</span>
           <span aria-hidden="true">&middot;</span>
           <span>{week.minutes} minutes</span>
@@ -300,7 +300,7 @@ function WeekContent({ week }: { week: (typeof weeks)[number] }) {
         <ol className="mt-4 space-y-6">
           {week.steps.map((step, idx) => (
             <li key={idx} className="grid grid-cols-[2rem_1fr] gap-3">
-              <span className="mt-0.5 flex h-7 w-7 items-center justify-center rounded-lg bg-wash font-mono text-sm font-semibold text-heading">
+              <span className="mt-0.5 flex h-7 w-7 items-center justify-center rounded-lg bg-tint text-sm font-semibold tabular-nums text-seafoam-text">
                 {idx + 1}
               </span>
               <div className="min-w-0">
@@ -338,7 +338,7 @@ function WeekContent({ week }: { week: (typeof weeks)[number] }) {
             {week.missionCards.map((card) => (
               <div key={card.id} className="rounded-lg border border-line bg-wash p-5">
                 <p className="font-display text-lg font-bold text-heading">{card.name}</p>
-                <p className="mt-1 font-mono text-sm text-brand-slate dark:text-brand-teal">
+                <p className="mt-1 text-sm font-medium text-seafoam-text">
                   {card.concept}
                 </p>
                 <p className="mt-2 text-sm leading-relaxed text-ink">{card.objective}</p>
@@ -356,7 +356,7 @@ function WeekContent({ week }: { week: (typeof weeks)[number] }) {
           <ul className="mt-3 space-y-2 text-base leading-relaxed text-ink">
             {week.watchOuts.map((note) => (
               <li key={note} className="flex items-start gap-2.5">
-                <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-teal" aria-hidden="true" />
+                <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-seafoam" aria-hidden="true" />
                 <span>{note}</span>
               </li>
             ))}

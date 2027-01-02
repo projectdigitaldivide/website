@@ -1,34 +1,25 @@
 import type { Metadata, Viewport } from 'next'
-import { Plus_Jakarta_Sans, Inter, JetBrains_Mono } from 'next/font/google'
+import { Bricolage_Grotesque, DM_Sans } from 'next/font/google'
 import './globals.css'
 import Providers from '@/components/Providers'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import { SITE_URL, site } from '@/data/site'
 
-const jakarta = Plus_Jakarta_Sans({
+const bricolage = Bricolage_Grotesque({
   subsets: ['latin'],
-  weight: ['700', '800'],
-  variable: '--font-jakarta',
+  variable: '--font-bricolage',
   display: 'swap',
 })
 
-const inter = Inter({
+const dmSans = DM_Sans({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-inter',
-  display: 'swap',
-})
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  variable: '--font-jetbrains-mono',
+  variable: '--font-dm-sans',
   display: 'swap',
 })
 
 export const viewport: Viewport = {
-  themeColor: '#FFFFFF',
+  themeColor: '#FCFDFD',
   colorScheme: 'light dark',
 }
 
@@ -108,14 +99,14 @@ const jsonLd = {
   sameAs: [site.socials.github],
 }
 
-const themeScript = `(function(){try{var t=localStorage.getItem('pdd:theme');var d=t==='dark';var r=document.documentElement;r.classList.toggle('dark',d);r.style.colorScheme=d?'dark':'light';var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=d?'#0D1117':'#FFFFFF';}catch(e){}})();`
+const themeScript = `(function(){try{var t=localStorage.getItem('pdd:theme');var d=t==='dark';var r=document.documentElement;r.classList.toggle('dark',d);r.style.colorScheme=d?'dark':'light';var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=d?'#151D23':'#FCFDFD';}catch(e){}})();`
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${jakarta.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+      className={`${bricolage.variable} ${dmSans.variable}`}
     >
       <head>
         <link rel="icon" type="image/webp" href="/favicon.webp" sizes="48x48" />

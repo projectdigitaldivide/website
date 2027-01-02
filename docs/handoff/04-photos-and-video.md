@@ -2,13 +2,12 @@
 
 Part of [HANDOFF.md](../../HANDOFF.md).
 
-All original photos in `public/` remain untouched alongside responsive WebP derivatives in `public/optimized/` (`640w`/`1200w`, mapped in `src/lib/images.ts`). Brand and social assets sit at the root of `public/`: `brand-light.webp` and `brand-dark.webp` (128×128, used by `BrandMark`), `favicon.webp` and `favicon.png` (48×48, linked from `src/app/layout.tsx`), and `og-image.jpg` (1200×630, Open Graph and Twitter share image):
+All original photos in `public/` remain untouched alongside responsive WebP derivatives in `public/optimized/` (`640w`/`1200w`, mapped in `src/lib/images.ts`). Brand and social assets sit at the root of `public/`: transparent origami hummingbird cutouts `brand-mark-light.webp` and `brand-mark-dark.webp` (266×240, used by `BrandMark`, replacing the legacy `brand-light.webp`/`brand-dark.webp` square boxes), `favicon.webp` and `favicon.png` (48×48, linked from `src/app/layout.tsx`), and `og-image.jpg` (1200×630, Open Graph and Twitter share image):
 
 - **Home (5 unique photos, zero repeats):**
   - Hero: `/photos/alvin-pickup-loading.jpg`
-  - Where things stand: `/photos/joseph-with-stacks.jpg`
-  - `BenchPipeline`: `/bench-joshua.jpg`
-  - Build It, Keep It feature: `/photos/michelle-holding-laptops.jpg`
+  - Why this matters: `/photos/michelle-holding-laptops.jpg`
+  - `BenchPipeline`: `/photos/joseph-with-stacks.jpg`, `/bench-joshua.jpg`
   - Latest update: `/photos/christmas-tree-team-front.jpg` (from `winter-break-build-session.md`)
 - **Our Work (`/work`):**
   - Inventory model row: `/photos/laptop-stacks.jpg`, `/news/klein-pickup-3.jpg`
@@ -18,7 +17,7 @@ All original photos in `public/` remain untouched alongside responsive WebP deri
   - Capstone (`print:hidden`): `/photos/michelle-laughing.jpg`
 - **About (`/about`):**
   - Header photo: `/news/klein-pickup-1.jpg`
-  - First-meeting video: `/media/first-meeting.mp4` (`preload="none"`) + `/media/first-meeting-poster.jpg` (32.2s, 1280×720)
+  - Video: removed from `/about` on January 2, 2027 (`public/media/first-meeting.mp4`, `/media/first-meeting-poster.jpg`, and `VideoFeature.tsx` remain unused on disk)
   - Leads (4:5) + baby-photo toggle: `/team/michelle.jpg` (`/team/babymichelle.jpg`), `/team/joseph.jpg` (`/team/babyjoseph.jpg`), `/team/josh.jpg` (`/team/babyjoshua.jpg`)
   - Contributors (4:5): `/team/evelyn.jpg`, `/team/rico.webp`
   - District logos (`.logo-mark`): `/partners/alvin-isd.png`, `/partners/klein-isd.png`

@@ -73,6 +73,7 @@ function scrollToAnchor(anchor: string) {
 
 export default function ActionHub() {
   const [activeTab, setActiveTab] = useState<TabId>('request')
+  const [hasSwitched, setHasSwitched] = useState(false)
   const alvinTrunkImg = getOptimizedImage(photos.alvinTrunk.src)
   const kleinTrunkImg = getOptimizedImage(photos.kleinTrunk.src)
   const michelleLaughingImg = getOptimizedImage(photos.michelleLaughing.src)
@@ -114,6 +115,7 @@ export default function ActionHub() {
   }, [])
 
   function selectTab(id: TabId) {
+    setHasSwitched(true)
     setActiveTab(id)
     const nextHash = `#${id}`
     if (window.location.hash !== nextHash) {
@@ -144,7 +146,7 @@ export default function ActionHub() {
               type="button"
               role="tab"
               aria-selected={isActive}
-              aria-controls={tab.id}
+              aria-controls={`panel-${tab.id}`}
               tabIndex={isActive ? 0 : -1}
               onClick={() => selectTab(tab.id)}
               onKeyDown={(e) => handleKeyDown(e, idx)}
@@ -159,7 +161,7 @@ export default function ActionHub() {
               {isActive && (
                 <motion.span
                   layoutId="action-tab-line"
-                  className="absolute inset-x-0 -bottom-px h-0.5 bg-accent"
+                  className="absolute inset-x-0 -bottom-px h-0.5 bg-seafoam"
                   transition={{ type: 'spring', bounce: 0, duration: 0.28 }}
                 />
               )}
@@ -171,10 +173,10 @@ export default function ActionHub() {
       {activeTab === 'request' && (
         <motion.section
           key="request"
-          id="request"
+          id="panel-request"
           role="tabpanel"
           aria-labelledby="action-tab-request"
-          initial={{ opacity: 0.7, y: 6 }}
+          initial={hasSwitched ? { opacity: 0.7, y: 6 } : false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
           className="grid gap-10 lg:grid-cols-[0.88fr_1.12fr] lg:items-start lg:gap-14"
@@ -196,7 +198,7 @@ export default function ActionHub() {
                 <li key={step.title} className="grid grid-cols-[2rem_1fr] gap-4 py-5">
                   <span
                     aria-hidden="true"
-                    className="font-mono text-sm font-semibold text-teal-mid"
+                    className="text-sm font-semibold tabular-nums text-seafoam-text"
                   >
                     {idx + 1}
                   </span>
@@ -225,10 +227,10 @@ export default function ActionHub() {
       {activeTab === 'donate' && (
         <motion.section
           key="donate"
-          id="donate"
+          id="panel-donate"
           role="tabpanel"
           aria-labelledby="action-tab-donate"
-          initial={{ opacity: 0.7, y: 6 }}
+          initial={hasSwitched ? { opacity: 0.7, y: 6 } : false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
           className="space-y-14"
@@ -277,7 +279,7 @@ export default function ActionHub() {
                   href={donate.wishlistUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-primary mt-5"
+                  className="btn-secondary mt-5"
                 >
                   Open the Amazon wishlist
                   <ExternalLink size={16} aria-hidden="true" />
@@ -294,24 +296,17 @@ export default function ActionHub() {
                   Donating retired laptops from a school district or office? Tell us the model,
                   the count, and roughly where you are using the note form below.
                 </p>
-                <div className="mt-5 flex flex-wrap gap-3">
-                  <a href="#contact-note" className="btn-primary">
+                <div className="mt-5">
+                  <a href="#contact-note" className="btn-secondary">
                     Donate laptops
                   </a>
-                  <button
-                    type="button"
-                    onClick={() => selectTab('request')}
-                    className="btn-secondary"
-                  >
-                    Need a laptop instead?
-                  </button>
                 </div>
               </div>
             </article>
           </div>
 
           <div className="grid gap-6 sm:grid-cols-2">
-            <div className="overflow-hidden rounded-xl bg-wash">
+            <div className="overflow-hidden rounded-2xl bg-wash">
               <img
                 src={alvinTrunkImg.src}
                 srcSet={alvinTrunkImg.srcSet}
@@ -323,7 +318,7 @@ export default function ActionHub() {
                 className="aspect-[3/2] w-full object-cover"
               />
             </div>
-            <div className="overflow-hidden rounded-xl bg-wash">
+            <div className="overflow-hidden rounded-2xl bg-wash">
               <img
                 src={kleinTrunkImg.src}
                 srcSet={kleinTrunkImg.srcSet}
@@ -351,7 +346,7 @@ export default function ActionHub() {
                 <li key={step.title} className="grid grid-cols-[2rem_1fr] gap-4 py-5">
                   <span
                     aria-hidden="true"
-                    className="font-mono text-sm font-semibold text-teal-mid"
+                    className="text-sm font-semibold tabular-nums text-seafoam-text"
                   >
                     {idx + 1}
                   </span>
@@ -366,7 +361,7 @@ export default function ActionHub() {
 
           <div
             id="contact-note"
-            className="grid scroll-mt-24 gap-10 rounded-xl bg-tint p-6 sm:p-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14"
+            className="grid scroll-mt-24 gap-10 rounded-2xl bg-tint p-6 sm:p-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14"
           >
             <div>
               <h2 className="font-display text-2xl font-bold tracking-tight text-heading sm:text-3xl">
@@ -406,16 +401,16 @@ export default function ActionHub() {
       {activeTab === 'volunteer' && (
         <motion.section
           key="volunteer"
-          id="volunteer"
+          id="panel-volunteer"
           role="tabpanel"
           aria-labelledby="action-tab-volunteer"
-          initial={{ opacity: 0.7, y: 6 }}
+          initial={hasSwitched ? { opacity: 0.7, y: 6 } : false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
           className="grid gap-10 lg:grid-cols-[0.88fr_1.12fr] lg:items-start lg:gap-14"
         >
           <div>
-            <div className="overflow-hidden rounded-xl bg-wash">
+            <div className="overflow-hidden rounded-2xl bg-wash">
               <img
                 src={michelleLaughingImg.src}
                 srcSet={michelleLaughingImg.srcSet}

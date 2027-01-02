@@ -34,22 +34,13 @@ export default function WorkPage() {
     <>
       <section className="no-print border-b border-line bg-canvas">
         <div className="container-page py-12 sm:py-16">
-          <h1 className="max-w-3xl font-display text-4xl font-extrabold leading-[1.04] tracking-[-0.025em] text-heading sm:text-5xl lg:text-6xl">
+          <h1 className="max-w-3xl font-display text-4xl font-bold leading-[1.04] tracking-[-0.03em] text-heading sm:text-5xl lg:text-6xl">
             Our work
           </h1>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-ink sm:text-xl">
             200 laptops and 200 chargers collected from Alvin ISD and Klein ISD, plus our separate
             eight-week Arduino workshop guide.
           </p>
-
-          <div className="mt-8 flex flex-wrap gap-3">
-            <a href="#numbers" className="btn-primary">
-              Hardware and numbers
-            </a>
-            <a href="#workshop" className="btn-secondary">
-              Workshop guide
-            </a>
-          </div>
         </div>
       </section>
 
@@ -57,39 +48,44 @@ export default function WorkPage() {
         <div className="container-page space-y-14">
           <div>
             <div className="flex flex-wrap items-baseline justify-between gap-4">
-              <h2 className="font-display text-3xl font-extrabold tracking-[-0.02em] text-heading sm:text-4xl">
+              <h2 className="font-display text-3xl font-bold tracking-[-0.025em] text-heading sm:text-4xl">
                 Hardware and numbers
               </h2>
               <p className="text-sm text-muted">Last updated {inventoryUpdated}</p>
             </div>
 
-            <ul className="mt-8 grid grid-cols-2 gap-x-6 gap-y-8 border-y border-line py-7 sm:grid-cols-3 lg:grid-cols-5 lg:gap-0 lg:divide-x lg:divide-line">
+            <ul className="mt-8 grid grid-cols-2 gap-x-6 gap-y-8 border-y border-line py-8 sm:grid-cols-3 lg:grid-cols-5 lg:gap-0 lg:divide-x lg:divide-line">
               <li className="lg:pr-6">
-                <p className="font-display text-4xl font-extrabold text-heading tabular-nums">
+                <span className="mb-3 block h-[2px] w-6 bg-seafoam" aria-hidden="true" />
+                <p className="font-display text-4xl font-bold text-heading tabular-nums">
                   {inventoryTotals.laptops}
                 </p>
                 <p className="mt-2 text-sm font-medium text-ink">laptops collected</p>
               </li>
               <li className="lg:px-6">
-                <p className="font-display text-4xl font-extrabold text-heading tabular-nums">
+                <span className="mb-3 block h-[2px] w-6 bg-seafoam" aria-hidden="true" />
+                <p className="font-display text-4xl font-bold text-heading tabular-nums">
                   {inventoryTotals.chargers}
                 </p>
                 <p className="mt-2 text-sm font-medium text-ink">chargers collected</p>
               </li>
               <li className="lg:px-6">
-                <p className="font-display text-4xl font-extrabold text-heading tabular-nums">
+                <span className="mb-3 block h-[2px] w-6 bg-seafoam" aria-hidden="true" />
+                <p className="font-display text-4xl font-bold text-heading tabular-nums">
                   {inventoryTotals.districts}
                 </p>
                 <p className="mt-2 text-sm font-medium text-ink">partner districts</p>
               </li>
               <li className="lg:px-6">
-                <p className="font-display text-4xl font-extrabold text-heading tabular-nums">
+                <span className="mb-3 block h-[2px] w-6 bg-seafoam" aria-hidden="true" />
+                <p className="font-display text-4xl font-bold text-heading tabular-nums">
                   ~1 in 5
                 </p>
                 <p className="mt-2 text-sm font-medium text-ink">need a minor part</p>
               </li>
               <li className="lg:pl-6">
-                <p className="font-display text-4xl font-extrabold text-heading tabular-nums">
+                <span className="mb-3 block h-[2px] w-6 bg-seafoam" aria-hidden="true" />
+                <p className="font-display text-4xl font-bold text-heading tabular-nums">
                   {pilotStatus.devicesDeployed}
                 </p>
                 <p className="mt-2 text-sm font-medium text-ink">placed with students yet</p>
@@ -110,51 +106,51 @@ export default function WorkPage() {
                 const img = getOptimizedImage(item.photo ?? '')
                 const batch = batches.find((b) => b.district === item.district)
                 return (
-                <article key={item.id} className="flex flex-col">
-                  <div className="overflow-hidden rounded-xl bg-wash">
-                    <img
-                      src={img.src}
-                      srcSet={img.srcSet}
-                      sizes="(min-width: 768px) 48vw, 100vw"
-                      width={img.width}
-                      height={img.height}
-                      alt={item.photoAlt ?? item.name}
-                      loading="lazy"
-                      className="aspect-[3/2] w-full object-cover"
-                    />
-                  </div>
-                  <div className="mt-5 flex flex-1 flex-col">
-                    {batch && (
-                      <div className="mb-4 flex items-center justify-between gap-4">
-                        <img
-                          src={batch.logo}
-                          alt={`${batch.district} logo`}
-                          width={batch.logoWidth}
-                          height={batch.logoHeight}
-                          loading="lazy"
-                          className="logo-mark"
-                        />
-                        <span className="text-sm font-medium text-muted">
-                          {batch.status} in {batch.date}
-                        </span>
-                      </div>
-                    )}
-                    <p className="font-mono text-sm font-medium text-teal-mid">
-                      {item.district} &middot; {item.count} units
-                    </p>
-                    <h4 className="mt-2 font-display text-2xl font-bold leading-snug text-heading">
-                      {item.name}
-                    </h4>
-                    <p className="mt-2 text-sm leading-relaxed text-ink">
-                      {item.specs.join(' · ')}
-                    </p>
-                    {chargerSummaryById[item.id] && (
-                      <p className="mt-4 border-t border-line pt-4 text-sm font-medium text-heading">
-                        {chargerSummaryById[item.id]}
+                  <article key={item.id} className="flex flex-col">
+                    <div className="overflow-hidden rounded-2xl bg-wash">
+                      <img
+                        src={img.src}
+                        srcSet={img.srcSet}
+                        sizes="(min-width: 768px) 48vw, 100vw"
+                        width={img.width}
+                        height={img.height}
+                        alt={item.photoAlt ?? item.name}
+                        loading="lazy"
+                        className="aspect-[3/2] w-full object-cover"
+                      />
+                    </div>
+                    <div className="mt-5 flex flex-1 flex-col">
+                      {batch && (
+                        <div className="mb-4 flex items-center justify-between gap-4">
+                          <img
+                            src={batch.logo}
+                            alt={`${batch.district} logo`}
+                            width={batch.logoWidth}
+                            height={batch.logoHeight}
+                            loading="lazy"
+                            className="logo-mark"
+                          />
+                          <span className="text-sm font-medium text-muted">
+                            {batch.status} in {batch.date}
+                          </span>
+                        </div>
+                      )}
+                      <p className="text-sm font-semibold text-seafoam-text">
+                        {item.district} &middot; {item.count} units
                       </p>
-                    )}
-                  </div>
-                </article>
+                      <h4 className="mt-1.5 font-display text-2xl font-bold leading-snug text-heading">
+                        {item.name}
+                      </h4>
+                      <p className="mt-2 text-sm leading-relaxed text-ink">
+                        {item.specs.join(' · ')}
+                      </p>
+                      {chargerSummaryById[item.id] && (
+                        <p className="mt-4 border-t border-line pt-4 text-sm font-medium text-heading">
+                          {chargerSummaryById[item.id]}
+                        </p>
+                      )}
+                    </div>
+                  </article>
                 )
               })}
             </div>
@@ -164,9 +160,6 @@ export default function WorkPage() {
               resale value, or {formatUsd(inventoryTotals.retailValue)} retail replacement (not an
               appraisal).
             </p>
-            <Link href="/updates/klein-isd-pickup" className="link-more mt-3">
-              Read the Klein ISD pickup story
-            </Link>
           </div>
 
           <BenchInspector />
@@ -177,7 +170,7 @@ export default function WorkPage() {
         <div className="container-page">
           <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-12">
             <div>
-              <h2 className="font-display text-3xl font-extrabold leading-[1.08] tracking-[-0.02em] text-heading sm:text-4xl">
+              <h2 className="font-display text-3xl font-bold leading-[1.08] tracking-[-0.025em] text-heading sm:text-4xl">
                 Student workshop curriculum
               </h2>
               <p className="mt-4 max-w-xl text-base leading-relaxed text-ink sm:text-[17px]">
@@ -186,18 +179,15 @@ export default function WorkPage() {
                 sensors, and basic code, and wrap up with a 90-minute Demo Day. Open the guide below
                 to browse online or save a clean PDF handout for class.
               </p>
-              <div className="mt-7 flex flex-wrap gap-3">
+              <div className="mt-7">
                 <Link href="/workshop-guide" className="btn-primary">
                   <FileText size={16} aria-hidden="true" />
-                  Open workshop guide (print / PDF)
-                </Link>
-                <Link href="/action#volunteer" className="btn-secondary">
-                  Volunteer as a mentor
+                  Open printable workshop guide
                 </Link>
               </div>
             </div>
 
-            <div className="overflow-hidden rounded-xl bg-canvas">
+            <div className="overflow-hidden rounded-2xl bg-canvas">
               <img
                 src={workshopImg.src}
                 srcSet={workshopImg.srcSet}

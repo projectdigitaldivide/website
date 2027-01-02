@@ -21,7 +21,7 @@ export default function WorkshopGuidePage() {
               <ArrowLeft size={15} aria-hidden="true" />
               Back to Our Work
             </Link>
-            <h1 className="mt-3 font-display text-3xl font-extrabold leading-[1.06] tracking-[-0.025em] text-heading sm:text-5xl">
+            <h1 className="mt-3 font-display text-3xl font-bold leading-[1.06] tracking-[-0.025em] text-heading sm:text-5xl">
               Arduino Workshop Guide
             </h1>
             <p className="mt-3 max-w-2xl text-base leading-relaxed text-ink sm:text-lg">

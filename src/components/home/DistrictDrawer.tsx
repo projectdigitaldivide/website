@@ -26,19 +26,19 @@ export default function DistrictDrawer() {
   const prefersReduced = useReducedMotion()
 
   return (
-    <div className="mt-5 border-t border-white/15 pt-4">
+    <div className="mt-6 border-t border-white/15 pt-4">
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
         aria-expanded={open}
         aria-controls="district-qa-panel"
-        className="inline-flex min-h-[44px] items-center gap-2 text-base font-semibold text-white transition-colors hover:text-petrol-tint"
+        className="inline-flex min-h-[44px] items-center gap-2 text-base font-semibold text-white transition-colors hover:text-band-accent"
       >
         <span>Work at a school district?</span>
         <ChevronDown
           size={18}
           aria-hidden="true"
-          className={`text-petrol-tint transition-transform duration-200 ${open ? 'rotate-180' : ''}`}
+          className={`text-band-accent transition-transform duration-200 ${open ? 'rotate-180' : ''}`}
         />
       </button>
 
@@ -52,17 +52,17 @@ export default function DistrictDrawer() {
             transition={prefersReduced ? { duration: 0.12 } : SPRING_TACTILE}
             className="overflow-hidden"
           >
-            <div className="mt-3 space-y-4 rounded-xl border border-white/15 bg-petrol-hover p-5 sm:p-6">
+            <div className="mt-3 space-y-4 rounded-xl border border-white/12 bg-band-surface p-5 sm:p-6">
               {items.map((item) => (
                 <div key={item.q}>
                   <p className="text-base font-semibold text-white">{item.q}</p>
-                  <p className="mt-1 text-base leading-relaxed text-white/90">{item.a}</p>
+                  <p className="mt-1 text-base leading-relaxed text-band-muted">{item.a}</p>
                 </div>
               ))}
-              <div className="border-t border-white/15 pt-3">
+              <div className="border-t border-white/12 pt-3">
                 <Link
                   href="/action#donate"
-                  className="inline-flex min-h-[44px] items-center font-semibold text-white underline decoration-petrol-tint decoration-2 underline-offset-4 transition-colors hover:decoration-white"
+                  className="inline-flex min-h-[44px] items-center font-semibold text-white underline decoration-band-accent decoration-2 underline-offset-4 transition-colors hover:decoration-white"
                 >
                   Offer retired laptops
                 </Link>
