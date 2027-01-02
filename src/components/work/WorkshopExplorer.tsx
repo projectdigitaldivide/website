@@ -59,7 +59,7 @@ function CodeBlock({ code }: { code: CodeSnippet }) {
         </button>
       </figcaption>
       <div className="overflow-x-auto p-4">
-        <pre className="font-mono text-[13px] leading-relaxed">
+        <pre className="font-mono text-sm leading-relaxed">
           <code>{code.source}</code>
         </pre>
       </div>
