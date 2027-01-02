@@ -9,6 +9,11 @@ Part of [HANDOFF.md](../../HANDOFF.md).
    - Enlarged the skip link to a `44px`-tall target when focused (`src/app/layout.tsx`).
    - Closed the mobile menu on taps of the logo or a nav link for the current page, where the pathname does not change (`src/components/Navbar.tsx`). Escape, focus return, and cross-route link clicks already worked.
    - Updated `HANDOFF.md`, Chapters 2–4, and `public/photos/README.md` to match the assets and behavior on `main` (brand marks, favicon, OG image, WebP derivatives, and the album photos used in `winter-break-build-session.md`).
+2. **Editorial scale-contrast pass & `/review` polish (`Option 2`):**
+   - Rebuilt Home (`src/app/page.tsx`) to eliminate six consecutive 50/50 split sections: 3-line hero with `Request a laptop` + `Donate parts`, full-width `200 / 2 / $0` proof strip (with `"0 placed with students yet"` stated once on the page), centered `"Why this matters"` prose, quiet centered Heather Brown pull quote band, 4-step horizontal `BenchPipeline` strip above a `joseph-with-stacks.jpg` / `bench-joshua.jpg` diptych, clean 3-column planned-routes row, tightened `#1E4959` `PartsCalculator` (duplicate unit-cost line removed; hosts `DistrictDrawer`), and compact horizontal Latest update strip (fixed `640px–767px` grid wrapping).
+   - Merged the duplicate `"What we collected"` and `"Where it came from"` district grids on `/work` into one unified showcase with logos, dates, specs, chargers, estimate footnote, and Klein ISD story link; switched district mono label to `text-teal-mid`.
+   - Unified photo/card corners to `rounded-xl` (`page.tsx`, `updates/page.tsx`), fixed inline `HCB.` spacing in `Footer.tsx` and `ActionHub.tsx` (`whitespace-nowrap`), collapsed the unused `tone` prop in `DistrictDrawer.tsx`, and removed no-op `FadeUp` wrappers from `page.tsx`, `work/page.tsx`, and `updates/page.tsx`.
+   - Fixed focus-ring contrast on dark surfaces via scoped `--focus` overrides (`PartsCalculator` petrol band + inset card, `Footer`), removed `opacity-45` from zero-value calculator outputs (fixing `2.13:1` / `2.41:1` contrast failures), replaced hardcoded `text-slate-100/90` with `text-white/90`, added digit-only clamping (`<= 10000`) to `handleAmountChange`, and removed the silent `$5` fallback so cleared/`0` input links to bare `donate.hcbUrl` (`Donate via HCB`).
 
 ## Latest work (January 1, 2027)
 
@@ -55,13 +60,13 @@ Part of [HANDOFF.md](../../HANDOFF.md).
 - Browser check (Playwright, production `next start`):
   - `/workshop-guide` at `1280px`: smallest visible text `14px`, code blocks `14px`, one `h1` with no skipped heading levels, focused skip link `136 × 44px`.
   - At `390px`: `/workshop-guide` has no horizontal overflow and `14px` code text; the mobile menu closes after tapping the current-page nav link (`Our work` on `/work`) and after tapping the logo on `/`.
+  - Option 2 & `/review` pass (`1440`, `1280`, `768`, `640`, `375`, `320 px`, light & dark): zero console/page/network errors, zero overflow across `/`, `/work`, `/updates`, and `/action`, zero `< 14 px` text, `>= 44 px` tap targets (`HCB.` at `47 px` height with tight kerning before the period), zero skipped heading levels, zero contrast failures on Home (incl. `$5` zero-value calculator outputs in light & dark), focus-ring contrast verified at `8.01–12.29:1` across petrol links/drawer, `#hcb-amount`, and footer `HCB` link, `PartsCalculator` edge cases verified (empty → bare HCB URL / `Donate via HCB`, `20000` → clamped `10000`, `3` → `?amount=300`), and keyboard tab order through `PartsCalculator` + `DistrictDrawer` verified.
 - The January 1 Playwright pass missed the `13px` code text and the unfocused skip link; both are fixed and rechecked above.
 
 ## Checks run (January 1, 2027)
 
 - `npm run typecheck && npm run build`: **passed** (0 errors, 18/18 static routes built, including `/privacy` and `/updates/winter-break-build-session`).
 - Static grep audits: `0` `text-xs`, `0` hardcoded bracket hexes (`[#...]`), `0` `mode="wait"`, `0` `ArrowRight` in `src/app/`.
-- Live Playwright audit (`1440`, `1280`, `390`, `320 px`, light, dark, and `@media print`): zero overflow, zero `< 14 px` text, `>= 44 px` tap targets (including `HCB.` at `47 px` height with zero gap before the period), zero skipped heading levels, zero SSR `opacity: 0`, zero console errors, all 8 print-mode week panels visible with site chrome hidden, and all interactive flows passed (`ActionHub` hash/Footer/Back/keyboard, `DistrictDrawer`, `TeamGrid` baby photos, `ContactForm` validation, mobile `Escape`, `PartsCalculator` live ticks).
 - Live production verification on `https://www.projectdigitaldivide.org`: `200` on `/`, `/privacy`, `/updates/winter-break-build-session`; `308` redirects on `/numbers` and `/donate`; `404` on `/hardware`; `POST /api/submit` honeypot returns `{"ok":true}`.
 
 ## Open items
@@ -80,12 +85,12 @@ tsconfig.json                 TypeScript strict config with @/* alias
 src/app/
   layout.tsx                  Fonts (Plus Jakarta Sans, Inter, JetBrains Mono), metadata, OG/favicon, JSON-LD, theme script
   globals.css                 Tokens (#1E4959, #EEF4F6, #2A7286, dark inset overrides), hairlines, prefers-contrast, prose, print rules
-  page.tsx                    Home (hero, Why this matters + Heather Brown quote, Where things stand + DistrictDrawer, BenchPipeline, 3 routes, PartsCalculator, Latest update)
+  page.tsx                    Home (hero, 200/2/$0 proof strip, Why this matters, Heather Brown quote, BenchPipeline, 3 routes, PartsCalculator + DistrictDrawer, Latest update strip)
   not-found.tsx               HTTP 404 page
   privacy/page.tsx            Plain-language privacy summary
   sitemap.ts / robots.ts      Dynamic sitemap (12 URLs) & robots.txt
   api/submit/route.ts         Resend contact + volunteer POST handler
-  work/page.tsx               Operational numbers, 2 district sections, BenchInspector, workshop summary
+  work/page.tsx               Operational numbers, unified district showcase, BenchInspector, workshop summary
   workshop-guide/page.tsx     Printable 8-week Arduino workshop guide
   updates/page.tsx            Updates list (featured + hairline-divided horizontal list)
   updates/[slug]/page.tsx     SSG article renderer (with 2-column trailing photo grid)

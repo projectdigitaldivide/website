@@ -22,10 +22,10 @@ The December 29–30, 2026 Next.js 15 rebuild and visual overhaul unified every 
 - **Motion & interaction (`src/components/MotionPrimitives.tsx`):**
   - Zero-overshoot critically damped spring: `SPRING_TACTILE = { type: 'spring', bounce: 0, duration: 0.35 }`.
   - Wrapped globally in `<MotionConfig reducedMotion="user">` (`src/components/Providers.tsx`). When `prefers-reduced-motion: reduce` is active, animations degrade to fast opacity-only fades; `@media (prefers-reduced-transparency: reduce)` disables header blur.
-  - Interactive controls maintain `min-height: 44px` everywhere (including the focused skip link, inline `HCB`, and `privacy note` links via vertical padding / `::after` hit area), visible text stays at `14px` or larger (including workshop code blocks), and focus-visible outlines use `3px solid var(--focus)`.
+  - Interactive controls maintain `min-height: 44px` everywhere (including the focused skip link, inline `HCB.` links wrapped in `whitespace-nowrap` with zero kerning gap before the period, and `privacy note` links via vertical padding / `::after` hit area), visible text stays at `14px` or larger (including workshop code blocks), and focus-visible outlines use `3px solid var(--focus)` with scoped `--focus` overrides on dark bands (`[--focus:var(--petrol-tint)]` on `PartsCalculator`, `[--focus:var(--accent)]` on its inset card, and `[--focus:var(--band-accent)]` on `Footer`).
 - **Home visual rhythm & constraints:**
-  - Zero stickers, zero dot-grid textures, zero rotated photo frames.
-  - Zero repeated photos on Home (`alvin-pickup-loading.jpg`, `joseph-with-stacks.jpg`, `bench-joshua.jpg`, `michelle-holding-laptops.jpg`, `christmas-tree-team-front.jpg`).
+  - Zero stickers, zero dot-grid textures, zero rotated photo frames, and consistent `rounded-xl` corners on photos/cards (`rounded-md` on buttons/controls).
+  - Zero repeated photos on Home (`alvin-pickup-loading.jpg`, `joseph-with-stacks.jpg`, `bench-joshua.jpg`, `christmas-tree-team-front.jpg`).
   - Zero visible photo captions anywhere (`<figcaption>` is used only for quote attribution and code headers in `WorkshopExplorer`).
   - Arduino teaser removed from Home; full 8-week curriculum lives on `/workshop-guide` (linked from `/work#workshop`) with `@media print` paper handout styling.
 
