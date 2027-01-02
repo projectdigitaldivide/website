@@ -53,8 +53,8 @@ export const inventoryCards: InventoryCard[] = [
     specs: ['Intel Pentium Silver', '4 GB RAM', '128 GB SSD'],
     used: { value: 4000 },
     retail: { value: 14000 },
-    photo: '/photos/laptop-stacks.jpg',
-    photoAlt: 'Stacks of Dell Latitude 3130 laptops on the floor with one open and booting',
+    photo: '/photos/michelle-holding-laptops.jpg',
+    photoAlt: 'Michelle holding two cleaned Dell Latitude 3130 laptops, with more stacked on a table behind her',
   },
   {
     id: 'lenovo-500e',
@@ -84,10 +84,16 @@ export const inventoryCards: InventoryCard[] = [
 
 export const bench: BenchInfo = {
   machine: 'Dell Latitude 3130',
-  specs: ['Intel Pentium Silver', '4 GB single-channel RAM', '128 GB SSD'],
-  checks: ['Cold boot time', 'Memory with eight open browser tabs', 'Wi-Fi', 'Trackpad', 'Audio'],
+  specs: ['Intel Pentium Silver', '4 GB RAM', '128 GB SSD'],
+  checks: [
+    'Starts up quickly',
+    'Handles eight browser tabs smoothly',
+    'Wi-Fi connects reliably',
+    'Keyboard and trackpad',
+    'Speakers and headphone jack',
+  ],
   operatingSystems: ['Lubuntu', 'Linux Mint Xfce', 'ChromeOS Flex', 'Raspberry Pi Desktop'],
-  note: 'About one in five machines needs a minor part swapped. The rest need software.',
+  note: 'About one in five needs a small part swapped. The rest just need a clean OS.',
 }
 
 export const batches: Batch[] = [

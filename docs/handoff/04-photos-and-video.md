@@ -4,13 +4,12 @@ Part of [HANDOFF.md](../../HANDOFF.md).
 
 All original photos in `public/` remain untouched alongside responsive WebP derivatives in `public/optimized/` (`640w`/`1200w`, mapped in `src/lib/images.ts`). Brand and social assets sit at the root of `public/`: transparent origami hummingbird cutouts `brand-mark-light.webp` and `brand-mark-dark.webp` (266×240, used by `BrandMark`, replacing the legacy `brand-light.webp`/`brand-dark.webp` square boxes), `favicon.webp` and `favicon.png` (48×48, linked from `src/app/layout.tsx`), and `og-image.jpg` (1200×630, Open Graph and Twitter share image):
 
-- **Home (5 unique photos, zero repeats):**
-  - Hero: `/photos/alvin-pickup-loading.jpg`
-  - Why this matters: `/photos/michelle-holding-laptops.jpg`
-  - `BenchPipeline`: `/photos/joseph-with-stacks.jpg`, `/bench-joshua.jpg`
+- **Home (7 unique photos, zero repeats):**
+  - Hero diptych: `/photos/alvin-pickup-loading.jpg`, `/news/klein-pickup-3.jpg`
+  - `BenchPipeline` (interactive 4-stage tabs): `/photos/alvin-pickup-trunk.jpg`, `/photos/joseph-with-stacks.jpg`, `/photos/joshua-couch-laptops.jpg`, `/bench-joshua.jpg`
   - Latest update: `/photos/christmas-tree-team-front.jpg` (from `winter-break-build-session.md`)
 - **Our Work (`/work`):**
-  - Inventory model row: `/photos/laptop-stacks.jpg`, `/news/klein-pickup-3.jpg`
+  - Inventory model row: `/photos/michelle-holding-laptops.jpg`, `/news/klein-pickup-3.jpg`
   - Batch rows: `/photos/alvin-pickup-loading.jpg`, `/news/klein-pickup-2.jpg`
   - Workshop summary: `/photos/joshua-working-laptop.jpg`
 - **Workshop Guide (`/workshop-guide`):**

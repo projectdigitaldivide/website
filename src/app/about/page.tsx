@@ -6,7 +6,6 @@ import { photos } from '@/data/photos'
 import { site } from '@/data/site'
 import { getOptimizedImage } from '@/lib/images'
 import TeamGrid from '@/components/about/TeamGrid'
-import { FadeUp } from '@/components/MotionPrimitives'
 
 export const metadata: Metadata = {
   title: 'About',
@@ -62,11 +61,9 @@ export default function AboutPage() {
 
       <section className="bg-canvas py-14 sm:py-18">
         <div className="container-page">
-          <FadeUp>
-            <h2 className="font-display text-3xl font-bold leading-[1.08] tracking-[-0.025em] text-heading sm:text-4xl">
-              Outreach &amp; volunteers
-            </h2>
-          </FadeUp>
+          <h2 className="font-display text-3xl font-bold leading-[1.08] tracking-[-0.025em] text-heading sm:text-4xl">
+            Outreach &amp; volunteers
+          </h2>
           <div className="mt-8 grid gap-10 md:grid-cols-2">
             {contributors.map((person) => {
               const personImg = person.photo ? getOptimizedImage(person.photo) : null
@@ -103,14 +100,12 @@ export default function AboutPage() {
 
       <section className="bg-wash py-14 sm:py-18">
         <div className="container-page">
-          <FadeUp>
-            <h2 className="font-display text-3xl font-bold leading-[1.08] tracking-[-0.025em] text-heading sm:text-4xl">
-              Districts &amp; sponsors
-            </h2>
-            <p className="mt-2.5 max-w-xl text-base leading-relaxed text-ink sm:text-lg">
-              Two districts have donated laptops so far.
-            </p>
-          </FadeUp>
+          <h2 className="font-display text-3xl font-bold leading-[1.08] tracking-[-0.025em] text-heading sm:text-4xl">
+            Districts &amp; sponsors
+          </h2>
+          <p className="mt-2.5 max-w-xl text-base leading-relaxed text-ink sm:text-lg">
+            Two districts have donated laptops so far.
+          </p>
 
           <div className="mt-8 grid gap-10 sm:grid-cols-2">
             {partners.map((partner) => (
@@ -152,11 +147,9 @@ export default function AboutPage() {
       <section className="bg-canvas py-14 sm:py-20">
         <div className="container-page">
           <div className="max-w-4xl">
-            <FadeUp>
-              <h2 className="font-display text-3xl font-bold leading-[1.08] tracking-[-0.025em] text-heading sm:text-4xl">
-                What school staff say
-              </h2>
-            </FadeUp>
+            <h2 className="font-display text-3xl font-bold leading-[1.08] tracking-[-0.025em] text-heading sm:text-4xl">
+              What school staff say
+            </h2>
 
             <div className="mt-10 space-y-10">
               {aboutTestimonials.map((item) => (

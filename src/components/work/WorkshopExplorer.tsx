@@ -123,7 +123,6 @@ function PrintHandoutSheet({ track, weeks }: { track: TrackLength; weeks: WeekIt
 
   return (
     <div className="print-sheet hidden print:block">
-      {/* Page 1: Cover, Safety Rules & Track At-a-Glance */}
       <section className="print-page">
         <div
           className="rounded-2xl px-6 py-5 text-white"
@@ -150,9 +149,9 @@ function PrintHandoutSheet({ track, weeks }: { track: TrackLength; weeks: WeekIt
             </span>
           </div>
 
-          <h1 className="mt-4 font-display text-[26pt] font-bold leading-[1.06] tracking-[-0.03em] text-white">
+          <p className="mt-4 font-display text-[26pt] font-bold leading-[1.06] tracking-[-0.03em] text-white">
             Arduino Workshop Guide
-          </h1>
+          </p>
           <p className="mt-1.5 max-w-[46ch] text-[11.2pt] leading-relaxed text-[#E4F6F2]">
             {summary.summary} Designed for student pairs sharing one Arduino Uno kit.
           </p>
@@ -222,7 +221,6 @@ function PrintHandoutSheet({ track, weeks }: { track: TrackLength; weeks: WeekIt
         </p>
       </section>
 
-      {/* Pages 2..N: Exactly 1 compact colorful handout page per week */}
       {weeks.map((week) => {
         const total = week.agenda.reduce((s, a) => s + a.minutes, 0)
         return (
@@ -256,7 +254,6 @@ function PrintHandoutSheet({ track, weeks }: { track: TrackLength; weeks: WeekIt
             </p>
 
             <div className="mt-4 grid grid-cols-[0.36fr_0.64fr] items-start gap-4">
-              {/* Left Column */}
               <div className="space-y-3.5">
                 <div
                   className="print-avoid-break rounded-xl px-4 py-3.5"
@@ -328,7 +325,6 @@ function PrintHandoutSheet({ track, weeks }: { track: TrackLength; weeks: WeekIt
                 </div>
               </div>
 
-              {/* Right Column */}
               <div className="space-y-3.5">
                 {week.steps.length > 0 && (
                   <div className="space-y-2.5">
@@ -575,7 +571,7 @@ export default function WorkshopExplorer() {
             id={`week-panel-${current.slug}`}
             role="tabpanel"
             aria-labelledby={`week-tab-${current.slug}`}
-            className="min-w-0 space-y-8 rounded-2xl bg-surface p-6 shadow-sm sm:p-8 lg:p-10"
+            className="min-w-0 space-y-8 rounded-2xl border border-line-soft bg-surface p-6 sm:p-8 lg:p-10"
           >
             <header className="space-y-2">
               <div className="flex flex-wrap items-center gap-3 text-sm font-semibold tabular-nums text-seafoam-text">

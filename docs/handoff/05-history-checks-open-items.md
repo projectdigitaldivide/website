@@ -4,7 +4,12 @@ Part of [HANDOFF.md](../../HANDOFF.md).
 
 ## Latest work (January 2, 2027)
 
-1. **Humanizer, `/review` de-AI pass, color workshop PDF, and streamlined `/action`:**
+1. **`/design` + `/review` final polish pass:**
+   - De-jargoned `src/data/inventory.ts` and `BenchInspector.tsx` OS testing notes and hardware checks into plain student voice; removed the `<Laptop />` eyebrow and `border-t`/`border-l` dividers, aligned headings to `H1 -> H2 -> H3`, and wrapped the checklist in a soft `bg-wash` panel.
+   - Upgraded `BenchPipeline.tsx` into an interactive 4-stage photo walkthrough (`alvin-pickup-trunk.jpg`, `joseph-with-stacks.jpg`, `joshua-couch-laptops.jpg`, `bench-joshua.jpg`) with keyboard roving-tab support and reduced-motion respect.
+   - Refined Home (`src/app/page.tsx`): 3-line masthead hero with matched-daylight SUV trunk diptych (`alvin-pickup-loading.jpg` + `klein-pickup-3.jpg`), tighter `"Why this matters"` copy with bolder factual anchor, removed clipped watermark behind Heather Brown's quote, and replaced the 3-column routes row with an asymmetric 1+2 composition (`justify-center` on the featured workshop card).
+   - Swapped the Dell card photo on `/work` from `laptop-stacks.jpg` to `michelle-holding-laptops.jpg`, added clean seafoam bullet dots under `Request a laptop` in `ActionHub.tsx`, deleted unused `PrintGuideButton.tsx` and dead `FadeUp`/`StaggerGroup`/`StaggerItem` wrappers in `MotionPrimitives.tsx` (unwrapped in `about/page.tsx`), removed 7 narration comments, and fixed the duplicate `<h1>` inside `WorkshopExplorer.tsx`'s print cover.
+2. **Humanizer, `/review` de-AI pass, color workshop PDF, and streamlined `/action` (`803d253`):**
    - Tightened copy across Home, About, `team.ts`, `curriculum.ts`, and update posts using `/humanizer`.
    - Removed the `200 / 2 / $0` and 5-column stat grids, numbered `1–4` hairline lists, quote accent bars, and divider lines across Home, `/work`, `/about`, and `PartsCalculator`.
    - Lifted light and dark palette saturation (`#1D5B79` maritime slate, `#2EBFA9` seafoam, `#E4F6F2` tint, `#152834` / `#111E26` dark bands; WCAG AA/AAA `4.66–15.78:1`) and bumped prose/detail text to `16px–17px`.
@@ -114,7 +119,7 @@ src/components/
   MotionPrimitives.tsx        SPRING_TACTILE, no-JS-safe FadeUp/Stagger wrappers
   ContactForm.tsx, VolunteerForm.tsx
   home/BenchPipeline.tsx, home/DistrictDrawer.tsx, home/PartsCalculator.tsx
-  work/BenchInspector.tsx, work/WorkshopExplorer.tsx, work/PrintGuideButton.tsx, work/CurriculumIcons.tsx
+  work/BenchInspector.tsx, work/WorkshopExplorer.tsx, work/CurriculumIcons.tsx
   about/TeamGrid.tsx, about/VideoFeature.tsx
   action/ActionHub.tsx
 src/data/                     site.ts, inventory.ts, team.ts, contributors.ts, testimonials.ts, photos.ts, curriculum.ts

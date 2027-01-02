@@ -47,7 +47,6 @@ export default function ActionHub() {
 
   return (
     <div>
-      {/* 1. Donate */}
       <section id="donate" className="scroll-mt-20 bg-canvas py-12 sm:py-16">
         <div className="container-page">
           <div className="max-w-2xl">
@@ -123,7 +122,6 @@ export default function ActionHub() {
         </div>
       </section>
 
-      {/* 2. Volunteer */}
       <section id="volunteer" className="scroll-mt-20 bg-tint py-14 sm:py-20">
         <div className="container-page">
           <div className="grid gap-10 lg:grid-cols-[0.88fr_1.12fr] lg:items-start lg:gap-14">
@@ -169,7 +167,6 @@ export default function ActionHub() {
         </div>
       </section>
 
-      {/* 3. Request a laptop / Contact (single unified form at the end) */}
       <section id="request" className="scroll-mt-20 bg-canvas py-14 sm:py-20">
         <div id="contact-note" className="sr-only" aria-hidden="true" />
         <div className="container-page">
@@ -185,9 +182,18 @@ export default function ActionHub() {
               </p>
 
               <ul className="mt-6 space-y-3 text-base leading-[1.68] text-ink">
-                <li>We reply to the email address you share here.</li>
-                <li>Tell us the student&apos;s school and what they need a computer for. Leave student names out for now.</li>
-                <li>You can also use this same form to offer retired laptops or ask a general question.</li>
+                <li className="flex items-start gap-3">
+                  <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-seafoam" aria-hidden="true" />
+                  <span>We reply to the email address you share here.</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-seafoam" aria-hidden="true" />
+                  <span>Tell us the student&apos;s school and what they need a computer for. Leave student names out for now.</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-seafoam" aria-hidden="true" />
+                  <span>You can also use this same form to offer retired laptops or ask a general question.</span>
+                </li>
               </ul>
 
               <p className="mt-7 text-base leading-relaxed text-ink">

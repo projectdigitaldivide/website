@@ -7,115 +7,93 @@ import { getAllPosts, formatPostDate } from '@/lib/posts'
 import BenchPipeline from '@/components/home/BenchPipeline'
 import PartsCalculator from '@/components/home/PartsCalculator'
 
-const plannedRoutes = [
-  {
-    title: 'Build It, Keep It workshops',
-    detail:
-      'Three-hour weekend workshops where students open the case, install the drive, and set up their own operating system with our help before taking the laptop home.',
-  },
-  {
-    title: 'Counselor referrals',
-    detail:
-      'School counselors match finished laptops directly with students who need a reliable computer for schoolwork.',
-  },
-  {
-    title: 'Two-week lending',
-    detail:
-      'Laptops rotate through a local library or community center on two-week loans for families who need short-term access.',
-  },
-]
-
 export default function HomePage() {
   const latestPost = getAllPosts()[0]
   const quote = aboutTestimonials[0]
   const heroImg = getOptimizedImage(photos.alvinLoading.src)
-  const storyImg = getOptimizedImage(photos.michelleLaptops.src)
+  const heroSideImg = getOptimizedImage(photos.kleinTrunk.src)
   const latestImg = latestPost ? getOptimizedImage(latestPost.image) : null
 
   return (
     <>
-      <section className="overflow-x-clip bg-canvas">
-        <div className="container-page pt-10 pb-14 sm:pt-14 sm:pb-20 lg:pt-16 lg:pb-24">
-          <div className="grid gap-10 lg:grid-cols-[0.96fr_1.04fr] lg:items-center lg:gap-14">
-            <div>
-              <h1 className="max-w-[18ch] font-display text-[clamp(2.35rem,4.4vw,3.75rem)] font-bold leading-[1.04] tracking-[-0.03em] text-heading">
-                Getting retired school laptops ready for Houston students.
-              </h1>
+      <section className="overflow-x-clip bg-gradient-to-b from-tint/50 to-canvas">
+        <div className="container-page pt-10 pb-14 sm:pt-14 sm:pb-20 lg:pt-16 lg:pb-22">
+          <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-end lg:gap-12">
+            <h1 className="max-w-[19ch] font-display text-[clamp(2.35rem,4.5vw,3.85rem)] font-bold leading-[1.03] tracking-[-0.035em] text-heading">
+              Getting retired school laptops ready for Houston students.
+            </h1>
 
-              <p className="mt-5 max-w-[46ch] text-[17px] leading-[1.68] text-ink sm:text-[18px]">
-                Three Pearland high schoolers picking up retired laptops from local school
-                districts, testing every machine on our bench, and preparing them for students at no
-                cost to families.
+            <div className="lg:pb-1.5">
+              <p className="max-w-[38ch] text-[17px] leading-[1.62] text-ink sm:text-[18px]">
+                High schoolers in Pearland turning retired district laptops into free, ready-to-use
+                computers for students.
               </p>
-
-              <div className="mt-8">
+              <div className="mt-6">
                 <Link href="/action#request" className="btn-primary w-full sm:w-auto">
                   Request a laptop
                 </Link>
               </div>
             </div>
+          </div>
 
-            <div className="w-full">
-              <div className="overflow-hidden rounded-2xl bg-wash">
-                <img
-                  src={heroImg.src}
-                  srcSet={heroImg.srcSet}
-                  sizes="(min-width: 1024px) 50vw, 100vw"
-                  width={heroImg.width}
-                  height={heroImg.height}
-                  alt={photos.alvinLoading.alt}
-                  fetchPriority="high"
-                  className="aspect-[4/3] w-full object-cover sm:aspect-[3/2]"
-                />
-              </div>
+          <div className="mt-10 grid gap-4 sm:grid-cols-[1.45fr_0.55fr] sm:gap-5">
+            <div className="overflow-hidden rounded-2xl bg-wash">
+              <img
+                src={heroImg.src}
+                srcSet={heroImg.srcSet}
+                sizes="(min-width: 640px) 70vw, 100vw"
+                width={heroImg.width}
+                height={heroImg.height}
+                alt={photos.alvinLoading.alt}
+                fetchPriority="high"
+                className="aspect-[3/2] w-full object-cover sm:aspect-auto sm:h-[26rem] lg:h-[30rem]"
+              />
+            </div>
+
+            <div className="hidden overflow-hidden rounded-2xl bg-wash sm:block">
+              <img
+                src={heroSideImg.src}
+                srcSet={heroSideImg.srcSet}
+                sizes="28vw"
+                width={heroSideImg.width}
+                height={heroSideImg.height}
+                alt={photos.kleinTrunk.alt}
+                fetchPriority="high"
+                className="h-[26rem] w-full object-cover object-center lg:h-[30rem]"
+              />
             </div>
           </div>
         </div>
       </section>
 
-      <section className="bg-tint py-16 sm:py-24">
+      <section className="bg-tint py-16 sm:py-22">
         <div className="container-page">
-          <div className="grid gap-10 lg:grid-cols-[1.02fr_0.98fr] lg:items-center lg:gap-14">
-            <div className="overflow-hidden rounded-2xl bg-canvas">
-              <img
-                src={storyImg.src}
-                srcSet={storyImg.srcSet}
-                sizes="(min-width: 1024px) 48vw, 100vw"
-                width={storyImg.width}
-                height={storyImg.height}
-                alt={photos.michelleLaptops.alt}
-                loading="lazy"
-                className="aspect-[4/3] w-full object-cover object-top"
-              />
-            </div>
-
+          <div className="grid gap-8 lg:grid-cols-[0.82fr_1.18fr] lg:items-start lg:gap-14">
             <div>
               <h2 className="font-display text-3xl font-bold leading-[1.08] text-heading sm:text-4xl">
                 Why this matters
               </h2>
-              <div className="mt-6 max-w-[54ch] space-y-5 text-base leading-[1.72] text-ink sm:text-[17px]">
-                <p>
-                  School districts retire working laptops every three to five years when their
-                  refresh cycle ends. A few miles away, students without a computer at home are
-                  writing essays, turning in homework, and studying for tests on a parent&apos;s
-                  phone.
-                </p>
-                <p>
-                  Missing basic hardware locks students out of the same practice and testing tools
-                  their classmates take for granted. People start making unfair assumptions about
-                  what those students can do, when they just don&apos;t have a computer on the desk.
-                </p>
-                <p className="font-medium text-heading">
-                  So far, Alvin ISD and Klein ISD have donated 200 laptops and 200 chargers. Our
-                  first batch is on the bench now, and zero laptops have gone out to students yet.
-                </p>
-              </div>
+              <p className="mt-4 max-w-md font-display text-xl font-semibold leading-[1.35] text-heading sm:text-[1.35rem]">
+                Alvin ISD and Klein ISD have donated 200 laptops and 200 chargers so far. Our first
+                batch is on the bench now, with zero placed yet.
+              </p>
+            </div>
+
+            <div className="max-w-[54ch] space-y-4 text-[17px] leading-[1.7] text-ink sm:text-[18px] lg:pt-1">
+              <p>
+                School districts retire working laptops every few years. A few miles away, students
+                are writing essays and studying for tests on a parent&apos;s phone.
+              </p>
+              <p>
+                Without a real computer on the desk, students get locked out of the same practice
+                and testing tools their classmates take for granted.
+              </p>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="bg-canvas py-16 sm:py-24">
+      <section className="bg-canvas py-16 sm:py-22">
         <div className="container-page">
           <BenchPipeline />
         </div>
@@ -137,26 +115,47 @@ export default function HomePage() {
         </section>
       )}
 
-      <section className="bg-canvas py-16 sm:py-24">
+      <section className="bg-canvas py-16 sm:py-22">
         <div className="container-page">
           <div className="max-w-xl">
             <h2 className="font-display text-3xl font-bold leading-[1.08] text-heading sm:text-4xl">
               How laptops will reach students
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-ink sm:text-[17px]">
-              Three ways we&apos;ll get finished laptops to students after bench checks.
+            <p className="mt-2.5 text-base leading-relaxed text-ink sm:text-[17px]">
+              Three ways we plan to get finished laptops home.
             </p>
           </div>
 
-          <div className="mt-10 grid gap-8 sm:gap-10 md:grid-cols-3">
-            {plannedRoutes.map((route) => (
-              <article key={route.title}>
-                <h3 className="font-display text-xl font-semibold leading-snug text-heading">
-                  {route.title}
+          <div className="mt-10 grid gap-5 lg:grid-cols-[1.1fr_0.9fr]">
+            <article className="flex flex-col justify-center rounded-2xl bg-tint p-7 sm:p-9">
+              <h3 className="font-display text-2xl font-bold leading-snug text-heading sm:text-[1.75rem]">
+                Build It, Keep It workshops
+              </h3>
+              <p className="mt-3 max-w-[44ch] text-base leading-[1.68] text-ink sm:text-[17px]">
+                Three-hour weekend sessions where students open the case, install the drive, and set
+                up their laptop with us before taking it home.
+              </p>
+            </article>
+
+            <div className="grid gap-5">
+              <article className="rounded-2xl bg-wash p-6 sm:p-7">
+                <h3 className="font-display text-xl font-bold leading-snug text-heading">
+                  Counselor referrals
                 </h3>
-                <p className="mt-2.5 text-base leading-[1.68] text-ink sm:text-[17px]">{route.detail}</p>
+                <p className="mt-2 text-base leading-[1.66] text-ink">
+                  School counselors match finished laptops directly with students who need one.
+                </p>
               </article>
-            ))}
+
+              <article className="rounded-2xl bg-wash p-6 sm:p-7">
+                <h3 className="font-display text-xl font-bold leading-snug text-heading">
+                  Two-week lending
+                </h3>
+                <p className="mt-2 text-base leading-[1.66] text-ink">
+                  Short-term loans rotating through a local library or community center.
+                </p>
+              </article>
+            </div>
           </div>
         </div>
       </section>
@@ -192,7 +191,9 @@ export default function HomePage() {
                   <h3 className="mt-2 font-display text-2xl font-bold leading-snug text-heading decoration-seafoam decoration-2 underline-offset-4 group-hover:underline sm:text-3xl">
                     {latestPost.title}
                   </h3>
-                  <p className="mt-2.5 text-base leading-[1.68] text-ink sm:text-[17px]">{latestPost.excerpt}</p>
+                  <p className="mt-2.5 text-base leading-[1.68] text-ink sm:text-[17px]">
+                    {latestPost.excerpt}
+                  </p>
                 </div>
                 <ArrowUpRight
                   size={20}
