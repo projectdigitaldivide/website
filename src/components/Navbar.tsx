@@ -45,7 +45,11 @@ export default function Navbar() {
   return (
     <header className="site-header sticky top-0 z-40 border-b border-line bg-canvas/90 backdrop-blur-md">
       <div className="container-page flex h-14 items-center justify-between gap-3 md:h-16">
-        <Link href="/" className="flex min-h-[44px] min-w-0 items-center gap-2.5 sm:gap-3">
+        <Link
+          href="/"
+          onClick={() => setMenuOpen(false)}
+          className="flex min-h-[44px] min-w-0 items-center gap-2.5 sm:gap-3"
+        >
           <BrandMark className="h-7 w-8 sm:h-8 sm:w-9" />
           <span className="truncate font-display text-[15px] font-bold leading-none text-heading max-[359px]:text-sm sm:text-base">
             Project Digital Divide
@@ -119,6 +123,7 @@ export default function Navbar() {
                   <Link
                     key={link.href}
                     href={link.href}
+                    onClick={() => setMenuOpen(false)}
                     aria-current={active ? 'page' : undefined}
                     className={`flex min-h-[44px] items-center rounded-md px-3 text-sm transition-colors ${
                       active
