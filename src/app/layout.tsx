@@ -99,7 +99,7 @@ const jsonLd = {
   sameAs: [site.socials.github],
 }
 
-const themeScript = `(function(){try{var t=localStorage.getItem('pdd:theme');var d=t==='dark';var r=document.documentElement;r.classList.toggle('dark',d);r.style.colorScheme=d?'dark':'light';var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=d?'#151D23':'#FCFDFD';}catch(e){}})();`
+const themeScript = `(function(){try{var t=localStorage.getItem('pdd:theme');var d=t==='dark';var r=document.documentElement;r.classList.toggle('dark',d);r.style.colorScheme=d?'dark':'light';var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=d?'#111E26':'#FCFDFD';}catch(e){}})();`
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

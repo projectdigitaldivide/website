@@ -3,28 +3,24 @@ import { getOptimizedImage } from '@/lib/images'
 
 const benchStages = [
   {
-    number: '1',
     title: 'Intake and cleaning',
     detail:
-      'Unload every laptop from the district pickup, clean inside and out, and clear old asset tags.',
+      'We unload every laptop from the district pickup, wipe it down inside and out, and peel off old asset tags.',
   },
   {
-    number: '2',
     title: 'Hardware check',
     detail:
-      'Check screens, keyboards, trackpads, Wi-Fi, audio, and USB-C ports one unit at a time. About one in five needs a minor part.',
+      'We test screens, keyboards, trackpads, Wi-Fi, audio, and USB-C ports one machine at a time. About one in five needs a small replacement part.',
   },
   {
-    number: '3',
     title: 'Software and speed test',
     detail:
-      'On Dell Latitude 3130s, time cold boot and check idle memory with eight browser tabs across Lubuntu, Linux Mint Xfce, ChromeOS Flex, and Raspberry Pi Desktop.',
+      'On Dell Latitude 3130s, we time cold boots and check memory with eight browser tabs across Lubuntu, Linux Mint Xfce, ChromeOS Flex, and Raspberry Pi Desktop.',
   },
   {
-    number: '4',
     title: 'Logged and ready',
     detail:
-      'Track each machine by serial number, hardware status, and readiness before joining our first planned distribution batch.',
+      'Each machine is logged by serial number and hardware status before we pack it for students.',
   },
 ]
 
@@ -42,30 +38,22 @@ export default function BenchPipeline() {
           Every donated machine goes through the same four checks on our bench.
         </p>
 
-        <ol className="mt-8 divide-y divide-line border-t border-line">
+        <div className="mt-8 space-y-6">
           {benchStages.map((stage) => (
-            <li key={stage.number} className="grid grid-cols-[1.75rem_1fr] gap-4 py-5">
-              <span
-                aria-hidden="true"
-                className="pt-0.5 text-sm font-semibold tabular-nums text-seafoam-text"
-              >
-                {stage.number}
-              </span>
-              <div>
-                <h3 className="font-display text-lg font-semibold leading-snug text-heading">
-                  {stage.title}
-                </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-ink sm:text-[15px]">
-                  {stage.detail}
-                </p>
-              </div>
-            </li>
+            <div key={stage.title}>
+              <h3 className="font-display text-lg font-semibold leading-snug text-heading">
+                {stage.title}
+              </h3>
+              <p className="mt-1.5 max-w-md text-base leading-[1.68] text-ink sm:text-[17px]">
+                {stage.detail}
+              </p>
+            </div>
           ))}
-        </ol>
+        </div>
       </div>
 
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-1">
-        <div className="overflow-hidden rounded-2xl bg-canvas">
+        <div className="overflow-hidden rounded-2xl bg-wash">
           <img
             src={josephImg.src}
             srcSet={josephImg.srcSet}
@@ -77,7 +65,7 @@ export default function BenchPipeline() {
             className="aspect-[3/2] w-full object-cover"
           />
         </div>
-        <div className="overflow-hidden rounded-2xl bg-canvas">
+        <div className="overflow-hidden rounded-2xl bg-wash">
           <img
             src={benchImg.src}
             srcSet={benchImg.srcSet}

@@ -48,7 +48,7 @@ export default function TeamGrid({ members }: { members: TeamMember[] }) {
                 {member.name}
               </h3>
               <p className="mt-1 text-sm font-semibold text-seafoam-text">{member.focus}</p>
-              <p className="mt-2.5 text-base leading-relaxed text-ink">{member.bio}</p>
+              <p className="mt-2.5 text-base leading-[1.68] text-ink sm:text-[17px]">{member.bio}</p>
             </article>
           )
         })}

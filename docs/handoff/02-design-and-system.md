@@ -2,18 +2,19 @@
 
 Part of [HANDOFF.md](../../HANDOFF.md).
 
-## 1. Visual direction: Logo-Matched Maritime Slate (`#2C546C` / `#1D262D`) + Seafoam (`#4CB7A9`)
+## 1. Visual direction: Logo-Matched Maritime Slate (`#1D5B79` / `#152834`) + Seafoam (`#2EBFA9`)
 
-The January 2, 2027 logo-matched editorial redesign aligned every surface, button, link, and type token directly with the origami hummingbird mark (`PDD2048light.jpg` and `PDD2048dark.jpeg`):
+The January 2, 2027 logo-matched editorial redesign aligned every surface, button, link, and type token directly with the origami hummingbird mark (`PDD2048light.jpg` and `PDD2048dark.jpeg`) and lifted saturation for inviting contrast:
 
 - **Typography (`next/font/google` in `src/app/layout.tsx`):**
   - Display (`font-display`): **Bricolage Grotesque** (variable, `font-optical-sizing: auto`, `letter-spacing: -0.025em`).
-  - Body/UI (`font-sans`): **DM Sans** (variable) with `tabular-nums` for aligned metrics and calculator numbers.
+  - Body/UI (`font-sans`): **DM Sans** (variable) with `tabular-nums` for aligned metrics and calculator numbers, at `16px–17px` (`text-base sm:text-[17px]`) across prose sections.
   - Monospace (`font-mono`): system `ui-monospace` restricted strictly to Arduino code blocks (`WorkshopExplorer`) and `<code>pdd:theme</code>` (`/privacy`). Zero monospace UI labels, dates, or buttons.
 - **Color tokens (`src/app/globals.css`):**
-  - **Light:** `--bg: #FCFDFD`, `--tint: #EDF7F5` (soft seafoam mist), `--bg-alt: #F4F7F8`, `--surface: #FFFFFF`, `--border: #DCE5E8`, `--border-soft: #E9EFF1`, `--text: #16222A`, `--text-muted: #3E5260`, `--text-subtle: #556B7A`.
-  - **Dark:** `--bg: #151D23`, `--bg-alt: #1B252D`, `--tint: #192A2D`, `--surface: #202C35`, `--border: rgba(218, 236, 240, 0.13)`, `--border-soft: rgba(218, 236, 240, 0.08)`, `--text: #F1F6F8`, `--text-muted: #C4D2DA`, `--text-subtle: #95AAB6`.
-  - **Brand Accents:** Maritime Slate `--accent: #2C546C` (hover `#204053`; dark `#4CB7A9`) paired with Seafoam `--seafoam: #4CB7A9` (`--seafoam-text: #1D786E` on light for WCAG AA contrast; `#62CEC0` on dark) for underlines, ticks, step numbers, and highlights. Dark `#1D262D` (`--band-bg`, `#10171C` in dark mode) anchors `PartsCalculator` and `Footer`.
+  - **Light:** `--bg: #FCFDFD`, `--tint: #E4F6F2` (soft seafoam mist), `--bg-alt: #F1F6F8`, `--surface: #FFFFFF`, `--border: #D4E2E7`, `--border-soft: #E5EEF1`, `--text: #12232E`, `--text-muted: #334B59`, `--text-subtle: #4E6877`.
+  - **Dark:** `--bg: #111E26`, `--bg-alt: #172833`, `--tint: #143035`, `--surface: #1D323F`, `--border: rgba(208, 236, 242, 0.14)`, `--border-soft: rgba(208, 236, 242, 0.08)`, `--text: #F0F7FA`, `--text-muted: #C2D5DF`, `--text-subtle: #91ACBA`.
+  - **Brand Accents:** Maritime Slate `--accent: #1D5B79` (hover `#15465E`; dark `#3CCBB6`) paired with Seafoam `--seafoam: #2EBFA9` (`--seafoam-text: #0F7A6D` on light for WCAG AA contrast; `#56DEC9` on dark) for underlines, ticks, and highlights. Dark `#152834` (`--band-bg`, `#0C161D` in dark mode) anchors `PartsCalculator` and `Footer`.
+  - **Print (`@media print`):** `@page { size: letter; margin: 0; }`, `print-color-adjust: exact !important`, and internal `.print-page` padding (`0.45in 0.5in`) render color PDFs cleanly even when browser margins are turned off.
   - **Accessibility & contrast:** `@media (prefers-contrast: more)` strengthens borders and muted text; `@media (prefers-reduced-transparency: reduce)` disables header blur; `@media (prefers-reduced-motion: reduce)` collapses transitions.
 - **Logo system (`src/components/BrandMark.tsx`):**
   - Transparent color-de-matted WebP cutouts (`public/brand-mark-light.webp` and `public/brand-mark-dark.webp`, `266×240`) replace the old square-cropped `brand-light.webp`/`brand-dark.webp` boxes.

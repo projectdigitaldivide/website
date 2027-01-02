@@ -162,11 +162,11 @@ export default function PartsCalculator() {
                   : 'Every dollar goes toward parts through HCB.'}
               </p>
 
-              <div className="mt-3 grid grid-cols-3 divide-x divide-inset-border border-y border-inset-border py-4">
+              <div className="mt-3 grid grid-cols-3 gap-3">
                 {columns.map((col) => (
                   <div
                     key={col.unit}
-                    className="flex flex-col px-2.5 first:pl-0 last:pr-0 sm:px-4"
+                    className="flex flex-col rounded-xl bg-inset-wash px-3.5 py-3.5 sm:px-4"
                   >
                     <span
                       className={`font-display text-3xl font-bold leading-none tabular-nums sm:text-4xl ${

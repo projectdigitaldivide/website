@@ -7,7 +7,7 @@ image: /news/klein-pickup-1.jpg
 imageAlt: The team outside the Klein ISD warehouse with the new Chromebooks.
 ---
 
-This week we met Klein ISD's tech staff at the warehouse, signed off on the transfer paperwork, and loaded up 100 Lenovo 500e Gen 3 Chromebooks and 100 Lenovo 45W USB-C chargers. Along with the 100 Dell Latitude 3130s from Alvin ISD, we are now at two districts. Working with a second district matters to us because it shows the same pickup process works with another school system and another kind of laptop.
+This week we met Klein ISD's tech staff at the warehouse, signed off on the transfer paperwork, and loaded up 100 Lenovo 500e Gen 3 Chromebooks and 100 Lenovo 45W USB-C chargers. Along with the 100 Dell Latitude 3130s from Alvin ISD, we are now at two districts. Working with a second district shows the same pickup process works with another school system and a different kind of laptop.
 
 ![The team outside the Klein ISD warehouse with the new Chromebooks.](/news/klein-pickup-1.jpg)
 
@@ -21,7 +21,7 @@ Every machine gets logged in our management system by serial number, hardware st
 
 ## Three ways to reach students
 
-After the busy work of prepping the laptops for students and our upcoming lending library pilots, it will finally be time to get them out and distribute them. We plan to place laptops through three routes in parallel:
+Once we finish prepping this batch and our lending library pilots, we will get the laptops out through three routes:
 
 - **Build It, Keep It:** three-hour weekend workshops where students open the case, inspect the parts, and set up the software with our help.
 - **Counselor referrals:** School counselors match finished laptops with students who need one.

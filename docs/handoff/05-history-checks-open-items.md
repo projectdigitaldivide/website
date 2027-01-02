@@ -4,7 +4,13 @@ Part of [HANDOFF.md](../../HANDOFF.md).
 
 ## Latest work (January 2, 2027)
 
-1. **Logo-matched editorial redesign & `/design-research` polish:**
+1. **Humanizer, `/review` de-AI pass, color workshop PDF, and streamlined `/action`:**
+   - Tightened copy across Home, About, `team.ts`, `curriculum.ts`, and update posts using `/humanizer`.
+   - Removed the `200 / 2 / $0` and 5-column stat grids, numbered `1–4` hairline lists, quote accent bars, and divider lines across Home, `/work`, `/about`, and `PartsCalculator`.
+   - Lifted light and dark palette saturation (`#1D5B79` maritime slate, `#2EBFA9` seafoam, `#E4F6F2` tint, `#152834` / `#111E26` dark bands; WCAG AA/AAA `4.66–15.78:1`) and bumped prose/detail text to `16px–17px`.
+   - Streamlined `/action` (`Get involved`) into one scrollable page (`#donate` -> `#volunteer` -> `#request` at the end) with one unified `ContactForm`.
+   - Rebuilt `curriculum.ts` and `WorkshopExplorer.tsx` with a **4-week core (5 pages)** and **6-week full (7 pages)** track switcher and color, margin-safe (`@page { size: letter; margin: 0; }`) PDF layouts.
+2. **Logo-matched editorial redesign & `/design-research` polish (`114b51d`):**
    - Generated crisp transparent origami hummingbird WebP cutouts (`public/brand-mark-light.webp`, `public/brand-mark-dark.webp`) from `public/PDD2048light.jpg` and updated `BrandMark.tsx` to render unboxed transparent marks.
    - Sampled exact palette from the logo assets (`#4CB7A9` seafoam, `#2C546C` maritime slate, `#1D262D` dark bands) across light (`#FCFDFD` / `#EDF7F5` / `#F4F7F8`) and dark (`#151D23` / `#1B252D` / `#10171C`) modes in `globals.css`, verified at WCAG AA/AAA across all token pairs.
    - Swapped `Plus Jakarta Sans`, `Inter`, and `JetBrains Mono` for variable `Bricolage Grotesque` + `DM Sans` (`layout.tsx`) and stripped UI `font-mono` everywhere except `WorkshopExplorer` code blocks and `<code>pdd:theme</code>` in `/privacy`.

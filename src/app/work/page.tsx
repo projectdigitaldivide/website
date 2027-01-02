@@ -6,7 +6,6 @@ import {
   inventoryCards,
   inventoryTotals,
   inventoryUpdated,
-  pilotStatus,
 } from '@/data/inventory'
 import { photos } from '@/data/photos'
 import { getOptimizedImage } from '@/lib/images'
@@ -32,76 +31,28 @@ export default function WorkPage() {
 
   return (
     <>
-      <section className="no-print border-b border-line bg-canvas">
-        <div className="container-page py-12 sm:py-16">
+      <section className="no-print bg-canvas">
+        <div className="container-page pt-12 pb-6 sm:pt-16 sm:pb-8">
           <h1 className="max-w-3xl font-display text-4xl font-bold leading-[1.04] tracking-[-0.03em] text-heading sm:text-5xl lg:text-6xl">
             Our work
           </h1>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-ink sm:text-xl">
-            200 laptops and 200 chargers collected from Alvin ISD and Klein ISD, plus our separate
-            eight-week Arduino workshop guide.
+            Alvin ISD and Klein ISD have donated {inventoryTotals.laptops} laptops and{' '}
+            {inventoryTotals.chargers} chargers so far. About one in five needs a small replacement
+            part ($5 charger, $15 battery, or $25 SSD), and zero have gone out to students yet
+            while we finish prepping the first batch.
           </p>
+          <p className="mt-3 text-sm text-muted">Last updated {inventoryUpdated}</p>
         </div>
       </section>
 
-      <section id="numbers" className="scroll-mt-24 bg-canvas py-14 sm:py-18">
-        <div className="container-page space-y-14">
+      <section id="numbers" className="scroll-mt-24 bg-canvas py-10 sm:py-14">
+        <div className="container-page space-y-16">
           <div>
-            <div className="flex flex-wrap items-baseline justify-between gap-4">
-              <h2 className="font-display text-3xl font-bold tracking-[-0.025em] text-heading sm:text-4xl">
-                Hardware and numbers
-              </h2>
-              <p className="text-sm text-muted">Last updated {inventoryUpdated}</p>
-            </div>
-
-            <ul className="mt-8 grid grid-cols-2 gap-x-6 gap-y-8 border-y border-line py-8 sm:grid-cols-3 lg:grid-cols-5 lg:gap-0 lg:divide-x lg:divide-line">
-              <li className="lg:pr-6">
-                <span className="mb-3 block h-[2px] w-6 bg-seafoam" aria-hidden="true" />
-                <p className="font-display text-4xl font-bold text-heading tabular-nums">
-                  {inventoryTotals.laptops}
-                </p>
-                <p className="mt-2 text-sm font-medium text-ink">laptops collected</p>
-              </li>
-              <li className="lg:px-6">
-                <span className="mb-3 block h-[2px] w-6 bg-seafoam" aria-hidden="true" />
-                <p className="font-display text-4xl font-bold text-heading tabular-nums">
-                  {inventoryTotals.chargers}
-                </p>
-                <p className="mt-2 text-sm font-medium text-ink">chargers collected</p>
-              </li>
-              <li className="lg:px-6">
-                <span className="mb-3 block h-[2px] w-6 bg-seafoam" aria-hidden="true" />
-                <p className="font-display text-4xl font-bold text-heading tabular-nums">
-                  {inventoryTotals.districts}
-                </p>
-                <p className="mt-2 text-sm font-medium text-ink">partner districts</p>
-              </li>
-              <li className="lg:px-6">
-                <span className="mb-3 block h-[2px] w-6 bg-seafoam" aria-hidden="true" />
-                <p className="font-display text-4xl font-bold text-heading tabular-nums">
-                  ~1 in 5
-                </p>
-                <p className="mt-2 text-sm font-medium text-ink">need a minor part</p>
-              </li>
-              <li className="lg:pl-6">
-                <span className="mb-3 block h-[2px] w-6 bg-seafoam" aria-hidden="true" />
-                <p className="font-display text-4xl font-bold text-heading tabular-nums">
-                  {pilotStatus.devicesDeployed}
-                </p>
-                <p className="mt-2 text-sm font-medium text-ink">placed with students yet</p>
-              </li>
-            </ul>
-            <p className="mt-4 text-sm text-muted">
-              Typical replacement part costs: $5 charger, $15 battery, $25 SSD. First batch is
-              prepping now.
-            </p>
-          </div>
-
-          <div>
-            <h3 className="font-display text-2xl font-bold tracking-tight text-heading sm:text-3xl">
+            <h2 className="font-display text-2xl font-bold tracking-tight text-heading sm:text-3xl">
               What we collected
-            </h3>
-            <div className="mt-7 grid gap-10 border-t border-line pt-8 md:grid-cols-2">
+            </h2>
+            <div className="mt-7 grid gap-10 md:grid-cols-2">
               {districtLaptopCards.map((item) => {
                 const img = getOptimizedImage(item.photo ?? '')
                 const batch = batches.find((b) => b.district === item.district)
@@ -138,14 +89,14 @@ export default function WorkPage() {
                       <p className="text-sm font-semibold text-seafoam-text">
                         {item.district} &middot; {item.count} units
                       </p>
-                      <h4 className="mt-1.5 font-display text-2xl font-bold leading-snug text-heading">
+                      <h3 className="mt-1.5 font-display text-2xl font-bold leading-snug text-heading">
                         {item.name}
-                      </h4>
-                      <p className="mt-2 text-sm leading-relaxed text-ink">
+                      </h3>
+                      <p className="mt-2 text-base leading-relaxed text-ink">
                         {item.specs.join(' · ')}
                       </p>
                       {chargerSummaryById[item.id] && (
-                        <p className="mt-4 border-t border-line pt-4 text-sm font-medium text-heading">
+                        <p className="mt-3 text-base font-medium text-heading">
                           {chargerSummaryById[item.id]}
                         </p>
                       )}
@@ -154,7 +105,7 @@ export default function WorkPage() {
                 )
               })}
             </div>
-            <p className="mt-5 text-sm leading-relaxed text-muted">
+            <p className="mt-6 text-base leading-relaxed text-muted">
               Low-end estimate across all {inventoryTotals.laptops} laptops and{' '}
               {inventoryTotals.chargers} chargers: about {formatUsd(inventoryTotals.usedValue)} used
               resale value, or {formatUsd(inventoryTotals.retailValue)} retail replacement (not an
@@ -166,18 +117,18 @@ export default function WorkPage() {
         </div>
       </section>
 
-      <section id="workshop" className="scroll-mt-24 border-t border-line bg-tint py-14 sm:py-18">
+      <section id="workshop" className="scroll-mt-24 bg-tint py-14 sm:py-20">
         <div className="container-page">
           <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-12">
             <div>
               <h2 className="font-display text-3xl font-bold leading-[1.08] tracking-[-0.025em] text-heading sm:text-4xl">
                 Student workshop curriculum
               </h2>
-              <p className="mt-4 max-w-xl text-base leading-relaxed text-ink sm:text-[17px]">
-                Alongside our laptop pickups, we put together an eight-week Arduino workshop for
-                pairs sharing one Uno kit. Sessions run 60 minutes each, cover safety, circuits,
-                sensors, and basic code, and wrap up with a 90-minute Demo Day. Open the guide below
-                to browse online or save a clean PDF handout for class.
+              <p className="mt-4 max-w-xl text-base leading-[1.68] text-ink sm:text-[17px]">
+                Alongside our laptop pickups, we put together a four- or six-week Arduino workshop
+                for pairs sharing one Uno kit. Sessions run 60 minutes each, cover safety, circuits,
+                sensors, and basic code, and wrap up with a Demo Day remix. Open the guide below to
+                browse online or save a compact color PDF handout.
               </p>
               <div className="mt-7">
                 <Link href="/workshop-guide" className="btn-primary">

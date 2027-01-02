@@ -99,7 +99,7 @@ export default function BenchInspector() {
               </li>
             ))}
           </ul>
-          <p className="mt-6 border-t border-line pt-4 text-sm font-medium leading-relaxed text-heading">
+          <p className="mt-6 pt-4 text-base font-medium leading-relaxed text-heading">
             {bench.note}
           </p>
         </div>

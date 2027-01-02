@@ -24,7 +24,7 @@ export default function ThemeToggle() {
       // ignore storage errors
     }
     const meta = document.querySelector('meta[name="theme-color"]')
-    if (meta) meta.setAttribute('content', next ? '#151D23' : '#FCFDFD')
+    if (meta) meta.setAttribute('content', next ? '#111E26' : '#FCFDFD')
   }
 
   return (

@@ -33,8 +33,8 @@ export default function AboutPage() {
                 never hear about them, so we clean them up and get them ready for kids who need one.
               </p>
               <p className="mt-4 text-base leading-relaxed text-ink sm:text-[17px]">
-                Alvin ISD and Klein ISD retired the hardware. We handle the pickup and the bench
-                work, and we are getting the laptops ready for students.
+                Alvin ISD and Klein ISD retired the hardware. We pick it up, test every machine on
+                our bench, and prep it for students.
               </p>
             </div>
 
@@ -54,7 +54,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="border-y border-line bg-tint py-14 sm:py-20">
+      <section className="bg-tint py-14 sm:py-20">
         <div className="container-page">
           <TeamGrid members={activeLeads} />
         </div>
@@ -67,7 +67,7 @@ export default function AboutPage() {
               Outreach &amp; volunteers
             </h2>
           </FadeUp>
-          <div className="mt-8 grid gap-10 border-t border-line pt-8 md:grid-cols-2">
+          <div className="mt-8 grid gap-10 md:grid-cols-2">
             {contributors.map((person) => {
               const personImg = person.photo ? getOptimizedImage(person.photo) : null
               return (
@@ -92,7 +92,7 @@ export default function AboutPage() {
                       {person.name}
                     </h3>
                     <p className="mt-1 text-sm font-semibold text-seafoam-text">{person.role}</p>
-                    <p className="mt-3 text-base leading-relaxed text-ink">{person.contribution}</p>
+                    <p className="mt-3 text-base leading-[1.68] text-ink sm:text-[17px]">{person.contribution}</p>
                   </div>
                 </article>
               )
@@ -101,18 +101,18 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="border-y border-line bg-wash py-14 sm:py-18">
+      <section className="bg-wash py-14 sm:py-18">
         <div className="container-page">
           <FadeUp>
             <h2 className="font-display text-3xl font-bold leading-[1.08] tracking-[-0.025em] text-heading sm:text-4xl">
               Districts &amp; sponsors
             </h2>
             <p className="mt-2.5 max-w-xl text-base leading-relaxed text-ink sm:text-lg">
-              Two districts have donated retired devices.
+              Two districts have donated laptops so far.
             </p>
           </FadeUp>
 
-          <div className="mt-8 grid gap-10 border-t border-line pt-8 sm:grid-cols-2">
+          <div className="mt-8 grid gap-10 sm:grid-cols-2">
             {partners.map((partner) => (
               <article key={partner.name}>
                 <div className="flex items-center justify-between gap-4">
@@ -129,13 +129,13 @@ export default function AboutPage() {
                 <h3 className="mt-5 font-display text-2xl font-bold tracking-tight text-heading">
                   {partner.name}
                 </h3>
-                <p className="mt-2 text-base leading-relaxed text-ink">{partner.note}</p>
+                <p className="mt-2 text-base leading-[1.68] text-ink sm:text-[17px]">{partner.note}</p>
               </article>
             ))}
           </div>
 
           {sponsors.length === 0 && (
-            <p className="mt-10 border-t border-line pt-6 text-base leading-relaxed text-ink">
+            <p className="mt-10 text-base leading-relaxed text-ink">
               Looking to sponsor chargers, batteries, or SSDs through HCB? Write to{' '}
               <a
                 href={`mailto:${site.email}`}
@@ -160,7 +160,7 @@ export default function AboutPage() {
 
             <div className="mt-10 space-y-10">
               {aboutTestimonials.map((item) => (
-                <figure key={item.name} className="border-l-[3px] border-seafoam pl-6 sm:pl-10">
+                <figure key={item.name}>
                   <blockquote className="font-display text-2xl font-medium leading-[1.35] text-heading sm:text-3xl">
                     &ldquo;{item.quote}&rdquo;
                   </blockquote>

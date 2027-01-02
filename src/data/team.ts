@@ -37,13 +37,13 @@ export const team: TeamMember[] = [
     active: false,
     focus: 'Software Tooling and Systems',
     photo: null,
-    bio: 'Sahil builds the internal software we run on: intake tracking, asset states, and deployment logs. While a spreadsheet works for the first batch of devices, Sahil builds the tracking tools that turn our logs into an accountable, repeatable dataset that other student teams can follow.',
+    bio: 'Sahil builds the internal software we run on: intake tracking, asset states, and deployment logs. A spreadsheet works for the first batch, and these tools turn our logs into a clean record other student teams can follow.',
   },
   {
     name: 'Kaleb Wu',
     active: false,
     focus: 'Software Tooling and Testing',
     photo: null,
-    bio: 'Kaleb works alongside Sahil on building and testing our internal tracking software. He focuses on hardware validation and logging tools that track each machine from district intake to student hand-off, ensuring our yield rates and bench data remain accurate and consistent.',
+    bio: 'Kaleb works with Sahil on building and testing our internal tracking software. He focuses on hardware checks and logging tools that follow each laptop from pickup to a student’s desk, keeping our bench data and part counts accurate.',
   },
 ]

@@ -59,7 +59,7 @@ export default function UpdatesPage() {
                 <h2 className="mt-3 font-display text-3xl font-bold leading-[1.08] tracking-[-0.025em] text-heading decoration-seafoam decoration-2 underline-offset-4 group-hover:underline sm:text-4xl">
                   {featured.title}
                 </h2>
-                <p className="mt-4 text-base leading-relaxed text-ink sm:text-lg">
+                <p className="mt-4 text-base leading-[1.68] text-ink sm:text-lg">
                   {featured.excerpt}
                 </p>
               </div>
@@ -108,7 +108,7 @@ export default function UpdatesPage() {
                       <h3 className="mt-2 font-display text-2xl font-bold leading-snug tracking-[-0.02em] text-heading decoration-seafoam decoration-2 underline-offset-4 group-hover:underline">
                         {post.title}
                       </h3>
-                      <p className="mt-2 text-base leading-relaxed text-ink">
+                      <p className="mt-2 text-base leading-[1.68] text-ink sm:text-[17px]">
                         {post.excerpt}
                       </p>
                     </div>
